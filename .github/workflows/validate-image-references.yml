@@ -1,0 +1,31 @@
+name: Validate image references
+
+# Fails a PR if any Markdown image reference does not match a file in the repo
+# exactly (case-sensitive). Prevents images that render on Windows/macOS but
+# break on the published GitBook Primer. See DYN-11119.
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - ".gitbook/assets/**"
+      - "**/images/**"
+      - ".github/scripts/check-image-references.js"
+      - ".github/workflows/validate-image-references.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-images:
+    runs-on: ubuntu-latest # case-sensitive file system, like GitBook Git Sync
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check image references (case-sensitive)
+        run: node .github/scripts/check-image-references.js
