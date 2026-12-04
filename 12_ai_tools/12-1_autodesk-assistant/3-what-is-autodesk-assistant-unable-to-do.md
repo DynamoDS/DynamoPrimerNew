@@ -4,7 +4,7 @@
 
 Autodesk Assistant can not yet download and install packages into Dynamo
 
-![](../../.gitbook/assets/Aa_Update.jpg)
+![](../../.gitbook/assets/AA_Update.jpg)
 
 As can be seen in the image above, Autodesk Assistant is not able to modify, install or uninstall external packages associated with Dynamo. It is able to provide instructions so that you may install them yourself.
 
@@ -15,23 +15,23 @@ Autodesk Assistant works with Dynamo graph files: it can open a graph, insert on
 
 In the example below there is some geometry created on the canvas. Autodesk Assistant is asked to take the points that make up the geometry and export them as a JSON. Whilst the Autodesk Assistant is not able to generate this JSON directly, it does suggest that a dynamo script could be made that does this.
 
-![](../../.gitbook/assets/Aa_WriteFileGeom.jpg)
+![](../../.gitbook/assets/AA_WriteFileGeom.jpg)
 
-![](../../.gitbook/assets/Aa_WriteFile.jpg)
+![](../../.gitbook/assets/AA_WriteFile.jpg)
 
 That suggestion is the pattern to remember. Anything outside the graph is reached through nodes, not by Assistant itself.
 
 ### Changing the Revit model without a graph
 
-![](../../.gitbook/assets/Aa_Data_sampleProject.jpg)
+![](../../.gitbook/assets/AA_Data_sampleProject.jpg)
 
 Autodesk Assistant for Dynamo has no direct connection to the Revit model. Ask it to edit the model the way you would ask Assistant in Revit, and it will tell you that it cannot.
 
-![](../../.gitbook/assets/Aa_Revit_Limits.jpg)
+![](../../.gitbook/assets/AA_Revit_Limits.jpg)
 
 It can still change your Revit model. It does this the way you would: it places Revit nodes, wires them together, and the model changes when the graph runs.
 
-![](../../.gitbook/assets/Aa_viewScript.jpg)
+![](../../.gitbook/assets/AA_viewScript.jpg)
 
 Two things follow from working this way:
 

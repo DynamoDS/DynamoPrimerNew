@@ -107,7 +107,7 @@ Converts a two-dimensional array (double\[]\[]) where each inner array represent
 
 This example shows a quick and easy method to use the .ToXyz (Point) method to convert a Dynamo Point.ByCoordinates to a Revit XYZ.
 
-![Converting a Dynamo Point.ByCoordinates into a Revit XYZ](Images/dynamo-point-to-revit-xyz.png)
+![Converting a Dynamo Point.ByCoordinates into a Revit XYZ](images/dynamo-point-to-revit-xyz.png)
 
 ```python
 # Load the Python Standard and DesignScript Libraries
@@ -188,7 +188,7 @@ Converts a list of Revit XYZ points into a list of Dynamo Points.
 
 This example shows a quick and easy method to use the .ToPoint (XYZ) method to convert a Revit XYZ into a Dynamo Point.
 
-![Converting a Revit XYZ into a Dynamo Point.ByCoordinates](Images/revit-xyz-to-dynamo-point.png)
+![Converting a Revit XYZ into a Dynamo Point.ByCoordinates](images/revit-xyz-to-dynamo-point.png)
 
 ```python
 import sys
@@ -231,7 +231,7 @@ Converts radians to degrees.
 
 This example shows a quick and easy method to use the .ToRadians method to convert from degrees to radians.
 
-![Degrees to Radians](Images/degrees-to-radians.png)
+![Degrees to Radians](images/degrees-to-radians.png)
 
 ```python
 import sys
@@ -274,7 +274,7 @@ This method returns a perpendicular Dynamo `Vector` to the given Dynamo `Vector`
 
 This example shows a quick and easy method to use the .GetPerpendicular() method to get the perpendicular vector to an input vector.
 
-![Get Perpendicular Vector](Images/get-perpendicular-vector.png)
+![Get Perpendicular Vector](images/get-perpendicular-vector.png)
 
 ```python
 import clr
