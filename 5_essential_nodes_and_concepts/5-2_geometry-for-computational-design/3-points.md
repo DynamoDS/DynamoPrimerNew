@@ -10,17 +10,17 @@ Ein [Punkt](3-points.md#deep-dive-into...) wird lediglich durch einen oder mehre
 
 In Dynamo werden größtenteils Punkte verwendet, die sich im dreidimensionalen Weltkoordinatensystem befinden und drei Koordinaten [x,y,z] aufweisen (3D-Punkt in Dynamo).
 
-\![](<../../.gitbook/assets/points - 3d point in dynamo.jpg>)
+![](<../../.gitbook/assets/points - 3d point in dynamo.jpg>)
 
 Ein 2D-Punkt in Dynamo hat zwei Koordinaten: [x,y].
 
-\![](<../../.gitbook/assets/points - 2d point in dynamo.jpg>)
+![](<../../.gitbook/assets/points - 2d point in dynamo.jpg>)
 
 ### Punkt auf Kurven und Flächen
 
 Die Parameter für Kurven und Flächen sind kontinuierlich und erstrecken sich über die Kante der angegebenen Geometrie hinaus. Da die Formen, die den Parameterraum definieren, sich im dreidimensionalen Weltkoordinatensystem befinden, können parametrische Koordinaten jederzeit in Weltkoordinaten konvertiert werden. Der Punkt [0.2, 0.5] auf der Oberfläche entspricht beispielsweise dem Punkt [1.8, 2.0, 4.1] in Weltkoordinaten.
 
-\![](<../../.gitbook/assets/points - xyz vs coord sys vs uv.jpg>)
+![](<../../.gitbook/assets/points - xyz vs coord sys vs uv.jpg>)
 
 > 1. Punkt in angenommenen Weltkoordinaten (xyz)
 > 2. Punkt relativ zu einem angegebenen Koordinatensystem (zylindrisch)
