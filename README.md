@@ -6,7 +6,7 @@ Dynamo Hyper 비디오
 
 ## Dynamo 2.13 이상 버전용
 
-\![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
+![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
 
 > Dynamo는 설계자를 위한 오픈 소스 시각적 프로그래밍 플랫폼입니다.
 
