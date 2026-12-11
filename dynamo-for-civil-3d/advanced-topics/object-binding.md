@@ -6,11 +6,11 @@ Dynamo for Civil 3D contient un mécanisme très puissant qui « se souvient » 
 
 Prenons l’exemple de ce graphique qui crée un cercle dans l’espace objet sur le calque courant.
 
-<figure><img src="../../.gitbook/assets/c3d-binding-create-circle (1).png" alt=""><figcaption><p>Graphique simple pour créer un cercle</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/c3d-binding-create-circle.png" alt=""><figcaption><p>Graphique simple pour créer un cercle</p></figcaption></figure>
 
 Remarquez ce qui se passe lorsque le rayon est modifié.
 
-<figure><img src="../../.gitbook/assets/c3d-binding-change-radius (1).gif" alt=""><figcaption><p>Modifier la valeur du rayon dans Dynamo</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/c3d-binding-change-radius.gif" alt=""><figcaption><p>Modifier la valeur du rayon dans Dynamo</p></figcaption></figure>
 
 Voilà une démonstration de la liaison d’objet. Par défaut, Dynamo _modifie_ le rayon du cercle, plutôt que de créer un nouveau cercle à chaque fois que la valeur du rayon change. Ceci est dû au fait que le nœud **Object.ByGeometry** « se souvient » qu’il a créé ce cercle _spécifique_ à chaque exécution du graphique. De plus, Dynamo stocke cette information de sorte que lors de la prochaine ouverture du document Civil 3D et de l’exécution du graphique, celui-ci aura exactement le même comportement.
 
@@ -18,19 +18,19 @@ Voilà une démonstration de la liaison d’objet. Par défaut, Dynamo _modifie_
 
 Voyons un exemple dans lequel vous voudriez changer le comportement par défaut des liaisons d’objet dans Dynamo. Supposons que vous souhaitiez créer un graphique qui place un texte au milieu d’un cercle. Vous souhaitez également que ce graphique puisse être exécuté à plusieurs reprises et qu’il place un nouveau texte à chaque fois, quel que soit le cercle sélectionné. Voici à quoi ce graphique pourrait ressembler.
 
-<figure><img src="../../.gitbook/assets/c3d-binding-create-text (1).png" alt=""><figcaption><p>Graphique simple qui place un texte au centre d’un cercle sélectionné</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/c3d-binding-create-text.png" alt=""><figcaption><p>Graphique simple qui place un texte au centre d’un cercle sélectionné</p></figcaption></figure>
 
 Cependant, ceci se produit lorsque vous sélectionnez un autre cercle.
 
-<figure><img src="../../.gitbook/assets/c3d-binding-select-circle (1).gif" alt=""><figcaption><p>Comportement par défaut de Dynamo lors de la sélection d’un nouveau cercle</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/c3d-binding-select-circle.gif" alt=""><figcaption><p>Comportement par défaut de Dynamo lors de la sélection d’un nouveau cercle</p></figcaption></figure>
 
 Il semble que le texte soit supprimé et recréé à chaque exécution du graphique. En réalité, la position du texte est _modifiée_ en fonction du cercle sélectionné. Il s’agit donc du même texte, mais à un autre endroit ! Afin de créer un nouveau texte à chaque fois, vous devez modifier les paramètres de liaison d’objet de Dynamo pour qu’aucune donnée de liaison ne soit conservée (consultez la partie [#binding-settings](object-binding.md#binding-settings "mention") ci-dessous).
 
-<figure><img src="../../.gitbook/assets/Land_ServicePlacement_BindingSettings (1).png" alt=""><figcaption><p>Paramètres de liaison d’objet</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Land_ServicePlacement_BindingSettings.png" alt=""><figcaption><p>Paramètres de liaison d’objet</p></figcaption></figure>
 
 Après avoir effectué ce changement, vous obtenez le comportement que vous recherchez.
 
-<figure><img src="../../.gitbook/assets/c3d-binding-repeat-placement (1).gif" alt=""><figcaption><p>Comportement avec la liaison d’objet désactivée</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/c3d-binding-repeat-placement.gif" alt=""><figcaption><p>Comportement avec la liaison d’objet désactivée</p></figcaption></figure>
 
 ## Paramètres de liaison
 
