@@ -6,7 +6,7 @@ Dynamo Hype Video
 
 ## Dynamo v2.13 以降の場合
 
-\![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
+![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
 
 > Dynamo はオープン ソースの設計者向けビジュアル プログラミング プラットフォームです。
 
