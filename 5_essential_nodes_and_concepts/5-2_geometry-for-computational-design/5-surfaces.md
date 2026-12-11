@@ -10,7 +10,7 @@ Pomocí [plochy](5-surfaces.md#surface) v modelu reprezentujeme objekty, které
 
 Importujme plochu do aplikace Dynamo a vyhodnoťme ji v daných parametrech, abychom zjistili, jaká data můžeme získat.
 
-\![](<../images/surfaces - surface in dynamo.jpg>)
+![](<../images/surfaces - surface in dynamo.jpg>)
 
 > 1. _Surface.PointAtParameter_ vrací bod na zadané souřadnici UV
 > 2. _Surface.NormalAtParameter_ vrací normálový vektor v zadané souřadnici UV
