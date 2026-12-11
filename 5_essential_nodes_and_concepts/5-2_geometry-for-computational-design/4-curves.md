@@ -20,13 +20,13 @@
 
 [Linia](4-curves.md#lines) składa się z zestawu punktów; każda linia ma co najmniej 2 punkty. Jednym z najpopularniejszych sposobów tworzenia linii w dodatku Dynamo jest użycie `Line.ByStartPointEndPoint` ![](../images/5-2/4/Linebystartpointendpoint.jpg) w celu utworzenia linii w dodatku Dynamo.
 
-\![](<../images/curves - line by start point end point.jpg>)
+![](<../images/curves - line by start point end point.jpg>)
 
 ### Krzywa NURBS
 
 [NURBS](4-curves.md#nurbs-+-polycurves) to model używany do dokładnego przedstawiania krzywych i powierzchni. Krzywa sinusoidalna w dodatku Dynamo utworzona za pomocą dwóch różnych metod tworzenia krzywych NURBS w celu porównania wyników.
 
-\![](<../images/curves - Nurbs Curves.jpg>)
+![](<../images/curves - Nurbs Curves.jpg>)
 
 > 1. Węzeł _NurbsCurve.ByControlPoints_ używa listy punktów jako punktów kontrolnych
 > 2. Węzeł _NurbsCurve.ByPoints_ rysuje krzywą przechodzącą przez listę punktów
