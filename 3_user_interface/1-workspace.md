@@ -73,7 +73,7 @@ b.**3D プレビュー** モードで
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)拡大表示
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)拡小表示
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)画面移動
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
 * マウスを使用して以下の動作ができます。
   * スクロール ホイールの上下 - 拡大/縮小ズーム
   * 中マウス ボタンをクリックしてドラッグ - 画面移動
