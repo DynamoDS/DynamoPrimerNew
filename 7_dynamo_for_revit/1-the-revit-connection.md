@@ -1,6 +1,6 @@
 # Correlazione con Revit
 
-\![](<../.gitbook/assets/revit connection link.jpg>)
+![](<../.gitbook/assets/revit connection link.jpg>)
 
 Dynamo per Revit estende il Building Information Modeling (BIM) con l'ambiente di dati e logica di un editor di algoritmi grafici. La sua flessibilità, abbinata ad un solido database di Revit, offre una nuova prospettiva per il BIM.
 
@@ -39,7 +39,7 @@ In un progetto o un editor di famiglie di Revit, individuare i moduli aggiuntivi
 *Dynamo verrà eseguito solo nel file in cui è stato aperto.
 {% endhint %}
 
-\![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
+![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
 
 Quando si apre Dynamo in Revit, è presente una nuova categoria denominata Revit. Questa è un'aggiunta completa all'interfaccia utente che offre nodi specifici per i workflow di Revit.*
 
@@ -47,7 +47,7 @@ Quando si apre Dynamo in Revit, è presente una nuova categoria denominata Revit
 *Utilizzando la famiglia di nodi specifica di Revit, il grafico di Dynamo funzionerà solo durante l'apertura in Dynamo for Revit. Se, ad esempio, viene aperto un grafico di Dynamo for Revit in Dynamo Sandbox, i nodi di Revit risulteranno mancanti.
 {% endhint %}
 
-\![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
+![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
 
 ### Congelamento di nodi
 
