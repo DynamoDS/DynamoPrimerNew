@@ -32,7 +32,7 @@ _Señalar y hacer clic_ es el método más sencillo para seleccionar directament
 
 Los _menús desplegables_ crean una lista de todos los elementos a los que se puede acceder en un proyecto de Revit. Puede utilizar esta opción para hacer referencia a elementos de Revit que no están necesariamente visibles en una vista. Esta es una herramienta excelente para consultar elementos existentes o crear nuevos elementos en un editor de proyectos o familias de Revit.
 
-\![](<../.gitbook/assets/selecting - database navigation with dynamo nodes 02 (1).jpg>)
+![](<../.gitbook/assets/selecting - database navigation with dynamo nodes 02 (1).jpg>)
 
 También puede seleccionar elementos de Revit por niveles específicos en la _jerarquía de Revit_. Esta es una opción eficaz para personalizar grandes matrices de datos para preparar la documentación o la creación de ejemplares y personalización generativas.
 
@@ -83,7 +83,7 @@ A continuación se incluye un método alternativo. En este caso, no vamos a real
 
 Mediante algunas operaciones de lista básicas, podemos consultar una cara de interés.
 
-\![](<images/2/selecting - exercise 05.jpg>)
+![](<images/2/selecting - exercise 05.jpg>)
 
 > 1. En primer lugar, genere los elementos seleccionados anteriormente en el nodo Element.Faces.
 > 2. A continuación, el nodo _List.Count_ indica que estamos trabajando con 23 superficies en la masa.
