@@ -8,9 +8,9 @@ Dynamo for Civil 3D offre le paradigme de la _programmation visuelle_ aux ingén
 
 Dynamo a été introduit pour la première fois dans Civil 3D 2020 et a continué à évoluer depuis. Initialement installé séparément via une mise à jour logicielle, il est désormais fourni avec toutes les versions de Civil 3D. Selon la version de Civil 3D que vous utilisez, vous pouvez remarquer que l’interface de Dynamo est légèrement différente des exemples présentés dans ce chapitre. En effet, celle-ci a fait l’objet d’une refonte importante dans Civil 3D 2023.
 
-<figure><img src="../.gitbook/assets/c3d-ui-old (1).png" alt=""><figcaption><p>Interface de Dynamo, Civil 3D (2020 – 2022)</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/c3d-ui-old.png" alt=""><figcaption><p>Interface de Dynamo, Civil 3D (2020 – 2022)</p></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/c3d-ui-new (1).png" alt=""><figcaption><p>Interface de Dynamo, Civil 3D (2023 – aujourd’hui)</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/c3d-ui-new.png" alt=""><figcaption><p>Interface de Dynamo, Civil 3D (2023 – aujourd’hui)</p></figcaption></figure>
 
 Nous vous recommandons de consulter le [blog de Dynamo](https://dynamobim.org/blog/) pour obtenir les informations les plus récentes concernant le développement de Dynamo. Le tableau ci-dessous résume les principales étapes du cycle de vie de Dynamo for Civil 3D.
 
