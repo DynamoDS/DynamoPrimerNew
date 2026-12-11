@@ -10,7 +10,7 @@ Pokud chcete vytvářet složitější modely, které nelze vytvořit z jedné 
 
 K úpravě těles můžete použít [booleovské operace](6-solids.md#boolean-operations). Pojďme vytvořit ostnatou kouli pomocí několika booleovských operací.
 
-![](<../../.gitbook/assets/solids - spiky ball.jpg>)
+![](<../../.gitbook/assets/solids  - spiky ball.jpg>)
 
 > 1. **Sphere.ByCenterPointRadius**: Vytvořte základní těleso.
 > 2. **Topology.Faces**, **Face.SurfaceGeometry**: Vytvořte dotaz na stěny tělesa a převeďte je na geometrie ploch – v tomto případě pracujeme s koulí, která má pouze jednu stěnu.
