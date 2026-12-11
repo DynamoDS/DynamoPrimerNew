@@ -30,11 +30,11 @@
 
 ![](<../../.gitbook/assets/attractor (2).png>)
 
-> 1. “输入”>“基本”>**“Number”**
-> 2. “输入”>“基本”>**“Number Slider”**
-> 3. “几何图形”>“点”>“点”>**“By Coordinates(x,y,z)”**
-> 4. “几何图形”>“修改器”>“几何图形”>**“DistanceTo”**
-> 5. “几何图形”>“曲线”>“圆”>**“ByCenterPointRadius”**
+> 1. “输入”>“基本”> **“Number”**
+> 2. “输入”>“基本”> **“Number Slider”**
+> 3. “几何图形”>“点”>“点”> **“By Coordinates(x,y,z)”**
+> 4. “几何图形”>“修改器”>“几何图形”> **“DistanceTo”**
+> 5. “几何图形”>“曲线”>“圆”> **“ByCenterPointRadius”**
 
 ### 使用导线连接节点
 
@@ -60,7 +60,7 @@
 
 ### 添加 **“代码块”**
 
-如果程序正常运行，我们应该会在三维预览中看到一个穿过吸引器点的圆。这很棒，但我们可能想要添加更多详细信息或更多控件。我们将调整对圆节点的输入，以便可以校准对半径的影响。将另一个 **“Number Slider”** 添加到工作空间，然后双击工作空间的空白区域以添加 **“Code Block”**节点。编辑“Code Block”中的字段，以便指定 `X/Y`。
+如果程序正常运行，我们应该会在三维预览中看到一个穿过吸引器点的圆。这很棒，但我们可能想要添加更多详细信息或更多控件。我们将调整对圆节点的输入，以便可以校准对半径的影响。将另一个 **“Number Slider”** 添加到工作空间，然后双击工作空间的空白区域以添加 **“Code Block”** 节点。编辑“Code Block”中的字段，以便指定 `X/Y`。
 
 ![](<../../.gitbook/assets/attractor (5).png>)
 
@@ -75,7 +75,7 @@
 ![](<../../.gitbook/assets/attractor (6).png>)
 
 > 1. 添加 **“Number Sequence”** 节点并替换 **“Point.ByCoordinates”** 的输入 - 在**“Point.ByCoordinates”**上单击鼠标右键，然后依次选择“连缀”>“叉积”
-> 2. 在**“Point.ByCoordinates”**后添加 **“Flatten”** 节点。要完全展平列表，请将 `amt` 输入保留为默认值 `-1`
+> 2. 在 **“Point.ByCoordinates”** 后添加 **“Flatten”** 节点。要完全展平列表，请将 `amt` 输入保留为默认值 `-1`
 > 3. 三维预览将使用圆栅格进行更新
 
 ### 使用“直接操纵”调整
