@@ -16,7 +16,7 @@ Aplikace Dynamo umožňuje vizuální programování, tedy propojovat prvky, ur�
 
 Uzly a dráty jsou v aplikaci Dynamo klíčovými komponentami, které podporují proces [vizuálního programování](../a_appendix/a-1_visual-programming-and-dynamo.md). Pomáhají vytvořit silné vizuální a systémové vztahy mezi součástmi návrhu. Jednoduchým kliknutím myši snadno propojíte uzly při vývoji a optimalizaci pracovního postupu návrhu.
 
-\![](<../.gitbook/assets/what is dynamo - connecting nodes with wires.gif>)
+![](<../.gitbook/assets/what is dynamo - connecting nodes with wires.gif>)
 
 ## K čemu lze aplikaci Dynamo používat?
 
