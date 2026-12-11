@@ -10,7 +10,7 @@ Pokud chcete vytvářet složitější modely, které nelze vytvořit z jedné 
 
 K úpravě těles můžete použít [booleovské operace](6-solids.md#boolean-operations). Pojďme vytvořit ostnatou kouli pomocí několika booleovských operací.
 
-\![](<../../.gitbook/assets/solids - spiky ball.jpg>)
+![](<../../.gitbook/assets/solids - spiky ball.jpg>)
 
 > 1. **Sphere.ByCenterPointRadius**: Vytvořte základní těleso.
 > 2. **Topology.Faces**, **Face.SurfaceGeometry**: Vytvořte dotaz na stěny tělesa a převeďte je na geometrie ploch – v tomto případě pracujeme s koulí, která má pouze jednu stěnu.
@@ -29,7 +29,7 @@ K úpravě těles můžete použít [booleovské operace](6-solids.md#boolean-o
 
 Booleovské operace jsou složité a jejich výpočet může být pomalý. Pomocí funkce „zmrazení“ je možné pozastavit výpočet vybraných uzlů a všech následných uzlů.
 
-\![](<../../.gitbook/assets/solids - freeze node.jpg>)
+![](<../../.gitbook/assets/solids - freeze node.jpg>)
 
 > 1. Zmrazte operaci sjednocení těles tím, že kliknete pravým tlačítkem myši a vyberete možnost Zmrazit.
 > 2. Vybraný uzel a všechny následné uzly se zobrazí světle šedou průhlednou barvou a související dráty budou zobrazeny přerušovaně. Náhled ovlivněné geometrie bude také zobrazen světle šedou průhlednou barvou. Nyní můžete měnit předcházející hodnoty, aniž by došlo k výpočtu booleovského sjednocení.
