@@ -6,7 +6,7 @@
 
 [ベクトル](2-vectors.md#vector-1)は大きさと方向を表すもので、特定の速度で特定の方向に向かって加速する矢印として描画できます。ベクトルは、Dynamo のモデルにおける主要なコンポーネントです。ベクトルは[Helper]という抽象的なカテゴリに分類されるため、ベクトルを作成しても背景プレビューには何も表示されないことに注意してください。
 
-![Dynamo 内のベクトル](<../../.gitbook/assets/Geometry for Computational Design - vectors.jpg>)
+![Dynamo 内のベクトル](<../../.gitbook/assets/Geometry for Computational Design  - vectors.jpg>)
 
 > 1. ベクトル プレビューの代わりに線分を使用することができます。
 
@@ -20,7 +20,7 @@
 
 [平面](2-vectors.md#plane-1)は 2 次元サーフェスで、無限に広がる平坦なサーフェスとして描画できます。各平面には、原点、X 方向、Y 方向、Z (上)方向があります。
 
-![Dynamo 内の平面](<../../.gitbook/assets/Geometry for Computational Design - plane.jpg>)
+![Dynamo 内の平面](<../../.gitbook/assets/Geometry for Computational Design  - plane.jpg>)
 
 > 1. 平面は抽象的な概念ですが、平面には基準点があるため、空間内で平面の場所を特定することができます。
 > 2. Dynamo では、平面は背景プレビューにレンダリングされます。
