@@ -92,14 +92,14 @@ Dynamo 中的颜色是使用 ARGB 输入创建的。这对应于 Alpha、红、�
 ![](<../../.gitbook/assets/color - basic helix with colors 04.jpg>)
 
 > 1. **Math.RemapRange**：将 **“Geometry.DistanceTo”** 输出连接到数字输入。
-> 2. **代码块：**将值为 _0.01_ 的代码块连接到_“newMin”_输入，将值为 _1_ 的代码块连接到_“newMax”_输入。
+> 2. **代码块：** 将值为 _0.01_ 的代码块连接到_“newMin”_输入，将值为 _1_ 的代码块连接到_“newMax”_输入。
 > 3. **Watch**：将 **“Math.RemapRange”** 输出连接到一个节点，并将 **“Geometry.DistanceTo”** 输出连接到另一个节点。比较结果。
 
 此步骤已将距离列表重新映射为较小的范围。我们可以编辑 _“newMin”_ 和 _“newMax”_ 值，但我们认为合适。这些值将重新映射并在整个域中具有相同的 _分布率_。
 
 ![](<../../.gitbook/assets/color - basic helix with colors 05.jpg>)
 
-> 1. **Sphere.ByCenterPointRadius：**将**“Math.RemapRange”**输出连接到_“radius”_输入，将原始**“Point.ByCoordinates”**输出连接到_“centerPoint”_输入。
+> 1. **Sphere.ByCenterPointRadius：** 将**“Math.RemapRange”**输出连接到_“radius”_输入，将原始**“Point.ByCoordinates”**输出连接到_“centerPoint”_输入。
 
 更改数字滑块的值，并观察球体更新的大小。现在，我们有了一个参数化夹具
 
@@ -121,9 +121,9 @@ Dynamo 中的颜色是使用 ARGB 输入创建的。这对应于 Alpha、红、�
 ![](<../../.gitbook/assets/color - basic helix with colors 09.jpg>)
 
 > 1. **Color.ByARGB**：这是我们要为创建两种颜色所执行的操作。尽管此过程看起来可能有些古怪，但它与其他软件中的 RGB 颜色相同，我们只需使用可视化编程即可实现。
-> 2. **Code Block：**创建由 _0_ 和 _255_ 组成的两个值。将两个输出连接到与上图一致的两个 **“Color.ByARGB”** 输入（或创建您最喜欢的两种颜色）。
+> 2. **Code Block：** 创建由 _0_ 和 _255_ 组成的两个值。将两个输出连接到与上图一致的两个 **“Color.ByARGB”** 输入（或创建您最喜欢的两种颜色）。
 > 3. **Color Range**： _“colors”_ 输入要求一列颜色。我们需要基于上一步中创建的两种颜色创建此列表。
-> 4. **List.Create：**将两种颜色合并到一个列表中。将输出连接到 **“Color Range”** 的 _“colors”_ 输入。
+> 4. **List.Create：** 将两种颜色合并到一个列表中。将输出连接到 **“Color Range”** 的 _“colors”_ 输入。
 
 ![](<../../.gitbook/assets/color - basic helix with colors 10.jpg>)
 
@@ -150,11 +150,11 @@ Dynamo 中的颜色是使用 ARGB 输入创建的。这对应于 Alpha、红、�
 
 ![](<../../.gitbook/assets/color - color on surface 02.jpg>)
 
-> 1. **File Path：**选择要取样的图像文件以获取下游像素数据
+> 1. **File Path：** 选择要取样的图像文件以获取下游像素数据
 > 2. 使用 **“File.FromPath”** 将文件路径转化为某个文件，然后传递给 **“Image.ReadFromFile”** 以输出图像进行采样
-> 3. **Image.Pixels：**输入某个图像并提供要沿图像的 X 和 Y 标注使用的样例值。
-> 4. **Slider：**为**“Image.Pixels”**提供样例值
-> 5. **Display.BySurfaceColors：**在整个曲面上分别沿 X 和 Y 映射颜色值数组
+> 3. **Image.Pixels：** 输入某个图像并提供要沿图像的 X 和 Y 标注使用的样例值。
+> 4. **Slider：** 为**“Image.Pixels”**提供样例值
+> 5. **Display.BySurfaceColors：** 在整个曲面上分别沿 X 和 Y 映射颜色值数组
 
 输出曲面的特写预览，分辨率为 400x300 样例
 
