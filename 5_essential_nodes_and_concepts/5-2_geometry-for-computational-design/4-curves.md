@@ -20,13 +20,13 @@
 
 [Отрезок](4-curves.md#lines) состоит из набора точек. В каждом отрезке должно быть не менее 2 точек. Один из наиболее распространенных способов создания отрезка в Dynamo — использование  ``Line.ByStartPointEndPoint` для создания отрезка в Dynamo.
 
-\![](<../images/curves - line by start point end point.jpg>)
+![](<../images/curves - line by start point end point.jpg>)
 
 ### NURBS-кривая
 
 [NURBS](4-curves.md#nurbs-+-polycurves) — это модель, используемая для точного представления кривых и поверхностей. Создайте синусоидальную кривую в Dynamo с помощью двух различных методов создания кривых NURBS и сравните результаты.
 
-\![](<../images/curves - Nurbs Curves.jpg>)
+![](<../images/curves - Nurbs Curves.jpg>)
 
 > 1. Узел _NurbsCurve.ByControlPoints_ в качестве управляющих точек использует список точек.
 > 2. Узел _NurbsCurve.ByPoints_ создает кривую по списку точек.
