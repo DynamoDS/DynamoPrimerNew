@@ -10,7 +10,7 @@
 | --------------------------------------------------- | ----------------- | -------------------------- | ------------ |
 | ![](<../../.gitbook/assets/addition (2).jpg>)       | 加 (**+**)       | var[]...[]、var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Subtraction (3).jpg>)    | 減 (**-**)  | var[]...[]、var[]...[] | var[]...[] |
-| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | 乘 (**\\***) | var[]...[]、var[]...[] | var[]...[] |
+| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | 乘 (*) | var[]...[]、var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Division (2).jpg>)       | 除 (**/**)    | var[]...[]、var[]...[] | var[]...[] |
 
 ## 練習：黃金螺旋線公式
