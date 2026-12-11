@@ -12,7 +12,7 @@ Aplikace Dynamo definuje sítě pomocí datové struktury vrcholu plochy. Na zá
 
 K vytvoření sítě je potřeba seznam vrcholů a systém seskupení těchto vrcholů do plochy nazývané skupina indexů.
 
-\![](<../images/meshes - mesh elements.jpg>)
+![](<../images/meshes - mesh elements.jpg>)
 
 > 1. Seznam vrcholů
 > 2. Seznam indexových skupin pro definování ploch
@@ -25,7 +25,7 @@ Knihovna také poskytuje nástroje k úpravám sítí, opravě sítí nebo extr
 
 Příklad použití tohoto balíčku naleznete v [případových studiích balíčku Mesh Toolkit](https://github.com/DynamoDS/Dynamo/wiki/Dynamo-Mesh-Toolkit#nodes).
 
-\![Sada nástrojů sítě](<../images/meshes - mesh toolkit standford bunny.jpg>)
+![Sada nástrojů sítě](<../images/meshes - mesh toolkit standford bunny.jpg>)
 
 ## Podrobné informace...
 
