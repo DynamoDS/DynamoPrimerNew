@@ -10,7 +10,7 @@ Los operadores son un conjunto de componentes que utilizan funciones algebraicas
 | --------------------------------------------------- | ----------------- | -------------------------- | ------------ |
 | ![](<../../.gitbook/assets/addition (2).jpg>)       | Sumar (**+**)       | var[]...[], var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Subtraction (3).jpg>)    | Restar (**-**)  | var[]...[], var[]...[] | var[]...[] |
-| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | Multiplicar (*****) | var[]...[], var[]...[] | var[]...[] |
+| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | Multiplicar (*) | var[]...[], var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Division (2).jpg>)       | Dividir (**/**)    | var[]...[], var[]...[] | var[]...[] |
 
 ## Ejercicio: la fórmula de la espiral dorada
