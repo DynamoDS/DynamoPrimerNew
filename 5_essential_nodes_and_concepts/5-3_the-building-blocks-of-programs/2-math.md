@@ -10,7 +10,7 @@ Les opérateurs sont un ensemble de composants qui utilisent des fonctions algé
 | --------------------------------------------------- | ----------------- | -------------------------- | ------------ |
 | ![](<../../.gitbook/assets/addition (2).jpg>)       | Ajouter (**+**)       | var[]…[], var[]…[] | var[]...[] |
 | ![](<../../.gitbook/assets/Subtraction (3).jpg>)    | Soustraire (**-**)  | var[]…[], var[]…[] | var[]...[] |
-| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | Multiplier ( ***** ) | var[]…[], var[]…[] | var[]…[] |
+| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | Multiplier ( * ) | var[]…[], var[]…[] | var[]…[] |
 | ![](<../../.gitbook/assets/Division (2).jpg>)       | Diviser (**/**)    | var[]…[], var[]…[] | var[]…[] |
 
 ## Exercice : Formule de la clothoïde dorée
