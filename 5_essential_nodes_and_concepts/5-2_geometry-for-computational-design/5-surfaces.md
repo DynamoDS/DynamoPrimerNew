@@ -10,7 +10,7 @@
 
 Импортируйте в Dynamo и проанализируйте объект Surface в конкретном параметре, чтобы узнать, какие сведения можно извлечь.
 
-\![](<../images/surfaces - surface in dynamo.jpg>)
+![](<../images/surfaces - surface in dynamo.jpg>)
 
 > 1. _Surface.PointAtParameter_ возвращает объект Point в заданной координате UV.
 > 2. _Surface.NormalAtParameter_ возвращает вектор нормали в заданной координате UV.
