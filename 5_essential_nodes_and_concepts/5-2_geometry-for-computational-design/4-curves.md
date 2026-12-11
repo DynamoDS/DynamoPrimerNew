@@ -20,13 +20,13 @@ Las [curvas](4-curves.md#deep-dive-into...) son el primer tipo de datos geométr
 
 Una [línea](4-curves.md#lines) está formada por un conjunto de puntos; cada línea tiene al menos dos puntos. Una de las formas más habituales de crear líneas en Dynamo es utilizar `Line.ByStartPointEndPoint`![](images/5-2/4/Linebystartpointendpoint.jpg).
 
-\![](<../../.gitbook/assets/curves - line by start point end point.jpg>)
+![](<../../.gitbook/assets/curves - line by start point end point.jpg>)
 
 ### Curva NURBS
 
 [NURBS](4-curves.md#nurbs-+-polycurves) es un modelo que se utiliza para representar curvas y superficies con precisión. Una curva de seno en Dynamo mediante dos métodos diferentes para crear curvas NURBS a fin de comparar los resultados.
 
-\![](<../../.gitbook/assets/curves - Nurbs Curves.jpg>)
+![](<../../.gitbook/assets/curves - Nurbs Curves.jpg>)
 
 > 1. _NurbsCurve.ByControlPoints_ utiliza la lista de puntos como puntos de control.
 > 2. _NurbsCurve.ByPoints_ dibuja una curva a través de la lista de puntos.
