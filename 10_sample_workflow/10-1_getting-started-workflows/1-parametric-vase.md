@@ -48,7 +48,7 @@ Dejaremos el valor por defecto de _centerPoint_, pero añadiremos un **control d
 
 Este nodo es algo diferente al anterior, ya que contiene un control deslizante. Puede utilizar la interfaz para cambiar el valor de salida del control deslizante.
 
-\![](<../../.gitbook/assets/vase13 (1).gif>)
+![](<../../.gitbook/assets/vase13 (1).gif>)
 
 El control deslizante se puede configurar mediante el botón desplegable situado a la izquierda del nodo. Vamos a limitar el control deslizante a un valor máximo de 15.
 
@@ -70,7 +70,7 @@ Vamos a seguir añadiendo algunos nodos y conexiones a nuestra lógica para defi
 
 Vamos a copiar estos nodos cuatro veces para que estos círculos definan nuestra superficie; cambie los nombres de los **controles deslizantes de número**, como se muestra a continuación.
 
-\![](<../../.gitbook/assets/vase4 (1).png>)
+![](<../../.gitbook/assets/vase4 (1).png>)
 
 > 1. Los círculos se crean mediante un centro y un radio.
 
@@ -78,7 +78,7 @@ Vamos a copiar estos nodos cuatro veces para que estos círculos definan nuestra
 
 Nos falta un parámetro clave para nuestro jarrón, su altura. Para controlar la altura del jarrón, crearemos otro control deslizante de número. También añadiremos el nodo **Code Block**. Los bloques de código permiten añadir fragmentos de código personalizados al flujo de trabajo. Utilizaremos el bloque de código para multiplicar el control deslizante de altura por diferentes factores para que podamos colocar los círculos a lo largo de la altura del jarrón.
 
-\![](<../../.gitbook/assets/vase15 (1).png>)
+![](<../../.gitbook/assets/vase15 (1).png>)
 
 A continuación, utilizaremos un nodo **Geometry.Translate** para colocar círculos a la altura deseada. Como deseamos distribuir los círculos a través del jarrón, usaremos bloques de código para multiplicar el parámetro de altura por un factor.
 
