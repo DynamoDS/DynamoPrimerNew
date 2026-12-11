@@ -10,7 +10,7 @@
 | --------------------------------------------------- | ----------------- | -------------------------- | ------------ |
 | ![](<../../.gitbook/assets/addition (2).jpg>)       | 加算(**+**)       | var[]...[], var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Subtraction (3).jpg>)    | 減算(**-**)  | var[]...[], var[]...[] | var[]...[] |
-| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | 乗算( ***** ) | var[]...[], var[]...[] | var[]...[] |
+| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | 乗算( * ) | var[]...[], var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Division (2).jpg>)       | 除算(**/**)    | var[]...[], var[]...[] | var[]...[] |
 
 ## 演習: 黄金螺旋式
