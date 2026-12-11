@@ -73,7 +73,7 @@ b. No modo de **Visualização 3D**
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)Aproximar zoom
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)Afastar zoom
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)Pan
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
 * Com o mouse:
   * Role com botão do meio do mouse para cima e para baixo – Aproximar/afastar o zoom
   * Clique com o botão do meio do mouse e arraste – Pan
