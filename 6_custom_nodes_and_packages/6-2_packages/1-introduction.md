@@ -22,11 +22,11 @@ Haga clic en Instalar para añadir este paquete a la biblioteca y acepte la conf
 
 Observe que ahora tenemos otro grupo en la biblioteca de Dynamo denominado "buildz". Este nombre hace referencia al desarrollador del paquete y el nodo personalizado se encuentra en este grupo. Podemos empezar a utilizarlo al instante.
 
-\![](<../../.gitbook/assets/package introduction - installing a package 03.jpg>)
+![](<../../.gitbook/assets/package introduction - installing a package 03.jpg>)
 
 Utilice **Code Block** para definir rápidamente una rejilla rectangular, generar el resultado en un nodo **Polygon.ByPoints** y, posteriormente, en un nodo **Surface.ByPatch** a fin de ver la lista de paneles rectangulares que acaba de crear.
 
-\![](<../../.gitbook/assets/package introduction - installing a package 04.jpg>)
+![](<../../.gitbook/assets/package introduction - installing a package 04.jpg>)
 
 ### Instalación de la carpeta de paquetes: DynamoUnfold
 
@@ -40,7 +40,7 @@ Esta vez, buscaremos _"DynamoUnfold"_, todo en una sola palabra. Cuando aparezca
 
 En la biblioteca de Dynamo, tenemos un grupo de _DynamoUnfold_ con varias categorías y nodos personalizados.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 02.jpg>)
+![](<../../.gitbook/assets/package introduction - installing package folder 02.jpg>)
 
 Ahora, veamos la estructura de archivos del paquete.
 
@@ -52,7 +52,7 @@ Ahora, veamos la estructura de archivos del paquete.
 
 Esto nos llevará al directorio raíz del paquete. Observe que hay tres carpetas y un archivo.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 05.jpg>)
+![](<../../.gitbook/assets/package introduction - installing package folder 05.jpg>)
 
 > 1. La carpeta _bin_ contiene archivos .dll. Este paquete de Dynamo se desarrolló mediante el uso de Zero-Touch, por lo que los nodos personalizados se guardan en esta carpeta.
 > 2. La carpeta _dyf_ contiene los nodos personalizados. Este paquete no se desarrolló mediante nodos personalizados de Dynamo, por lo que esta carpeta está vacía para este paquete.
@@ -87,7 +87,7 @@ Otra forma de descubrir los paquetes de Dynamo es explorar el sitio web de [Dyna
 
 Si desea ver dónde se guardan los archivos de los paquetes, en el panel de navegación superior haga clic en Dynamo > Preferencias > Configuración de paquetes > Ubicaciones de archivo de nodos y paquetes, donde podrá encontrar el directorio de la carpeta raíz actual.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 08.png>)
+![](<../../.gitbook/assets/package introduction - installing package folder 08.png>)
 
 Por defecto, los paquetes se instalan en una ubicación similar a esta ruta de carpeta: _C:/Usuarios/[nombre de usuario]/AppData/Roaming/Dynamo/[Versión de Dynamo]_.
 
