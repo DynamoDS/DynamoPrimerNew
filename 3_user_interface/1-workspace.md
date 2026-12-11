@@ -73,7 +73,7 @@ b. Im **3D-Vorschaumodus**
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)Vergrößern
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)Verkleinern
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)Schwenken
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
 * Mit der Maus:
   * Mausrad nach oben/unten drehen – Vergrößern/Verkleinern
   * Klicken und ziehen mit der mittleren Maustaste – Schwenken
