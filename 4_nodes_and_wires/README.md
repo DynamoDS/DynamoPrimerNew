@@ -8,7 +8,7 @@
 
 Большинство узлов Dynamo состоит из пяти частей. За некоторыми исключениями (например, входные узлы) в большинстве своем узлы имеют следующую структуру.
 
-\![](<../.gitbook/assets/nodes and wires - nodes anatomy.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes anatomy.jpg>)
 
 > 1. Имя: имя узла, имеющее формат `Category.Name`.
 > 2. Основная часть узла: если щелкнуть ее правой кнопкой мыши, отобразятся параметры, действующие на уровне узла.
@@ -26,7 +26,7 @@
 Совет. Наведите указатель на порт, чтобы увидеть подсказку о требуемом типе данных.
 {% endhint %}
 
-\![](<../.gitbook/assets/nodes and wires - nodes input and tooltip.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes input and tooltip.jpg>)
 
 > 1. Метка порта
 > 2. Подсказка
@@ -53,13 +53,13 @@
 
 #### Обработка узлов с ошибками и предупреждениями
 
-Если визуальная программа содержит предупреждения или ошибки, то Dynamo предоставляет подробную информацию о проблеме. Над именем каждого желтого узла отображается подсказка. Наведите указатель на значок предупреждения \![](<../.gitbook/assets/nodes and wires - node warning icon.png>) или ошибки \![](<../.gitbook/assets/nodes and wires - node error icon.png>), чтобы узнать подробности.
+Если визуальная программа содержит предупреждения или ошибки, то Dynamo предоставляет подробную информацию о проблеме. Над именем каждого желтого узла отображается подсказка. Наведите указатель на значок предупреждения ![](<../.gitbook/assets/nodes and wires - node warning icon.png>) или ошибки ![](<../.gitbook/assets/nodes and wires - node error icon.png>), чтобы узнать подробности.
 
 {% hint style="info" %}
 Совет. Используя информацию из подсказки, проверьте узлы, предшествующие текущему, на наличие ошибок в типе или структуре требуемых данных.
 {% endhint %}
 
-\![](<../.gitbook/assets/nodes and wires - nodes with warning tooltip.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes with warning tooltip.jpg>)
 
 > 1. Подсказка с предупреждением: не указанные данные или значение Null не могут использоваться как данные типа Double (то есть, число).
 > 2. Используйте узел Watch, чтобы просмотреть входные данные.
@@ -85,7 +85,7 @@
 
 Порты ввода находятся слева от узлов, а порты вывода — справа, поэтому можно сказать, что поток выполнения операций в программе направлен слева направо.
 
-\![](<../.gitbook/assets/nodes and wires - flow of data (1).jpg>)
+![](<../.gitbook/assets/nodes and wires - flow of data (1).jpg>)
 
 ### Создание проводов <a href="#creating-wires" id="creating-wires"></a>
 
@@ -93,7 +93,7 @@
 
 Данные всегда проходят по проводам в направлении от вывода к вводу, однако последовательность выбора соединяемых портов не играет роли и может быть любой.
 
-\![](<../.gitbook/assets/nodes and wires - creating a wire.gif>)
+![](<../.gitbook/assets/nodes and wires - creating a wire.gif>)
 
 ### Редактирование проводов <a href="#editing-wires" id="editing-wires"></a>
 
@@ -105,21 +105,21 @@
 
 * Чтобы удалить провод, перетащите его в сторону от узла, а затем щелкните в рабочем пространстве.
 
-\![](<../.gitbook/assets/nodes and wires - edit wires remove.gif>)
+![](<../.gitbook/assets/nodes and wires - edit wires remove.gif>)
 
 * Чтобы повторно соединить несколько проводов, щелкните нужные элементы при нажатой клавише SHIFT.
 
-\![](<../.gitbook/assets/nodes and wires - edit multi ports.gif>)
+![](<../.gitbook/assets/nodes and wires - edit multi ports.gif>)
 
 * Чтобы дублировать провод, щелкните нужный элемент при нажатой клавише CTRL.
 
-\![](<../.gitbook/assets/nodes and wires - duplicate wire.gif>)
+![](<../.gitbook/assets/nodes and wires - duplicate wire.gif>)
 
 #### Провода по умолчанию и выделенные провода <a href="#wire-previews" id="wire-previews"></a>
 
 По умолчанию провода отображаются при просмотре как серые прерывистые линии. При выборе узла все подключенные к нему провода выделяются голубым цветом, как и сам узел.
 
-\![](<../.gitbook/assets/nodes and wires - default vs highlighted wires.jpg>)
+![](<../.gitbook/assets/nodes and wires - default vs highlighted wires.jpg>)
 
 > 1. Выделенный провод
 > 2. Провод по умолчанию
@@ -130,10 +130,10 @@
 
 В данном случае бледно-голубым цветом будут отображаться только выбранные узлы и соединенные с ними провода.
 
-\![](<../.gitbook/assets/nodes and wires - hide wires setting (1).gif>)
+![](<../.gitbook/assets/nodes and wires - hide wires setting (1).gif>)
 
 #### Скрытие отдельных проводов
 
 Чтобы скрыть только выбранный провод, щелкните правой кнопкой мыши вывод узла и выберите «Скрыть провода».
 
-\![](<../.gitbook/assets/nodes and wires - hide selected wire.gif>)
+![](<../.gitbook/assets/nodes and wires - hide selected wire.gif>)
