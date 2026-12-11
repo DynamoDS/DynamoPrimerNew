@@ -6,7 +6,7 @@
 
 Les [courbes ](4-curves.md#deep-dive-into...)sont le premier type de données géométriques abordé. Elles ont un jeu de propriétés descriptives de forme plus familier : courbe ou droite ? Longue ou courte ? N’oubliez pas que les points restent des blocs de construction permettant de définir n’importe quel élément d’une ligne à une spline et tous les types de courbes entre les deux.
 
-![Types de courbes](<../../.gitbook/assets/CurveTypes (1).jpg>)
+![Types de courbes](<../../.gitbook/assets/CurveTypes.jpg>)
 
 > 1. Ligne
 > 2. Polyligne
