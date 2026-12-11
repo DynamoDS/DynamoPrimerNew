@@ -10,7 +10,7 @@ Si deseamos crear modelos más complejos que no se puedan crear a partir de una 
 
 Puede utilizar [operaciones booleanas](6-solids.md#boolean-operations) para modificar sólidos. Vamos a utilizar algunas operaciones booleanas para crear una bola llena de puntas.
 
-\![](<../../.gitbook/assets/solids  - spiky ball.jpg>)
+![](<../../.gitbook/assets/solids  - spiky ball.jpg>)
 
 > 1. **Sphere.ByCenterPointRadius**: cree el sólido base.
 > 2. **Topology.Faces**, **Face.SurfaceGeometry**: consulte las caras del sólido y conviértalas en geometría de superficie; en este caso, la esfera solo tiene una cara.
@@ -29,7 +29,7 @@ Puede utilizar [operaciones booleanas](6-solids.md#boolean-operations) para modi
 
 Las operaciones booleanas son complejas y pueden resultar lentas de calcular. Puede utilizar la función "Bloquear" para suspender la ejecución de nodos seleccionados y nodos descendentes afectados.
 
-\![](<../../.gitbook/assets/solids - freeze node.jpg>)
+![](<../../.gitbook/assets/solids - freeze node.jpg>)
 
 > 1. Utilice el menú contextual para bloquear la operación de unión de sólidos.
 > 2. El nodo seleccionado y todos los nodos descendentes se previsualizan en modo atenuado con un color gris claro y los cables afectados se muestran como líneas continuas. La vista preliminar de la geometría afectada también se mostrará atenuada. Ahora puede cambiar los valores ascendentes sin calcular la unión booleana.
