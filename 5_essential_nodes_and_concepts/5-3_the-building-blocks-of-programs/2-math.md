@@ -10,7 +10,7 @@ Operatory to zestaw komponentów, w których używane są funkcje algebraiczne z
 | --------------------------------------------------- | ----------------- | -------------------------- | ------------ |
 | ![](<../../.gitbook/assets/addition (2).jpg>)       | Dodawanie (**+**)       | var[]...[], var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Subtraction (3).jpg>)    | Odejmowanie (**-**)  | var[]...[], var[]...[] | var[]...[] |
-| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | Mnożenie (*****) | var[]...[], var[]...[] | var[]...[] |
+| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | Mnożenie (*) | var[]...[], var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Division (2).jpg>)       | Dzielenie (**/**)    | var[]...[], var[]...[] | var[]...[] |
 
 ## Ćwiczenie: formuła złotej spirali
