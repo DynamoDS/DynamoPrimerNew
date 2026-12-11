@@ -6,7 +6,7 @@ Dynamo Hype Video
 
 ## Para Dynamo v2.13 y versiones posteriores
 
-\![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
+![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
 
 > Dynamo es una plataforma de programación visual de código abierto para diseñadores.
 
