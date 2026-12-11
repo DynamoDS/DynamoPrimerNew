@@ -73,7 +73,7 @@ b. In modalità di **anteprima 3D**
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)Zoom avanti
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)Zoom indietro
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)Panoramica
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbita
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbita
 * Utilizzando il mouse:
   * Scorrere il pulsante centrale del mouse su/giù - Zoom avanti/indietro
   * Fare clic con il pulsante centrale del mouse e trascinare - Panoramica
