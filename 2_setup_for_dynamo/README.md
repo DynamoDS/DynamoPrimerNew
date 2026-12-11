@@ -4,7 +4,7 @@
 
 Dynamo to aktywny projekt programowania typu open source. Zapoznaj się z [listą oprogramowania obsługującego dodatek Dynamo](http://dynamobim.org/download/).
 
-\![](<../.gitbook/assets/setup for dynamo - dynamo revit.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo civil 3D.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo alias design.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo formit.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo advance steel.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo robot structural analysis.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo forma.png>)
+![](<../.gitbook/assets/setup for dynamo - dynamo revit.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo civil 3D.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo alias design.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo formit.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo advance steel.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo robot structural analysis.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo forma.png>)
 
 ### Uruchamianie dodatku Dynamo jako rozszerzenia
 
@@ -27,11 +27,11 @@ Jeśli chcesz używać dodatku Dynamo jako samodzielnej aplikacji. Czytaj dalej,
 
 Na stronie pobierania są dostępne wersje oficjalne, wcześniejsze oraz wstępne. Przejdź na stronę [Get Dynamo](http://dynamobim.org/download/) (Uzyskaj aplikację Dynamo) i kliknij opcję **Download** (Pobierz), aby uzyskać oficjalną wydaną wersję.
 
-\![](<../.gitbook/assets/image (1).png>)
+![](<../.gitbook/assets/image (1).png>)
 
 Jeśli szukasz wersji poprzednich lub eksperymentalnych („bleeding edge”), wszystkie wersje można znaleźć w dolnej sekcji na tej samej stronie.
 
-\![](<../.gitbook/assets/03-02 Dynamo Sandbox All builds.png>)
+![](<../.gitbook/assets/03-02 Dynamo Sandbox All builds.png>)
 
 {% hint style="info" %}
 W wersjach eksperymentalnych („bleeding edge”) mogą być dostępne niektóre nowe i eksperymentalne funkcje, które nie zostały jeszcze w pełni przetestowane, dlatego mogą być niestabilne. Korzystając z takiej wersji, możesz wykryć błędy lub problemy i pomóc nam doskonalić tę aplikację przez zgłoszenie problemów naszemu zespołowi.
@@ -47,21 +47,21 @@ Aby wykonać ten krok, pobierz i zainstaluj na komputerze program [7zip](https:/
 
 Kliknij prawym przyciskiem myszy plik zip i wybierz opcję **Wyodrębnij wszystkie**.
 
-\![](<../.gitbook/assets/03-03 Extract zip file.png>)
+![](<../.gitbook/assets/03-03 Extract zip file.png>)
 
 Wybierz miejsce docelowe, aby rozpakować wszystkie pliki.
 
-\![](<../.gitbook/assets/03-04 Extract destination folder.png>)
+![](<../.gitbook/assets/03-04 Extract destination folder.png>)
 
 #### Uruchamianie
 
 W folderze docelowym kliknij dwukrotnie plik **DynamoSandbox.exe**, aby go uruchomić.
 
-\![](<../.gitbook/assets/03-05 Dynamo exe.jpg>)
+![](<../.gitbook/assets/03-05 Dynamo exe.jpg>)
 
 Zostanie wyświetlony ekran startowy aplikacji DynamoSandbox, jak to tutaj pokazano.
 
-\![](<../.gitbook/assets/03-06 Dynamo startup screen.png>)
+![](<../.gitbook/assets/03-06 Dynamo startup screen.png>)
 
 Gratulacje, konfiguracja do korzystania z aplikacji DynamoSandbox jest gotowa.
 
