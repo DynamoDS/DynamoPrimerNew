@@ -19,11 +19,11 @@ Se si desidera visualizzare la dimostrazione dei workflow di Dynamo, sono stati 
 
 * [Vaso parametrico](../10_sample_workflow/10-1_getting-started-workflows/1-parametric-vase.md)
 
-\![](<../.gitbook/assets/vase1 (3).gif>)
+![](<../.gitbook/assets/vase1 (3).gif>)
 
 * [Punti attrattore](../10_sample_workflow/10-1_getting-started-workflows/2-attractor-points.md)
 
-\![](<../.gitbook/assets/attractor1 (1).gif>)
+![](<../.gitbook/assets/attractor1 (1).gif>)
 
 {% hint style="info" %}
 Nei capitoli successivi sono disponibili altri esercizi specifici per gli argomenti, poiché vengono trattati argomenti diversi su Dynamo. Gli **esercizi** sono in genere disponibili nell'ultima sezione di ogni pagina.
