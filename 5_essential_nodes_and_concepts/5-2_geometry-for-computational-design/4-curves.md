@@ -18,7 +18,7 @@
 
 ### 线
 
-[直线](4-curves.md#lines)由一组点组成，每条直线至少有 2 个点。在 Dynamo 中创建直线的最常见方法之一是使用  ``Line.ByStartPointEndPoint` 在 Dynamo 中创建直线。
+[直线](4-curves.md#lines)由一组点组成，每条直线至少有 2 个点。在 Dynamo 中创建直线的最常见方法之一是使用  `Line.ByStartPointEndPoint` ![](../../.gitbook/assets/Linebystartpointendpoint.jpg) 在 Dynamo 中创建直线。
 
 ![](<../../.gitbook/assets/curves - line by start point end point (1).jpg>)
 
