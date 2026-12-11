@@ -6,7 +6,7 @@ Dynamo Hype-Video
 
 ## Für Dynamo Version 2.13 und höher
 
-\![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
+![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
 
 > Dynamo ist eine Open-Source-Plattform zur visuellen Programmierung, die für Konstrukteure konzipiert ist.
 
