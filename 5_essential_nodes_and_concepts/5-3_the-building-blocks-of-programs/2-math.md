@@ -10,7 +10,7 @@ Gli operatori sono un insieme di componenti che utilizzano funzioni algebriche c
 | --------------------------------------------------- | ----------------- | -------------------------- | ------------ |
 | ![](<../../.gitbook/assets/addition (2).jpg>)       | Add (**+**)       | var[]...[], var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Subtraction (3).jpg>)    | Subtract (**-**)  | var[]...[], var[]...[] | var[]...[] |
-| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | Multiply (*****) | var[]...[], var[]...[] | var[]...[] |
+| ![](<../../.gitbook/assets/Multiplication (3).jpg>) | Multiply (*) | var[]...[], var[]...[] | var[]...[] |
 | ![](<../../.gitbook/assets/Division (2).jpg>)       | Divide (**/**)    | var[]...[], var[]...[] | var[]...[] |
 
 ## Esercizio: Formula della spirale aurea
