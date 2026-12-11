@@ -67,7 +67,7 @@ _“List.Count”_ 节点简单明了：它计算列表中值的数量，并返�
 
 ![Count](<../../.gitbook/assets/working with list - list operation - list count.jpg>)
 
-> 1. **“List.Count”**节点会返回**“Line.ByStartPointEndPoint”**节点中线的数量。在本例中，该值为 10，表示与从原始 **“Code Block”** 节点创建的点数一致。
+> 1. **“List.Count”** 节点会返回**“Line.ByStartPointEndPoint”**节点中线的数量。在本例中，该值为 10，表示与从原始 **“Code Block”** 节点创建的点数一致。
 
 ### List.GetItemAtIndex
 
