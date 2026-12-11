@@ -341,7 +341,7 @@ namespace CustomNodeModel.CustomNodeModel
 
 一般的な原因は、ポートを再作成するコンストラクタを使用してノードを作成したことによるものです。その場合、ポートをロードしたコンストラクタを使用する必要があります。これらのコンストラクタには通常、`[JsonConstructor]` マークが付いています。_次のサンプルを参照してください_。
 
-\![破損した JSON](<../../.gitbook/assets/broken-json (1).jpg>)
+![破損した JSON](<../../.gitbook/assets/broken-json (1).jpg>)
 
 これは次のような場合に発生します。
 
