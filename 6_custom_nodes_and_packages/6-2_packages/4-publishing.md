@@ -2,7 +2,7 @@
 
 Dans les sections précédentes, vous avez découvert en détail comment configurer le package _MapToSurface_ avec des nœuds personnalisés et des fichiers d’exemple. Mais comment publier un package développé localement ? Cette étude de cas montre comment publier un package à partir d’un ensemble de fichiers dans un dossier local.
 
-\![](<../../.gitbook/assets/develop package - custom nodes 01 (2).jpg>)
+![](<../../.gitbook/assets/develop package - custom nodes 01 (2).jpg>)
 
 Il existe de nombreuses façons de publier un package. Voici le processus recommandé :**publier localement, développer localement, puis publier en ligne**. Vous allez commencer par un dossier contenant tous les fichiers du package.
 
@@ -30,7 +30,7 @@ Vous pouvez publier des nœuds et des packages personnalisés à partir de Dynam
 
 Il s'agit de la première soumission du package, et tous les fichiers d'exemple et les nœuds personnalisés sont placés dans un dossier unique. Maintenant que ce dossier est prêt, vous pouvez effectuer le chargement dans le gestionnaire de package Dynamo.
 
-\![](<../../.gitbook/assets/publish a package - publish locally 01.jpg>)
+![](<../../.gitbook/assets/publish a package - publish locally 01.jpg>)
 
 > 1. Ce dossier contient cinq nœuds personnalisés (.dyf).
 > 2. Ce dossier contient également cinq fichiers d'exemple (.dyn) et un fichier vectoriel importé (.svg). Ces fichiers serviront d’exercices préliminaires pour montrer à l’utilisateur comment utiliser les nœuds personnalisés.
@@ -61,7 +61,7 @@ Publiez en cliquant sur « Publier localement » (1). Si vous suivez cet exerc
 
 Une fois la publication terminée, les nœuds personnalisés doivent être disponibles dans le groupe « DynamoPrimer » ou dans votre bibliothèque Dynamo.
 
-\![](<../../.gitbook/assets/develop package - install package 02 (2).jpg>)
+![](<../../.gitbook/assets/develop package - install package 02 (2).jpg>)
 
 Examinons maintenant le répertoire racine pour voir comment Dynamo a organisé le package que nous venons de créer. Pour ce faire, allez dans l’onglet Packages installés > à côté de MapToSurface, cliquez sur le menu des points verticaux > sélectionnez Afficher le répertoire racine.
 
@@ -69,7 +69,7 @@ Examinons maintenant le répertoire racine pour voir comment Dynamo a organisé 
 
 Le répertoire racine se trouve à l’emplacement local de votre package (n’oubliez pas que vous avez publié le package « localement »). Dynamo utilise actuellement ce dossier pour lire les nœuds personnalisés. Il est donc important de publier localement le répertoire dans un emplacement permanent (par exemple, pas sur votre bureau). Voici la répartition du dossier du package Dynamo :
 
-\![](<../../.gitbook/assets/publish a package - publish locally 06.jpg>)
+![](<../../.gitbook/assets/publish a package - publish locally 06.jpg>)
 
 > 1. Le dossier _bin_ contient les fichiers .dll créés avec des bibliothèques C# ou Zero Touch. Étant donné qu’il n’en existe pas pour ce package, ce dossier est vide pour cet exemple.
 > 2. Le dossier _dyf_ contient les nœuds personnalisés. L’ouverture de ce dossier permet d’afficher tous les nœuds personnalisés (fichiers .dyf) de ce package.
