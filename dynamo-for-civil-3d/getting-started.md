@@ -70,7 +70,7 @@ Les nœuds de la bibliothèque sont regroupés en catégories logiques en foncti
 
 Voici à quoi devrait ressembler votre graphique final.
 
-<figure><img src="../.gitbook/assets/c3d-text-create-final.png" alt=""><figcaption><p>Graphique final</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/c3d-text-create-final.png" alt=""><figcaption><p>The finished graph</p></figcaption></figure>
 
 Voici un résumé de ce que vous avez fait ici :
 
@@ -92,13 +92,13 @@ Une fois de retour dans Civil 3D, assurez-vous que l’onglet **Modèle** est s�
 Si le texte n’est pas visible, vous devrez peut-être exécuter la commande ZOOM -> VERS L’ÉTENDUE pour effectuer un zoom à l’endroit approprié.
 {% endhint %}
 
-<figure><img src="../.gitbook/assets/c3d-create-text-result (1).png" alt="" width="413"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/c3d-create-text-result.png" alt="" width="413"><figcaption></figcaption></figure>
 
 Bravo ! Vous allez maintenant modifier le texte.
 
 Dans votre graphique Dynamo, modifiez quelques valeurs d’entrée, telles que la chaîne de texte, les coordonnées du point d’insertion, etc. Vous devriez voir le texte s’actualiser automatiquement dans Civil 3D. Notez également que si vous déconnectez l’un des ports d’entrée, le texte est supprimé. Si vous reconnectez tous les ports, le texte est à nouveau créé.
 
-<div data-full-width="false"><figure><img src="../.gitbook/assets/c3d-create-text (1).gif" alt=""><figcaption><p>Graphique terminé en action</p></figcaption></figure></div>
+<div data-full-width="false"><figure><img src="../.gitbook/assets/c3d-create-text.gif" alt=""><figcaption><p>Graphique terminé en action</p></figcaption></figure></div>
 
 {% hint style="info" %}
 **Pourquoi Dynamo n’insère pas un nouvel objet texte à chaque exécution du graphique ?**
