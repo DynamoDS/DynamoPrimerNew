@@ -10,7 +10,7 @@ Jeśli chcemy tworzyć bardziej złożone modele, których nie można utworzyć 
 
 Do modyfikowania brył można używać [operacji logicznych](6-solids.md#boolean-operations). Użyjmy kilku operacji logicznych, by utworzyć kolczastą kulę.
 
-\![](<../../.gitbook/assets/solids  - spiky ball.jpg>)
+![](<../../.gitbook/assets/solids  - spiky ball.jpg>)
 
 > 1. **Sphere.ByCenterPointRadius**: utwórz bryłę bazową
 > 2. **Topology.Faces**, **Face.SurfaceGeometry**: wykonaj zapytanie dotyczące powierzchni bryły i przekształć w geometrię powierzchni — w tym przypadku sfera ma tylko jedną powierzchnię
@@ -29,7 +29,7 @@ Do modyfikowania brył można używać [operacji logicznych](6-solids.md#boolean
 
 Operacje logiczne są złożone i ich obliczanie może być powolne. Za pomocą funkcji „blokowania” można wstrzymać wykonywanie wybranych węzłów i zależnych od nich węzłów na dalszym etapie przepływu.
 
-\![](<../../.gitbook/assets/solids - freeze node.jpg>)
+![](<../../.gitbook/assets/solids - freeze node.jpg>)
 
 > 1. Użyj menu kontekstowego wyświetlanego po kliknięciu prawym przyciskiem myszy, aby zablokować operację sumowania brył.
 > 2. Wybrany węzeł i wszystkie węzły na dalszym etapie przepływu będą wyświetlane w podglądzie z jasnoszarym cieniowaniem, a zależne przewody będą wyświetlane jako linie kreskowane. Także zależny podgląd geometrii będzie cieniowany. Teraz można zmienić wartości na wcześniejszym etapie przepływu bez obliczania sumy logicznej.
