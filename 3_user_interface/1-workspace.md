@@ -73,7 +73,7 @@ b. W trybie **podglądu 3D**
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)Powiększ
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)Pomniejsz
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)Przesuń
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
 * Używanie myszy:
   * Przewinięcie środkowym przyciskiem myszy w górę/w dół — powiększenie/pomniejszenie
   * Kliknięcie środkowym przyciskiem myszy i przeciągnięcie — przesunięcie
