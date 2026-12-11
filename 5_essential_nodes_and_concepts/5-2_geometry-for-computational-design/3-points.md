@@ -10,17 +10,17 @@
 
 Najczęściej używany typ punktu w dodatku Dynamo istnieje w trójwymiarowym globalnym układzie współrzędnych i ma trzy współrzędne [X,Y,Z] (w dodatku Dynamo jest to punkt 3D).
 
-\![](<../../.gitbook/assets/points - 3d point in dynamo.jpg>)
+![](<../../.gitbook/assets/points - 3d point in dynamo.jpg>)
 
 Punkt 2D w dodatku Dynamo ma dwie współrzędne [X,Y].
 
-\![](<../../.gitbook/assets/points - 2d point in dynamo.jpg>)
+![](<../../.gitbook/assets/points - 2d point in dynamo.jpg>)
 
 ### Punkt na krzywych i powierzchniach
 
 Parametry dla krzywych i powierzchni są ciągłe i rozciągają się poza krawędź danej geometrii. Ponieważ kształty definiujące przestrzeń parametryczną znajdują się w trójwymiarowym globalnym układzie współrzędnych, zawsze można przekształcić współrzędną parametryczną we współrzędną „globalną”. Na przykład punkt [0,2, 0,5] na powierzchni jest taki sam jak punkt [1,8, 2,0, 4,1] we współrzędnych globalnych.
 
-\![](<../../.gitbook/assets/points - xyz vs coord sys vs uv.jpg>)
+![](<../../.gitbook/assets/points - xyz vs coord sys vs uv.jpg>)
 
 > 1. Punkt w zakładanych współrzędnych globalnych XYZ
 > 2. Punkt względem danego układu współrzędnych (walcowego)
