@@ -8,7 +8,7 @@ En Dynamo, los **nodos** son los objetos que se conectan para formar un programa
 
 La mayoría de los nodos de Dynamo están compuestos por cinco partes. Aunque existen excepciones, como los nodos de entrada, la anatomía de cada nodo se puede describir como se indica a continuación:
 
-\![](<../.gitbook/assets/nodes and wires - nodes anatomy.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes anatomy.jpg>)
 
 > 1. Nombre: nombre del nodo con la convención de nomenclatura `Category.Name`.
 > 2. Cuerpo principal: el cuerpo principal del nodo. Al hacer clic con el botón derecho, se presentan opciones en el nivel de todo el nodo.
@@ -26,7 +26,7 @@ Los puertos esperan recibir datos de un tipo determinado. Por ejemplo, al conect
 Sugerencia: coloque el cursor sobre un puerto para ver la información de herramientas que contiene el tipo de datos esperado.
 {% endhint %}
 
-\![](<../.gitbook/assets/nodes and wires - nodes input and tooltip.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes input and tooltip.jpg>)
 
 > 1. Etiqueta de puerto
 > 2. Información de herramientas
@@ -53,13 +53,13 @@ Al colocar el cursor sobre el nombre o los puertos, o al hacer clic con el botó
 
 #### Administración de nodos de error o advertencia
 
-Si el programa visual contiene advertencias o errores, Dynamo proporcionará información adicional sobre el problema. Todos los nodos en amarillo también presentarán una información de herramientas sobre el nombre. Coloque el cursor sobre el icono de información de herramientas de advertencia \![](<../.gitbook/assets/nodes and wires - node warning icon.png>) o error \![](<../.gitbook/assets/nodes and wires - node error icon.png>) para expandirlo.
+Si el programa visual contiene advertencias o errores, Dynamo proporcionará información adicional sobre el problema. Todos los nodos en amarillo también presentarán una información de herramientas sobre el nombre. Coloque el cursor sobre el icono de información de herramientas de advertencia ![](<../.gitbook/assets/nodes and wires - node warning icon.png>) o error ![](<../.gitbook/assets/nodes and wires - node error icon.png>) para expandirlo.
 
 {% hint style="info" %}
 Sugerencia: con esta información de herramientas a mano, examine los nodos ascendentes para ver si el tipo de datos o la estructura de datos necesarios presentan errores.
 {% endhint %}
 
-\![](<../.gitbook/assets/nodes and wires - nodes with warning tooltip.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes with warning tooltip.jpg>)
 
 > 1. Información de herramientas de advertencia: el valor "null" (nulo) o la falta de datos no se pueden considerar como doble, por ejemplo, un número.
 > 2. Utilice el nodo Watch para examinar los datos de entrada.
@@ -85,7 +85,7 @@ Los cables conectan el puerto de salida de un nodo al puerto de entrada de otro 
 
 Los puertos de entrada se encuentran en el lado izquierdo de los nodos y los de salida se encuentran en el lado derecho, por lo que podemos afirmar que el flujo del programa se suele desplazar de izquierda a derecha.
 
-\![](<../.gitbook/assets/nodes and wires - flow of data (1).jpg>)
+![](<../.gitbook/assets/nodes and wires - flow of data (1).jpg>)
 
 ### Creación de cables <a href="#creating-wires" id="creating-wires"></a>
 
@@ -93,7 +93,7 @@ Cree un cable. Para ello, haga clic con el botón izquierdo en un puerto y, a co
 
 Los datos siempre fluirán a través de este cable desde la salida hasta la entrada. No obstante, podemos crear el cable en cualquier dirección en cuanto a la secuencia en la que se hace clic en los puertos conectados.
 
-\![](<../.gitbook/assets/nodes and wires - creating a wire.gif>)
+![](<../.gitbook/assets/nodes and wires - creating a wire.gif>)
 
 ### Edición de cables <a href="#editing-wires" id="editing-wires"></a>
 
@@ -105,21 +105,21 @@ Con frecuencia, desearemos ajustar el flujo de programa de nuestro programa visu
 
 * Para eliminar el cable, retire el cable y haga clic con el botón izquierdo en el espacio de trabajo.
 
-\![](<../.gitbook/assets/nodes and wires - edit wires remove.gif>)
+![](<../.gitbook/assets/nodes and wires - edit wires remove.gif>)
 
 * Vuelva a conectar varios cables. Para ello, mantenga pulsada la tecla Mayús mientras hace clic con el botón izquierdo.
 
-\![](<../.gitbook/assets/nodes and wires - edit multi ports.gif>)
+![](<../.gitbook/assets/nodes and wires - edit multi ports.gif>)
 
 * Duplique un cable. Para ello, mantenga pulsada la tecla Ctrl mientras hace clic con el botón izquierdo.
 
-\![](<../.gitbook/assets/nodes and wires - duplicate wire.gif>)
+![](<../.gitbook/assets/nodes and wires - duplicate wire.gif>)
 
 #### Cables por defecto frente a resaltados <a href="#wire-previews" id="wire-previews"></a>
 
 Por defecto, nuestros cables se previsualizarán con un trazo gris. Cuando se selecciona un nodo, se renderizará cualquier cable de conexión con el mismo resaltado de color turquesa que el nodo.
 
-\![](<../.gitbook/assets/nodes and wires - default vs highlighted wires.jpg>)
+![](<../.gitbook/assets/nodes and wires - default vs highlighted wires.jpg>)
 
 > 1. Cable resaltado
 > 2. Cable por defecto
@@ -130,10 +130,10 @@ Si prefiere ocultar los cables en el gráfico, vaya a Vista > Conectores > desma
 
 Con este parámetro, solo los nodos seleccionados y sus cables de unión se mostrarán resaltados en turquesa claro.
 
-\![](<../.gitbook/assets/nodes and wires - hide wires setting (1).gif>)
+![](<../.gitbook/assets/nodes and wires - hide wires setting (1).gif>)
 
 #### Ocultar solo un cable individual
 
 También puede ocultar el conductor seleccionado. Para ello, haga clic con el botón derecho en la salida Nodos > seleccione Ocultar cables.
 
-\![](<../.gitbook/assets/nodes and wires - hide selected wire.gif>)
+![](<../.gitbook/assets/nodes and wires - hide selected wire.gif>)
