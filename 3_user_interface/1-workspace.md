@@ -73,7 +73,7 @@ b. En el modo **Vista preliminar 3D**
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)Ampliar el zoom
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)Reducir el zoom
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)Encuadrar
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
 * Mediante el ratón:
   * Desplazamiento hacia arriba/abajo: ampliar/reducir
   * Pulsar con el botón central y arrastrar: encuadre
