@@ -58,7 +58,7 @@ description: suggested exercise
 
 ![](../../.gitbook/assets/vase12.png)
 
-我们还通过双击节点的名称将**“Number Slider”**名称更改为“Top Radius”。
+我们还通过双击节点的名称将 **“Number Slider”** 名称更改为“Top Radius”。
 
 ![](../../.gitbook/assets/vase14.png)
 
@@ -68,7 +68,7 @@ description: suggested exercise
 
 ### 创建不同半径的圆
 
-我们将这些节点复制 4 次，以便这些圆定义曲面，更改**“Number Slider”**的名称，如下所示。
+我们将这些节点复制 4 次，以便这些圆定义曲面，更改 **“Number Slider”** 的名称，如下所示。
 
 ![](<../../.gitbook/assets/vase4 (1).png>)
 
@@ -90,7 +90,7 @@ description: suggested exercise
 
 为了使用 **“Surface.ByLoft”** 节点创建曲面，我们需要将所有平移的圆合并到一个列表中。我们使用 **“List.Create”** 将所有圆合并到一个列表中，最后将此列表输出到 **“Surface.ByLoft”** 节点以查看结果。
 
-我们还要关闭其他节点中的预览，以仅显示**“Surface.ByLoft”**显示。
+我们还要关闭其他节点中的预览，以仅显示 **“Surface.ByLoft”** 显示。
 
 ![](../../.gitbook/assets/vase6.png)
 
