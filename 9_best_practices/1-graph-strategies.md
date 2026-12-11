@@ -84,7 +84,7 @@ En plus de rendre le graphique aussi simple et efficace que possible, essayez d'
 * Si d’autres utilisateurs vont travailler avec votre graphique, **assurez-vous que la disposition des liaisons de nœud s’enchaîne facilement avant la livraison**
 * Pour vous aider avec la tâche d’alignement, **utilisez la fonction « Arranger l’affichage des nœuds » pour aligner automatiquement** votre graphique, même si elle est moins précise que vous-même
 
-\![](<../.gitbook/assets/graphstrategy5 (1).png>)
+![](<../.gitbook/assets/graphstrategy5 (1).png>)
 
 > 1. Graphique non organisé
 > 2. Graphique aligné
