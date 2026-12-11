@@ -19,11 +19,11 @@
 
 * [參數式花瓶](../10_sample_workflow/10-1_getting-started-workflows/1-parametric-vase.md)
 
-\![](<../.gitbook/assets/vase1 (3).gif>)
+![](<../.gitbook/assets/vase1 (3).gif>)
 
 * [牽引點](../10_sample_workflow/10-1_getting-started-workflows/2-attractor-points.md)
 
-\![](<../.gitbook/assets/attractor1 (1).gif>)
+![](<../.gitbook/assets/attractor1 (1).gif>)
 
 {% hint style="info" %}
 在稍後的章節中，我們會介紹有關 Dynamo 的不同主題，您可以找到更多該主題特有的練習。您通常可在每頁的最後一節找到**練習**。
