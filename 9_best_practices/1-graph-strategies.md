@@ -84,7 +84,7 @@ Oltre a rendere il grafico il più semplice ed efficiente possibile, è necessar
 * Se altri utenti lavoreranno con il grafico, è necessario **verificare che il layout nodo-collegamento fluisca facilmente prima del rilascio**.
 * Per semplificare l'allineamento, **utilizzare la funzionalità Semplifica layout nodi per allineare automaticamente** il grafico, anche se in modo meno preciso rispetto a quello eseguito manualmente.
 
-\![](<../.gitbook/assets/graphstrategy5 (1).png>)
+![](<../.gitbook/assets/graphstrategy5 (1).png>)
 
 > 1. Grafico non organizzato
 > 2. Grafico allineato
