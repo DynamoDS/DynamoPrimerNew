@@ -20,7 +20,7 @@
 
 [Rovina](2-vectors.md#plane-1) je dvourozměrný povrch. Můžete si jej představit jako plochý povrch, která se neomezeně rozprostírá. Každá rovina má počátek, směr X, směr Y a směr Z (nahoru).
 
-![Roviny v aplikaci Dynamo](<../../.gitbook/assets/Geometry for Computational Design - plane.jpg>)
+![Roviny v aplikaci Dynamo](<../../.gitbook/assets/Geometry for Computational Design  - plane.jpg>)
 
 > 1. I když jsou abstraktní, roviny mají polohu počátku, aby je bylo možné umístit do prostoru.
 > 2. V aplikaci Dynamo se roviny rendrují v náhledu pozadí.
