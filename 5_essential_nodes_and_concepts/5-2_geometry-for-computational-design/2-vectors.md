@@ -6,7 +6,7 @@
 
 [Vektor](2-vectors.md#vector-1) je vyjádřením velikosti a směru. Můžete si jej představit jako šipku zrychlující danou rychlostí do určitého směru. Jedná se o klíčovou komponentou pro naše modely v aplikaci Dynamo. Všimněte si, že protože jsou v abstraktní kategorii „Pomocníci“, když vytvoříme vektor, v náhledu pozadí nic neuvidíme.
 
-![Vektory v aplikaci Dynamo](<../../.gitbook/assets/Geometry for Computational Design - vectors.jpg>)
+![Vektory v aplikaci Dynamo](<../../.gitbook/assets/Geometry for Computational Design  - vectors.jpg>)
 
 > 1. Úsečku můžeme použít jako náhradu pro náhled vektoru.
 
