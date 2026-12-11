@@ -4,9 +4,9 @@
 Dynamo 宣傳影片
 {% endembed %}
 
-## 適用於 Dynamo 2.13 版和更高版本 
+## 適用於 Dynamo 2.13 版和更高版本 (<../.gitbook/assets/nodes and wires - flow of data.jpg>)
 
-\![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
+![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
 
 > Dynamo 是一種適用於設計人員的開放原始碼視覺程式設計平台。
 
