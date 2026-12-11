@@ -6,7 +6,7 @@
 
 アダプティブ コンポーネントを既に作成したという前提で、これからその点群の位置に基づいてパラメータを編集していくことにします。点群により、たとえば、要素の領域にかかわる厚みのパラメータをコントロールすることができます。また、太陽光の年間露光量にかかわる透過性のパラメータをコントロールすることもできます。Dynamo では、少ない手順で簡単に解析結果をパラメータに渡すことができます。次の演習でその基本的な手順を実践してみましょう。
 
-\![](<../.gitbook/assets/customizing - point location.jpg>)
+![](<../.gitbook/assets/customizing - point location.jpg>)
 
 > **AdaptiveComponent.Locations** ノードを使用して、選択したアダプティブ コンポーネントのアダプティブ点のクエリーを実行します。これにより、Revit の要素を解析用に抽出したバージョンを使用して作業することができます。
 
@@ -14,7 +14,7 @@
 
 ### 太陽の向きの解析
 
-\![](<../.gitbook/assets/customizing - solar orientation analysis.jpg>)
+![](<../.gitbook/assets/customizing - solar orientation analysis.jpg>)
 
 > 再マッピング機能を使用すると、一連のデータ セットを一定のパラメータ範囲にマッピングすることができます。これはパラメトリック モデリングで使用する基本的なツールです。これ以降の演習で実際に扱ってみることにします。
 
@@ -30,33 +30,33 @@ Dynamo を使用すると、アダプティブ コンポーネントを構成す
 
 この演習では、前のセクションで紹介したテクニックについて詳しく説明します。このケースでは、Revit の要素からパラメトリック サーフェスを設定して、4 点構成のアダプティブ コンポーネントをインスタンス化し、太陽に対する向きに基づいて編集します。
 
-\![](<../.gitbook/assets/customizing - exercise 01.jpg>)
+![](<../.gitbook/assets/customizing - exercise 01.jpg>)
 
 > 1. まず、_Select Edge_ ノードを使用して 2 本のエッジを選択します。2 本のエッジはアトリウムの長辺です。
 > 2. _List.Create_ ノードを使用して、2 本のエッジを組み合わせて 1 つのリストを作成します。
 > 3. _Surface.ByLoft_ ノードを使用して、2 本のエッジの間に 1 つのサーフェスを作成します。
 
-\![](<../.gitbook/assets/customizing - exercise 02.jpg>)
+![](<../.gitbook/assets/customizing - exercise 02.jpg>)
 
 > 1. _Code Block_ ノードを使用して、0 から 1 までの範囲を 10 等分した値 `0..1..#10;` に指定します。
 > 2. _Code Block_ ノードから _Surface.PointAtParameter_ ノードの *u * 入力と _v_ 入力に接続し、_Surface.ByLoft_ ノードを _surface_ 入力に接続します。ノードを右クリックして、_レーシング_を[_直積_]に変更します。これで、サーフェス上の点群から構成されるグリッドを取得できるようになります。
 
 この点群によるグリッドは、パラメータに基づいて設定されたサーフェスの制御点として機能します。これら各点の位置を u と v の値として抽出することで、その値をパラメータの式に代入し、同一のデータ構造を保持できます。これを行うには、先ほど作成した点群の位置のパラメータをクエリーする必要があります。
 
-\![](<../.gitbook/assets/customizing - exercise 03.jpg>)
+![](<../.gitbook/assets/customizing - exercise 03.jpg>)
 
 > 1. _Surface.ParameterAtPoint_ ノードをキャンバスに追加し、その入力を上図のように接続します。
 > 2. UV.U ノードを使用して、上記のパラメータの _u_ の値をクエリーします。
 > 3. UV.V ノードを使用して、上記のパラメータの _v_ の値をクエリーします。
 > 4. サーフェス上のすべての点に対応する _u_ と _v_ の値が出力されます。これで、適切なデータ構造で _0_ から _1_ までの範囲で各値を取得したので、パラメトリック アルゴリズムを適用する準備ができました。
 
-\![](<../.gitbook/assets/customizing - exercise 04.jpg>)
+![](<../.gitbook/assets/customizing - exercise 04.jpg>)
 
 > 1. キャンバスに _Code Block_ ノードを追加して、次のコードを入力します。`Math.Sin(u*180)*Math.Sin(v*180)*w;` これは、平坦なサーフェスから正弦波状の隆起を作成するパラメトリック関数です。
 > 2. _UV.U_ を _u_ 入力に、UV.V を _v_ 入力に接続します。
 > 3. _w_ 入力は形状の _振幅_ を表します。そのため、ここには _Number Slider_ を接続します。
 
-\![](<../.gitbook/assets/customizing - exercise 05.jpg>)
+![](<../.gitbook/assets/customizing - exercise 05.jpg>)
 
 > 1. ここまでの手順で、アルゴリズムによって定義された値のリストを取得することができました。この値のリストを使用して、点群を _Z_ の正の向きに動かしましょう。_Geometry.Translate_ を使用して、*Code Block* ノードを _zTranslation_ 入力に、_Surface.PointAtParameter_ ノードを _geometry_ 入力に接続します。Dynamo のプレビューに新しい点群が表示されるはずです。
 > 2. 最後に、前の手順から _NurbsSurface.ByPoints_ ノードの points 入力に接続することで、サーフェスを作成します。こうしてパラメトリック サーフェスができあがりました。スライダを自由に動かして、隆起面が上下するのを確認してください。
@@ -66,11 +66,11 @@ Dynamo を使用すると、アダプティブ コンポーネントを構成す
 **PanelSurface** ノードを有効にするには、[基本設定]の[実験]タブで選択します。
 
 
-\![](<../.gitbook/assets/experimental preferences.jpg>)
+![](<../.gitbook/assets/experimental preferences.jpg>)
 
 > 1. _[PanelSurface]_を検索して、_[ByQuads]_を選択します。パラメトリック サーフェスを _surface_ 入力に接続し、_numU_ 区分と _numV_ 区分を _15_ に設定します。
 
-\![](<../.gitbook/assets/surfaces divide by UV.jpg>)
+![](<../.gitbook/assets/surfaces divide by UV.jpg>)
 
 > Revit に戻って、ここで使用しているアダプティブ コンポーネントを簡単に確認しておきましょう。必ずしも実際に確認する必要はありませんが、いずれにせよこれからインスタンス化する対象であるこのコンポーネントは屋根のパネルです。この 4 点構成のアダプティブ コンポーネントは、ETFE システムをおおまかに表現しています。中央の開口部は _ApertureRatio_ というパラメータによってコントロールされています。 
 
@@ -81,7 +81,7 @@ Dynamo を使用すると、アダプティブ コンポーネントを構成す
 > 4. **AdaptiveComponent.ByPoint** ノード をキャンバスに追加し、**PanelSurface.GetPanelPoints** 出力の _Panel Pts_ を _points_ 入力に接続します。_Family Types_ ノード を _familyType_ 入力に接続します。
 > 5. [_実行_]をクリックします。Revit はジオメトリの作成中に計算に _少々時間をかける_ 必要があります。あまりにも時間がかかりすぎている場合、_Code Block ノードの「15」の値を_ より小さな数に減らしてください。これを行うと、屋根の部分に使用されるパネルの数が減少します。
 
-\![](<../.gitbook/assets/panelising script.jpg>)
+![](<../.gitbook/assets/panelising script.jpg>)
 
 
 _注: Dynamo でノードの計算に膨大な時間がかかる場合は、ノードをフリーズする機能を使用して、グラフの開発中に Revit 関連操作の実行を停止することができます。ノードをフリーズする操作の詳細については、「ソリッド」の章の「フリーズ」セクションを参照してください。_
@@ -90,7 +90,7 @@ _注: Dynamo でノードの計算に膨大な時間がかかる場合は、ノ�
 
 > 拡大表示すると、サーフェスの品質を詳細に確認できます。
 
-\![](<../.gitbook/assets/adaptive panels.jpg>)
+![](<../.gitbook/assets/adaptive panels.jpg>)
 
 ### 解析
 
