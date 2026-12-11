@@ -10,17 +10,17 @@
 
 Nejběžnější typ bodu v aplikaci Dynamo existuje v našem trojrozměrném globálním souřadnicovém systému a má tři souřadnice [X,Y,Z] (3D bod v aplikaci Dynamo).
 
-\![](<../../.gitbook/assets/points - 3d point in dynamo.jpg>)
+![](<../../.gitbook/assets/points - 3d point in dynamo.jpg>)
 
 2D bod v aplikaci Dynamo má dvě souřadnice [X,Y].
 
-\![](<../../.gitbook/assets/points - 2d point in dynamo.jpg>)
+![](<../../.gitbook/assets/points - 2d point in dynamo.jpg>)
 
 ### Bod na křivkách a površích
 
 Parametry křivek i povrchů jsou spojité a přesahují hranu dané geometrie. Protože tvary, které definují parametrický prostor, se nacházejí v trojrozměrném globálním souřadnicovém systému, můžeme vždy převést parametrickou souřadnici do „Globální“ souřadnice. Například bod [0.2, 0.5] na povrchu je stejný jako bod [1.8, 2.0, 4.1] v globálních souřadnicích.
 
-\![](<../../.gitbook/assets/points - xyz vs coord sys vs uv.jpg>)
+![](<../../.gitbook/assets/points - xyz vs coord sys vs uv.jpg>)
 
 > 1. Bod v předpokládaných globálních souřadnicích XYZ
 > 2. Bod relativní k danému souřadnicovému systému (válcový)
