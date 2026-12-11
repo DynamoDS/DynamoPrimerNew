@@ -19,11 +19,11 @@ Dynamo 워크플로우의 데모를 보고 싶다면 샘플 워크플로우 섹�
 
 * [파라메트릭 꽃병](../10_sample_workflow/10-1_getting-started-workflows/1-parametric-vase.md)
 
-\![](<../.gitbook/assets/vase1 (3).gif>)
+![](<../.gitbook/assets/vase1 (3).gif>)
 
 * [어트랙터 점](../10_sample_workflow/10-1_getting-started-workflows/2-attractor-points.md)
 
-\![](<../.gitbook/assets/attractor1 (1).gif>)
+![](<../.gitbook/assets/attractor1 (1).gif>)
 
 {% hint style="info" %}
 Dynamo의 다양한 주제를 다루는 이후 장에서는 주제별로 더 많은 연습을 제공합니다. **연습**은 일반적으로 각 페이지의 마지막 섹션에서 찾을 수 있습니다.
