@@ -4,7 +4,7 @@
 Dynamo 宣傳影片
 {% endembed %}
 
-## 適用於 Dynamo 2.13 版和更高版本 (<../.gitbook/assets/nodes and wires - flow of data.jpg>)
+## 適用於 Dynamo 2.13 版和更高版本
 
 ![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
 
