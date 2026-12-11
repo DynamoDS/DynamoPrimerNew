@@ -2,4 +2,4 @@
 
 作為一種視覺程式設計環境，Dynamo 可讓您設計資料的處理方式。資料是數字或文字，幾何圖形也是如此。如電腦所理解，幾何圖形 (有時稱為計算幾何圖形) 是可用來建立美觀、複雜或效能導向模型的資料。若要執行此作業，我們需要瞭解可使用的各種幾何圖形的輸入和輸出。
 
-\![](<../../.gitbook/assets/Geometry for Computational Design-01.jpg>)
+![](<../../.gitbook/assets/Geometry for Computational Design-01.jpg>)
