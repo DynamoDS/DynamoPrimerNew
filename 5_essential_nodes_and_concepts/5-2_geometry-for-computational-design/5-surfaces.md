@@ -10,7 +10,7 @@
 
 Zaimportuj i oszacuj powierzchnię przy danym parametrze w dodatku Dynamo, aby zobaczyć, jakie informacje możemy wyodrębnić.
 
-\![](<../images/surfaces - surface in dynamo.jpg>)
+![](<../images/surfaces - surface in dynamo.jpg>)
 
 > 1. _Surface.PointAtParameter_ — zwraca punkt przy danej współrzędnej UV
 > 2. _Surface.NormalAtParameter_ — zwraca wektor normalny przy danej współrzędnej UV
