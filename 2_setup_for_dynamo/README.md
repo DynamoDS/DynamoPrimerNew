@@ -4,7 +4,7 @@
 
 Dynamo — это активный проект разработки с открытым исходным кодом. Ознакомьтесь со [списком программ, поддерживающих Dynamo](http://dynamobim.org/download/)
 
-\![](<../.gitbook/assets/setup for dynamo - dynamo revit.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo civil 3D.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo alias design.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo formit.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo advance steel.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo robot structural analysis.png>) \![](<../.gitbook/assets/setup for dynamo - dynamo forma.png>)
+![](<../.gitbook/assets/setup for dynamo - dynamo revit.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo civil 3D.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo alias design.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo formit.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo advance steel.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo robot structural analysis.png>) ![](<../.gitbook/assets/setup for dynamo - dynamo forma.png>)
 
 ### Запуск Dynamo как расширения
 
@@ -27,11 +27,11 @@ Dynamo поставляется в комплекте с таким програ
 
 Официальные, предыдущие и предварительные версии доступны на странице загрузки. Перейдите на страницу [скачивания Dynamo](http://dynamobim.org/download/) и нажмите кнопку **Загрузить**, чтобы получить официальную версию.
 
-\![](<../.gitbook/assets/image (1).png>)
+![](<../.gitbook/assets/image (1).png>)
 
 Чтобы получить предшествующую или последнюю версию, перейдите в нижний раздел на той же странице.
 
-\![](<../.gitbook/assets/03-02 Dynamo Sandbox All builds.png>)
+![](<../.gitbook/assets/03-02 Dynamo Sandbox All builds.png>)
 
 {% hint style="info" %}
 Новейшие разработки включают в себя новые экспериментальные возможности, которые еще не прошли полную проверку, поэтому могут функционировать нестабильно. С помощью этой версии можно обнаружить ошибки или проблемы, помочь нам улучшить приложение, сообщив о проблемах нашей команде.
@@ -47,21 +47,21 @@ Dynamo поставляется в комплекте с таким програ
 
 Щелкните правой кнопкой мыши файл ZIP и выберите **Извлечь все**.
 
-\![](<../.gitbook/assets/03-03 Extract zip file.png>)
+![](<../.gitbook/assets/03-03 Extract zip file.png>)
 
 Выберите папку для распаковки всех файлов.
 
-\![](<../.gitbook/assets/03-04 Extract destination folder.png>)
+![](<../.gitbook/assets/03-04 Extract destination folder.png>)
 
 #### Запуск
 
 В выбранной папке дважды щелкните файл **DynamoSandbox.exe**, чтобы запустить его.
 
-\![](<../.gitbook/assets/03-05 Dynamo exe.jpg>)
+![](<../.gitbook/assets/03-05 Dynamo exe.jpg>)
 
 Отображается следующий экран запуска DynamoSandbox.
 
-\![](<../.gitbook/assets/03-06 Dynamo startup screen.png>)
+![](<../.gitbook/assets/03-06 Dynamo startup screen.png>)
 
 Поздравляем! Настройка DynamoSandbox завершена.
 
