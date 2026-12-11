@@ -6,7 +6,7 @@ Propagační videofilm o aplikaci Dynamo
 
 ## Pro aplikaci Dynamo verze 2.13 a novější
 
-\![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
+![Dynamo Logo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
 
 > Aplikace Dynamo je platforma vizuálního programování s otevřeným kódem určená pro konstruktéry.
 
