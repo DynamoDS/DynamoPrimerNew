@@ -73,7 +73,7 @@ b. В режиме **3D-просмотра**
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)Увеличить
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)Уменьшить
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)Панорамирование
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
 * Использование мыши:
   * Прокрутка колесика вперед/назад — увеличение/уменьшение
   * Перетаскивание с удерживаемой средней кнопкой мыши — панорамирование
