@@ -56,11 +56,11 @@ Certaines fonctionnalités peuvent être nouvelles pour vous, mais ce n’est pa
 
 Commencez la création du graphique. Voici une liste de tous les nœuds dont vous aurez besoin.
 
-<figure><img src="../.gitbook/assets/c3d-create-text-node-list (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/c3d-create-text-node-list.png" alt=""><figcaption></figcaption></figure>
 
 Vous pouvez trouver ces nœuds en saisissant leur nom dans la barre de recherche de la bibliothèque, ou en effectuant une recherche après avoir cliqué avec le bouton droit de la souris n’importe où dans la zone de dessin.
 
-<figure><img src="../.gitbook/assets/c3d-create-text-node-placement (1).gif" alt=""><figcaption><p>Vous pouvez placer des nœuds à partir de la bibliothèque ou en cliquant avec le bouton droit de la souris dans la zone de dessin</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/c3d-create-text-node-placement.gif" alt=""><figcaption><p>Vous pouvez placer des nœuds à partir de la bibliothèque ou en cliquant avec le bouton droit de la souris dans la zone de dessin</p></figcaption></figure>
 
 {% hint style="info" %}
 **Comment savoir quels nœuds utiliser et où les trouver ?**
