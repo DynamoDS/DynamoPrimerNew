@@ -73,7 +73,7 @@ b. V režimu **3D náhledu**
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)Přiblížení
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)Oddálení
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)Posun pohledu
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
 * Pomocí myši:
   * Otáčení prostředním kolečkem nahoru/dolů – Přiblížení/oddálení
   * Kliknutí prostředním kolečkem a přetažení – Posun pohledu
