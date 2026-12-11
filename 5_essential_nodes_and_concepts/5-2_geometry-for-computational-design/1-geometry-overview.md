@@ -6,11 +6,11 @@
 
 Zrozumienie typów geometrii i [ich zależności](1-geometry-overview.md#stepping-through-the-hierarchy) pozwala na nawigację w kolekcji **Węzły geometrii** dostępnej w bibliotece. Węzły geometrii są uporządkowane alfabetycznie (nie hierarchicznie) — tutaj są one wyświetlane podobnie do ich układu w interfejsie dodatku Dynamo.
 
-\![](<../../.gitbook/assets/geometry overview - geometry in dynamo.jpg>)
+![](<../../.gitbook/assets/geometry overview - geometry in dynamo.jpg>)
 
 Ponadto tworzenie modeli w dodatku Dynamo i łączenie podglądu elementów widocznych w podglądzie tła z przepływem danych na wykresie powinno stawać się w miarę upływu czasu bardziej intuicyjne.
 
-\![](<../../.gitbook/assets/Geometry for Computational Design - Overview.jpg>)
+![](<../../.gitbook/assets/Geometry for Computational Design - Overview.jpg>)
 
 > 1. Zwróć uwagę na zakładany układ współrzędnych renderowany przez siatkę i kolorowe osie
 > 2. Wybrane węzły spowodują renderowanie odpowiedniej geometrii (jeśli dany węzeł tworzy geometrię) w tle w kolorze wyróżnienia
@@ -42,7 +42,7 @@ W praktyce zasady te oznaczają, że musimy mieć świadomość tego, z czym pra
 
 Przyjrzyjmy się zależności między abstrakcyjnym a hierarchicznym opisem geometrii. Ponieważ te dwie koncepcje są powiązane, ale nie zawsze są od razu oczywiste, już zaraz po rozpoczęciu tworzenia bardziej złożonych procesów roboczych lub modeli można natrafić na problemy związane z pojęciami. Na początek użyjmy wymiarowości jako łatwego deskryptora „przedmiotów”, które modelujemy. Liczba wymiarów wymaganych do opisania kształtu daje nam pogląd na hierarchiczne uporządkowanie geometrii.
 
-\![Geometria obliczeniowa](<../../.gitbook/assets/Geometry for - GeometryDimensionality.jpg>)
+![Geometria obliczeniowa](<../../.gitbook/assets/Geometry for - GeometryDimensionality.jpg>)
 
 > 1. **Punkt** (definiowany przez współrzędne) nie ma wymiarów — to tylko liczby opisujące poszczególne współrzędne
 > 2. **Linia** (definiowana przez dwa punkty) ma _jeden_ wymiar — po linii można podróżować do przodu (kierunek dodatni) lub do tyłu (kierunek ujemny)
