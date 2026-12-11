@@ -12,7 +12,7 @@
 
 Для создания сети требуется список вершин и система, позволяющая группировать эти вершины в грани, называемая группой индексов.
 
-\![](<../images/meshes - mesh elements.jpg>)
+![](<../images/meshes - mesh elements.jpg>)
 
 > 1. Список вершин
 > 2. Список групп индексов для определения граней
@@ -25,7 +25,7 @@
 
 Ознакомьтесь с [примерами работы с Mesh Toolkit](https://github.com/DynamoDS/Dynamo/wiki/Dynamo-Mesh-Toolkit#nodes) на основе данного пакета.
 
-\![Набор инструментов для работы с сеткой](<../images/meshes - mesh toolkit standford bunny.jpg>)
+![Набор инструментов для работы с сеткой](<../images/meshes - mesh toolkit standford bunny.jpg>)
 
 ## Углубленное изучение
 
