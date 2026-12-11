@@ -84,7 +84,7 @@ Además de conseguir que el gráfico sea lo más sencillo y eficaz posible, inte
 * Si otros van a trabajar con el gráfico, **asegúrese de que el diseño de cables y nodos fluya con facilidad antes de enviarlo**.
 * Para facilitar la alineación, **utilice la función "Presentación de nodo de limpieza" para alinear automáticamente** el gráfico, aunque de forma menos precisa que manualmente.
 
-\![](<../.gitbook/assets/graphstrategy5 (1).png>)
+![](<../.gitbook/assets/graphstrategy5 (1).png>)
 
 > 1. Gráfico desorganizado
 > 2. Gráfico alineado
