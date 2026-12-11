@@ -2,7 +2,7 @@
 
 La boîte à outils de maillage Dynamo fournit des outils permettant de créer des maillages à partir d’objets de géométrie Dynamo et de construire manuellement des maillages à partir de leurs sommets et de leurs index. La bibliothèque fournit également des outils permettant de modifier et de réparer les maillages, ainsi que d’extraire des sections horizontales à utiliser lors de la fabrication. Bien que cette boîte à outils puisse également être utilisée pour importer et interroger des fichiers de maillage externes, dans cet exemple le maillage est inclus dans le script sous la forme d’un ensemble de sommets et d’index, de sorte qu’aucun fichier supplémentaire n’est nécessaire. Au lieu d’un fichier de maillage externe, le graphique fourni utilise des nœuds **Data.Remember** afin de stocker toutes les informations nécessaires pour reconstruire le célèbre maillage du lapin de Stanford.
 
-\![](<../../.gitbook/assets/meshToolkit case study 01.jpg>)
+![](<../../.gitbook/assets/meshToolkit case study 01.jpg>)
 
 Le package Dynamo Mesh Toolkit s’inscrit dans le cadre des recherches en cours d’Autodesk sur les maillages, et il continuera à évoluer au cours des prochaines années. Attendez-vous à voir apparaître fréquemment de nouvelles méthodes applicables à ce package, et n'hésitez pas à faire parvenir à l'équipe de Dynamo vos commentaires, bogues et suggestions en vue d'intégrer de nouvelles fonctionnalités.
 
@@ -28,19 +28,19 @@ Dans cet exemple, vous allez examiner le nœud Intersect dans Mesh Toolkit. Vou
 
 Commencez par ouvrir _Mesh-Toolkit_Intersect-Mesh.dyn dans Dynamo._
 
-\![](<../../.gitbook/assets/meshToolkit case study - exercise 01.jpg>)
+![](<../../.gitbook/assets/meshToolkit case study - exercise 01.jpg>)
 
 > 1. **Data.Remember :** ces deux nœuds contiennent les sommets du maillage, stockés sous forme de points, et les index du maillage, qui sont une série d’entiers. Ensemble, ils fournissent toutes les informations nécessaires pour reconstruire le maillage.
 > 2. **Mesh.ByVerticesAndIndices :** connectez les sommets et les index issus des nœuds de données pour créer le maillage.
 
-\![](<../../.gitbook/assets/meshToolkit case study - exercise 02.jpg>)
+![](<../../.gitbook/assets/meshToolkit case study - exercise 02.jpg>)
 
 > 1. **Point.ByCoordinates :** crée un point. Il s’agit du centre d’un arc.
 > 2. **Arc.ByCenterPointRadiusAngle :** crée un arc autour du point. Cette courbe sera utilisée pour positionner une série de plans. __ Les paramètres sont les suivants : __ `radius: 40, startAngle: -90, endAngle:0`
 
 Créez une série de plans orientés le long de l’arc.
 
-\![](<../../.gitbook/assets/meshToolkit case study - exercise 03.jpg>)
+![](<../../.gitbook/assets/meshToolkit case study - exercise 03.jpg>)
 
 > 1. **Code Block** : créez 25 nombres compris entre 0 et 1.
 > 2. **Curve.PointAtParameter :** connectez l’arc à l’entrée _« curve »_ et le bloc de code de sortie à l’entrée _« param »_ pour extraire une série de points le long de la courbe.
@@ -49,7 +49,7 @@ Créez une série de plans orientés le long de l’arc.
 
 Vous allez ensuite utiliser ces plans pour entrecouper le maillage.
 
-\![](<../../.gitbook/assets/meshToolkit case study - exercise 04.jpg>)
+![](<../../.gitbook/assets/meshToolkit case study - exercise 04.jpg>)
 
 > 1. **Mesh.Intersect :** intersectez les plans avec le maillage généré, ce qui crée une série de contours de polycourbes. Cliquez avec le bouton droit de la souris sur Nœud et définissez la combinaison sur la plus longue
 > 2. **PolyCurve.Curves :** divisez les polycourbes en fragments de courbe.
@@ -58,12 +58,12 @@ Vous allez ensuite utiliser ces plans pour entrecouper le maillage.
 
 Avant de continuer, désactivez l’aperçu de certains nœuds, tels que Mesh.ByVerticesAndIndices, Curve.EndPoint, Plane.ByOriginNormal et Arc.ByCenterPointRadiusAngle, pour mieux voir le résultat.
 
-\![](<../../.gitbook/assets/meshToolkit case study - exercise 05.jpg>)
+![](<../../.gitbook/assets/meshToolkit case study - exercise 05.jpg>)
 
 > 1. **Surface.ByPatch :** créez des corrections de surface pour chaque contour afin de créer des « sections » du maillage.
 
 Ajoutez un deuxième jeu de sections pour un effet gaufré/alvéolé.
 
-\![](<../../.gitbook/assets/meshToolkit case study - exercise 06.jpg>)
+![](<../../.gitbook/assets/meshToolkit case study - exercise 06.jpg>)
 
 Vous avez peut-être remarqué que les opérations d’intersection sont calculées plus rapidement avec un maillage plutôt qu’avec un solide comparable. Les workflows tels que ceux présentés dans cet exercice se prêtent bien à l'utilisation de maillages.
