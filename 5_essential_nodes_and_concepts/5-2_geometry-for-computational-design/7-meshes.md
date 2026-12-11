@@ -12,7 +12,7 @@ Dodatek Dynamo definiuje siatki za pomocą struktury danych wierzchołek-powierz
 
 Aby utworzyć siatkę, potrzebna jest lista wierzchołków i system grupowania tych wierzchołków w powierzchnie zwany grupą indeksów.
 
-\![](<../images/meshes - mesh elements.jpg>)
+![](<../images/meshes - mesh elements.jpg>)
 
 > 1. Lista wierzchołków
 > 2. Lista grup indeksów do zdefiniowania powierzchni
@@ -25,7 +25,7 @@ Ta biblioteka zawiera również narzędzia do modyfikowania siatek, naprawiania 
 
 Odwiedź [stronę analiz przypadków pakietu Mesh Toolkit](https://github.com/DynamoDS/Dynamo/wiki/Dynamo-Mesh-Toolkit#nodes), aby zapoznać się z przykładem korzystania z tego pakietu.
 
-\![Zestaw narzędzi Siatka](<../images/meshes - mesh toolkit standford bunny.jpg>)
+![Zestaw narzędzi Siatka](<../images/meshes - mesh toolkit standford bunny.jpg>)
 
 ## Bliższe spojrzenie na...
 
