@@ -1,6 +1,6 @@
 # La connexion Revit
 
-\![](<../.gitbook/assets/revit connection link.jpg>)
+![](<../.gitbook/assets/revit connection link.jpg>)
 
 Dynamo pour Revit étend la modélisation des données du bâtiment à l’environnement de données et de logique d’un éditeur d’algorithmes graphiques. Sa flexibilité, associée à une base de données Revit robuste, offre une nouvelle perspective pour le BIM.
 
@@ -39,7 +39,7 @@ Dans un projet Revit ou un éditeur de familles, accédez à Compléments et cli
 *Dynamo s’exécute uniquement dans le fichier dans lequel il a été ouvert.
 {% endhint %}
 
-\![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
+![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
 
 Lors de l’ouverture de Dynamo dans Revit, une nouvelle catégorie appelée Revit apparaît. Il s’agit d’un ajout complet à l’interface utilisateur qui offre des nœuds spécifiquement conçus pour les workflows Revit.*
 
@@ -47,7 +47,7 @@ Lors de l’ouverture de Dynamo dans Revit, une nouvelle catégorie appelée Rev
 *En utilisant la famille de nœuds propre à Revit, le graphique Dynamo ne fonctionne que lorsqu’il est ouvert dans Dynamo for Revit. Si un graphique Dynamo for Revit est ouvert dans Dynamo Sandbox par exemple, les nœuds Revit sont manquants.
 {% endhint %}
 
-\![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
+![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
 
 ### Gel des nœuds
 
