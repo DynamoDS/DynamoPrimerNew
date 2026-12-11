@@ -4,7 +4,7 @@
 
 L'objet géométrique le plus simple de la bibliothèque de géométries standard Dynamo est un point. L'ensemble de la géométrie est créé à l'aide de fonctions spéciales appelées constructeurs, qui renvoient chacune une nouvelle occurrence de ce type de géométrie particulier. Dans Dynamo, les constructeurs commencent par le nom du type d’objet, ici Point, suivi de la méthode de construction. Pour créer un point tridimensionnel spécifié par les coordonnées cartésiennes X, Y et Z, utilisez le constructeur _ByCoordinates_ :
 
-![](<../../.gitbook/assets/GeometryBasics_01 (1).png>)
+![](<../../.gitbook/assets/GeometryBasics_01.png>)
 
 ```js
 // create a point with the following x, y, and z
