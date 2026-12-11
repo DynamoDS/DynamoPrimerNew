@@ -73,7 +73,7 @@ b. En mode **Aperçu 3D**
   * ![](../.gitbook/assets/2.3-09-graph-preview-zoom-in.jpg)Zoom avant
   * ![](../.gitbook/assets/2.3-10-graph-preview-zoom-out.jpg)Zoom arrière
   * ![](../.gitbook/assets/2.3-11-graph-preview-pan.jpg)Panoramique
-  * \![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
+  * ![](<../.gitbook/assets/3-1-13 3Dprevieworbit.jpg>)Orbit
 * À l’aide de la souris :
   * Défilement vers le haut/bas au milieu – Zoom avant/arrière
   * Clic avec le bouton du milieu de la souris et glissement – Panoramique
