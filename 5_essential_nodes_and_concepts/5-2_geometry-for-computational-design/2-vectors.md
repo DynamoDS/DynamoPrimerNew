@@ -6,7 +6,7 @@
 
 [Wektor](2-vectors.md#vector-1) jest reprezentacją wielkości i kierunku. Można go interpretować jako strzałkę zmierzającą w określonym kierunku z daną prędkością. Jest to kluczowy element modeli w dodatku Dynamo. Ponieważ należą one do kategorii abstrakcyjnych „elementów pomocniczych”, gdy utworzymy wektor, nie zobaczymy niczego w podglądzie tła.
 
-\![Wektory w dodatku Dynamo](<../../.gitbook/assets/Geometry for Computational Design  - vectors.jpg>)
+![Wektory w dodatku Dynamo](<../../.gitbook/assets/Geometry for Computational Design  - vectors.jpg>)
 
 > 1. Można użyć linii jako symbolu zastępczego dla podglądu wektora.
 
@@ -20,7 +20,7 @@
 
 [Płaszczyzna](2-vectors.md#plane-1) jest powierzchnią dwuwymiarową. Można ją interpretować jako płaską powierzchnię, która rozciąga się w nieskończoność. Każda płaszczyzna ma początek, kierunek X, kierunek Y i kierunek Z (w górę).
 
-\![Płaszczyzny w dodatku Dynamo](<../../.gitbook/assets/Geometry for Computational Design  - plane.jpg>)
+![Płaszczyzny w dodatku Dynamo](<../../.gitbook/assets/Geometry for Computational Design  - plane.jpg>)
 
 > 1. Chociaż płaszczyzny są abstrakcyjne, mają początek, więc można je umieścić w przestrzeni.
 > 2. W dodatku Dynamo płaszczyzny są renderowane w podglądzie tła.
@@ -35,7 +35,7 @@
 
 [Układ współrzędnych](2-vectors.md#coordinate-system-1) jest układem określającym położenie punktów lub innych elementów geometrycznych. Na poniższym rysunku wyjaśniono, jak to wygląda w dodatku Dynamo i co reprezentuje każdy kolor.
 
-\![Układ współrzędnych w dodatku Dynamo](<../../.gitbook/assets/Geometry for Computational Design - Coordinate.jpg>)
+![Układ współrzędnych w dodatku Dynamo](<../../.gitbook/assets/Geometry for Computational Design - Coordinate.jpg>)
 
 > 1. Chociaż układy współrzędnych są abstrakcyjne, mają początek, więc można je umieścić w przestrzeni.
 > 2. W dodatku Dynamo układy współrzędnych są renderowane w podglądzie tła jako punkt (początek) oraz linie definiujące osie (oś X jest czerwona, oś Y — zielona, a oś Z — niebieska, zgodnie z konwencją).
