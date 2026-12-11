@@ -8,6 +8,6 @@ Vous pouvez utiliser une syntaxe semblable à celle présentée ci-dessous ou de
 
 Étant donné qu’un dictionnaire est un type d’objet dans Dynamo, nous pouvons lui appliquer les actions suivantes.
 
-![](<../../.gitbook/assets/dictionaries in cb - actions with code blocks (1).jpg>)
+![](<../../.gitbook/assets/dictionaries in cb - actions with code blocks.jpg>)
 
 La gestion de ce type d’interactions est particulièrement utile lorsque vous associez des données Revit à des chaînes. Nous allons maintenant examiner certains cas d'utilisation de Revit.
