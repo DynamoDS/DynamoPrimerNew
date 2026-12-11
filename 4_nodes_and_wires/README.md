@@ -8,7 +8,7 @@ In Dynamo stellen **Blöcke** die Objekte dar, die zum Bilden eines visuellen Pr
 
 In Dynamo setzen sich die meisten Blöcke aus fünf Teilen zusammen. Abgesehen von einigen Ausnahmen (z. B. Eingabeblöcke) kann die Anatomie eines jeden Blocks wie folgt beschrieben werden:
 
-\![](<../.gitbook/assets/nodes and wires - nodes anatomy.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes anatomy.jpg>)
 
 > 1. Name: Der Name des Blocks gemäß `Category.Name`-Benennungskonvention
 > 2. Hauptkörper: Der Hauptkörper des Blocks. Durch Klicken mit der rechten Maustaste auf diesen Bereich werden Optionen für den gesamten Block angezeigt.
@@ -26,7 +26,7 @@ Anschlüsse erwarten Daten eines bestimmten Typs. Das Verbinden einer Zahl wie _
 Tipp: Bewegen Sie den Cursor auf einen Anschluss, um eine QuickInfo mit dem erwarteten Datentyp aufzurufen.
 {% endhint %}
 
-\![](<../.gitbook/assets/nodes and wires - nodes input and tooltip.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes input and tooltip.jpg>)
 
 > 1. Anschlussbezeichnung
 > 2. QuickInfo
@@ -53,13 +53,13 @@ Durch Bewegen des Cursors auf den Namen bzw. die Anschlüsse oder durch Klicken 
 
 #### Umgang mit Fehler- oder Warnungsblöcken
 
-Wenn Ihr visuelles Programm Warnungen oder Fehler aufweist, gibt Dynamo zusätzliche Informationen zu dem Problem an. Alle Blöcke, die in gelb angezeigt werden, verfügen auch über eine QuickInfo über dem Namen. Bewegen Sie den Mauszeiger über das Symbol der QuickInfo für die Warnung \![](<../.gitbook/assets/nodes and wires - node warning icon.png>) oder den Fehler \![](<../.gitbook/assets/nodes and wires - node error icon.png>), um sie zu erweitern.
+Wenn Ihr visuelles Programm Warnungen oder Fehler aufweist, gibt Dynamo zusätzliche Informationen zu dem Problem an. Alle Blöcke, die in gelb angezeigt werden, verfügen auch über eine QuickInfo über dem Namen. Bewegen Sie den Mauszeiger über das Symbol der QuickInfo für die Warnung ![](<../.gitbook/assets/nodes and wires - node warning icon.png>) oder den Fehler ![](<../.gitbook/assets/nodes and wires - node error icon.png>), um sie zu erweitern.
 
 {% hint style="info" %}
 Tipp: Untersuchen Sie vor dem Hintergrund dieser QuickInfo die vorgelagerten Blöcke, um zu sehen, ob der erforderliche Datentyp oder die erforderliche Datenstruktur fehlerhaft ist.
 {% endhint %}
 
-\![](<../.gitbook/assets/nodes and wires - nodes with warning tooltip.jpg>)
+![](<../.gitbook/assets/nodes and wires - nodes with warning tooltip.jpg>)
 
 > 1. QuickInfo zu Warnung: "Null" oder keine Daten können nicht als Double verstanden werden, d. h. als Zahl.
 > 2. Verwenden Sie den Watch-Block, um die Eingabedaten zu untersuchen.
@@ -85,7 +85,7 @@ Drähte verbinden den Ausgabeanschluss eines Blocks mit dem Eingabeanschluss ein
 
 Die Eingabeanschlüsse befinden sich auf der linken Seite, die Ausgabeanschlüsse auf der rechten Seite der Blöcke. Daher kann man allgemein sagen, dass der Programmablauf von links nach rechts verläuft.
 
-\![](<../.gitbook/assets/nodes and wires - flow of data (1).jpg>)
+![](<../.gitbook/assets/nodes and wires - flow of data (1).jpg>)
 
 ### Erstellen von Drähten <a href="#creating-wires" id="creating-wires"></a>
 
@@ -93,7 +93,7 @@ Erstellen Sie einen Draht, indem Sie mit der linken Maustaste auf einen Anschlus
 
 Die Daten fließen immer von Ausgabe zu Eingabe durch diesen Draht. Sie können den Draht jedoch in beliebiger Richtung erstellen, die dadurch definiert wird, in welcher Reihenfolge Sie auf die Anschlüsse klicken.
 
-\![](<../.gitbook/assets/nodes and wires - creating a wire.gif>)
+![](<../.gitbook/assets/nodes and wires - creating a wire.gif>)
 
 ### Bearbeiten von Drähten <a href="#editing-wires" id="editing-wires"></a>
 
@@ -105,21 +105,21 @@ Es kommt häufig vor, dass Sie den Programmablauf in Ihrem visuellen Programm an
 
 * Um den Draht zu entfernen, ziehen Sie ihn weg und klicken mit der linken Maustaste in den Arbeitsbereich.
 
-\![](<../.gitbook/assets/nodes and wires - edit wires remove.gif>)
+![](<../.gitbook/assets/nodes and wires - edit wires remove.gif>)
 
 * Um mehrere Drähte erneut zu verbinden, nutzen Sie Umschalt+Linksklick.
 
-\![](<../.gitbook/assets/nodes and wires - edit multi ports.gif>)
+![](<../.gitbook/assets/nodes and wires - edit multi ports.gif>)
 
 * Um einen Draht zu duplizieren, nutzen Sie STRG+Linksklick.
 
-\![](<../.gitbook/assets/nodes and wires - duplicate wire.gif>)
+![](<../.gitbook/assets/nodes and wires - duplicate wire.gif>)
 
 #### Vorgabemäßige und markierte Drähte im Vergleich <a href="#wire-previews" id="wire-previews"></a>
 
 Standardmäßig werden Drähte in der Vorschau mit einem grauen Strich angezeigt. Wenn ein Block ausgewählt wird, werden alle Verbindungsdrähte wie der Block in aquamarinblau hervorgehoben.
 
-\![](<../.gitbook/assets/nodes and wires - default vs highlighted wires.jpg>)
+![](<../.gitbook/assets/nodes and wires - default vs highlighted wires.jpg>)
 
 > 1. Hervorgehobener Draht
 > 2. Standarddraht
@@ -130,10 +130,10 @@ Falls Sie es vorziehen, die Drähte im Diagramm auszublenden, können Sie diese 
 
 Mit dieser Einstellung werden nur die ausgewählten Blöcke und die verbindenden Drähte in hellem Aquamarin hervorgehoben.
 
-\![](<../.gitbook/assets/nodes and wires - hide wires setting (1).gif>)
+![](<../.gitbook/assets/nodes and wires - hide wires setting (1).gif>)
 
 #### Ausblenden von einzelnen Drähte
 
 Sie können auch nur die ausgewählten Drähte ausblenden, indem Sie mit der rechten Maustaste auf die Blockausgabe klicken und Drähte ausblenden auswählen.
 
-\![](<../.gitbook/assets/nodes and wires - hide selected wire.gif>)
+![](<../.gitbook/assets/nodes and wires - hide selected wire.gif>)
