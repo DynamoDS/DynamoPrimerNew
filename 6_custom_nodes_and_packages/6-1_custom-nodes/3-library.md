@@ -18,11 +18,11 @@ Vous pouvez publier des nœuds et des packages personnalisés à partir de Dynam
 
 Nous allons avancer à l'aide du nœud personnalisé que vous avez créé dans la section précédente. Une fois le nœud PointsToSurface personnalisé ouvert, le graphique s’affiche dans l’éditeur de nœuds personnalisés Dynamo. Vous pouvez également ouvrir un nœud personnalisé en double-cliquant dessus dans l’éditeur graphique Dynamo.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 01.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 01.jpg>)
 
 Pour publier un nœud personnalisé localement, cliquez simplement avec le bouton droit de la souris sur la zone de dessin et choisissez _« Publier ce nœud personnalisé… »_.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 02.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 02.jpg>)
 
 Remplissez les informations pertinentes comme dans l’image ci-dessus et choisissez _« Publier localement »_ Notez que le champ Groupe définit l’élément principal accessible à partir du menu Dynamo.
 
@@ -30,7 +30,7 @@ Remplissez les informations pertinentes comme dans l’image ci-dessus et choisi
 
 Choisissez un dossier pour héberger tous les nœuds personnalisés que vous envisagez de publier localement. Dynamo consultera ce dossier à chaque chargement. Par conséquent, assurez-vous que le dossier réside dans un emplacement permanent. Accédez à ce dossier et choisissez _« Sélectionner un dossier »._ Votre nœud Dynamo est désormais publié localement et restera dans votre bibliothèque Dynamo chaque fois que vous chargez le programme.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 04 (1).jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 04 (1).jpg>)
 
 Pour vérifier l’emplacement du dossier de nœud personnalisé, accédez à _Dynamo > Préférences > Paramètres de package > Chemins d’accès de nœud et de package_
 
@@ -50,8 +50,8 @@ Nous avons changé l’ordre des noms de chemin pour que le chemin par défaut d
 
 En accédant à ce dossier local, vous trouvez le nœud personnalisé d’origine dans le dossier _« .dyf »_, qui est l’extension d’un fichier de nœud personnalisé Dynamo. Vous pouvez modifier le fichier dans ce dossier et le nœud sera mis à jour dans l’interface utilisateur. Vous pouvez également ajouter des nœuds au dossier _DynamoCustomNode_ principal et Dynamo les ajoutera à votre bibliothèque au redémarrage.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 08.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 08.jpg>)
 
 Dynamo se charge désormais à chaque fois avec « PointsToSurface » dans le groupe « DynamoPrimer » de votre bibliothèque Dynamo.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 09.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 09.jpg>)
