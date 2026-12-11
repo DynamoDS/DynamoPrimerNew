@@ -6,7 +6,7 @@
 
 ## Для Dynamo 2.13 и более поздних версий
 
-\![Логотип Dynamo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
+![Логотип Dynamo](<.gitbook/assets/dynamo_logo_dark-trim (1).jpg>)
 
 > Dynamo — это платформа визуального программирования с открытым исходным кодом для проектировщиков.
 
