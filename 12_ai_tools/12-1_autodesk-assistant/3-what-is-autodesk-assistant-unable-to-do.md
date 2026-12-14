@@ -4,7 +4,7 @@
 
 Autodesk Assistant non è ancora in grado di scaricare e installare i pacchetti in Dynamo.
 
-![](../../.gitbook/assets/Aa_Update.jpg)
+![](../../.gitbook/assets/AA_Update.jpg)
 
 Come si può vedere nell'immagine precedente, Autodesk Assistant non è in grado di modificare, installare o disinstallare i pacchetti esterni associati a Dynamo. È in grado di fornire istruzioni per consentire all'utente di installarli da solo.
 
@@ -15,23 +15,23 @@ Autodesk Assistant funziona con i file di grafici di Dynamo: può aprire un graf
 
 Nell'esempio seguente, è presente una geometria creata nell'area di disegno. Ad Autodesk Assistant viene richiesto di selezionare i punti che compongono la geometria ed esportarli in formato JSON. Sebbene Autodesk Assistant non sia in grado di generare direttamente questo file JSON, suggerisce che potrebbe essere creato uno script di Dynamo per eseguire questa operazione.
 
-![](../../.gitbook/assets/Aa_WriteFileGeom.jpg)
+![](../../.gitbook/assets/AA_WriteFileGeom.jpg)
 
-![](../../.gitbook/assets/Aa_WriteFile.jpg)
+![](../../.gitbook/assets/AA_WriteFile.jpg)
 
 Quel suggerimento è lo schema da tenere a mente. Tutto ciò che si trova al di fuori del grafico è raggiungibile tramite i nodi, non tramite Assistant stesso.
 
 ### Modifica del modello di Revit senza un grafico
 
-![](../../.gitbook/assets/Aa_Data_sampleProject.jpg)
+![](../../.gitbook/assets/AA_Data_sampleProject.jpg)
 
 Autodesk Assistant for Dynamo non dispone di una connessione diretta al modello di Revit. Se si richiede di modificare il modello come si farebbe con Assistant in Revit, verrà indicato che non è possibile.
 
-![](../../.gitbook/assets/Aa_Revit_Limits.jpg)
+![](../../.gitbook/assets/AA_Revit_Limits.jpg)
 
 È comunque possibile modificare il modello di Revit. Lo fa nel modo in cui lo farebbe l'utente: posiziona i nodi di Revit, li collega tra loro e il modello cambia quando il grafico viene eseguito.
 
-![](../../.gitbook/assets/Aa_viewScript.jpg)
+![](../../.gitbook/assets/AA_viewScript.jpg)
 
 Da questo modo di lavorare derivano due cose:
 
