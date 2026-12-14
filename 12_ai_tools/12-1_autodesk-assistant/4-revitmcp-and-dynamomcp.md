@@ -59,4 +59,4 @@ Dynamo Sandbox では、操作対象となる Revit モデルが存在しない�
 
 - [Autodesk Assistant (テクニカル プレビュー)](https://help.autodesk.com/cloudhelp/2027/JPN/Revit-WhatsNew/files/GUID-68D8FE6D-C5B0-4503-AE27-02C715BAC25B.htm): Revit における Assistant の機能(Revit 2027 ヘルプ)。
 - [Revit パブリック MCP サーバ(テクニカル プレビュー)](https://help.autodesk.com/cloudhelp/2027/JPN/Revit-WhatsNew/files/GUID-97697CBF-0E11-484E-96E5-4277E3E8D61F.htm): Revit での MCP (Revit 2027 ヘルプ)。
-- [Autodesk Assistant: 概要とよくある質問(FAQ)](https://www.autodesk.com/jp/support/technical/article/caas/sfdcarticles/sfdcarticles/Autodesk-Assistant-Supported-Products-and-How-to-Use-It.html): Assistant を利用できる製品とその使用方法。
+- [Autodesk Assistant: 概要とよくある質問(FAQ)](https://www.autodesk.com/jp/support/technical/article/cAAs/sfdcarticles/sfdcarticles/Autodesk-Assistant-Supported-Products-and-How-to-Use-It.html): Assistant を利用できる製品とその使用方法。
