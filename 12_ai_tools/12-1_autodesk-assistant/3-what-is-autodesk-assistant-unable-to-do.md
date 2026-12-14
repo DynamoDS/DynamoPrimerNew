@@ -4,7 +4,7 @@
 
 Autodesk Assistant 還無法下載套件並安裝到 Dynamo 中
 
-![](../../.gitbook/assets/Aa_Update.jpg)
+![](../../.gitbook/assets/AA_Update.jpg)
 
 如上圖所示，Autodesk Assistant 無法修改、安裝或解除安裝與 Dynamo 關聯的外部套件，但能夠提供說明，讓您自己安裝。
 
@@ -15,23 +15,23 @@ Autodesk Assistant 處理 Dynamo 圖表檔案：它可以開啟圖表、將圖�
 
 在下面的範例中，圖元區上建立了一些幾何圖形。Autodesk Assistant 被要求擷取組成幾何圖形的點，並匯出為 JSON。雖然 Autodesk Assistant 無法直接產生此 JSON 檔案，但它會建議您建立一個能夠執行此作業的 Dynamo 腳本。
 
-![](../../.gitbook/assets/Aa_WriteFileGeom.jpg)
+![](../../.gitbook/assets/AA_WriteFileGeom.jpg)
 
-![](../../.gitbook/assets/Aa_WriteFile.jpg)
+![](../../.gitbook/assets/AA_WriteFile.jpg)
 
 請記住這個建議的模式。圖表外的任何內容都要透過節點傳達，而不是由 Assistant 自己傳達。
 
 ### 變更沒有圖表的 Revit 模型
 
-![](../../.gitbook/assets/Aa_Data_sampleProject.jpg)
+![](../../.gitbook/assets/AA_Data_sampleProject.jpg)
 
 Dynamo 的 Autodesk Assistant 沒有直接連接到 Revit 模型。如果按照您在 Revit 中要求 Assistant 的方式編輯模型，它會告訴您沒辦法。
 
-![](../../.gitbook/assets/Aa_Revit_Limits.jpg)
+![](../../.gitbook/assets/AA_Revit_Limits.jpg)
 
 它還是可以變更您的 Revit 模型，但會採用您平常使用的方式來執行：放置 Revit 節點，將節點連接在一起，然後當圖表執行時，模型就會變更。
 
-![](../../.gitbook/assets/Aa_viewScript.jpg)
+![](../../.gitbook/assets/AA_viewScript.jpg)
 
 以這種方式工作會發生兩件事：
 
