@@ -4,7 +4,7 @@
 
 Autodesk Assistant は、Dynamo へのパッケージのダウンロードおよびインストールには現在対応していません
 
-![](../../.gitbook/assets/Aa_Update.jpg)
+![](../../.gitbook/assets/AA_Update.jpg)
 
 上の図に示すように、Autodesk Assistant は、Dynamo に関連付けられている外部パッケージの修正、インストール、アンインストールには対応していません。Autodesk Assistant は、お客様が自身でパッケージをインストールできるように、手順を案内することはできます。
 
@@ -15,23 +15,23 @@ Autodesk Assistant は Dynamo のグラフ ファイルを操作できます。�
 
 次の例では、キャンバス上にいくつかのジオメトリが作成されています。Autodesk Assistant は、ジオメトリを構成する点を取得し、JSON として書き出すように指示されています。Autodesk Assistant は、この JSON を直接生成することはできませんが、これを実現する Dynamo スクリプトを作成することは可能であると示唆しています。
 
-![](../../.gitbook/assets/Aa_WriteFileGeom.jpg)
+![](../../.gitbook/assets/AA_WriteFileGeom.jpg)
 
-![](../../.gitbook/assets/Aa_WriteFile.jpg)
+![](../../.gitbook/assets/AA_WriteFile.jpg)
 
 覚えておくべきなのは、この提案のパターンです。グラフ外部のものへのアクセスは、Assistant 自身ではなく、ノードを介してアクセスします。
 
 ### グラフを使用せずに Revit モデルを変更する
 
-![](../../.gitbook/assets/Aa_Data_sampleProject.jpg)
+![](../../.gitbook/assets/AA_Data_sampleProject.jpg)
 
 Dynamo の Autodesk Assistant は、Revit モデルに直接接続されていません。Revit で Assistant に依頼する方法でモデルを編集するよう指示しても、編集できないと返答されます。
 
-![](../../.gitbook/assets/Aa_Revit_Limits.jpg)
+![](../../.gitbook/assets/AA_Revit_Limits.jpg)
 
 それでも、Revit モデルを変更することはできます。ユーザが自身で操作する時と同じように、Revit ノードを配置してそれらを接続し、そのグラフを実行するとモデルが変更されます。
 
-![](../../.gitbook/assets/Aa_viewScript.jpg)
+![](../../.gitbook/assets/AA_viewScript.jpg)
 
 このような方法で動作するため、次の 2 つの特徴があります。
 
