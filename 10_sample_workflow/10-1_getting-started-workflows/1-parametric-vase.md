@@ -48,7 +48,7 @@ Ponecháme výchozí hodnotu _centerPoint_, ale přidáme uzel **Number Slider**
 
 Tento uzel se trochu liší od předchozího uzlu, protože obsahuje posuvník. Pomocí rozhraní můžete změnit výstupní hodnotu posuvníku.
 
-\![](<../../.gitbook/assets/vase13 (1).gif>)
+![](<../../.gitbook/assets/vase13 (1).gif>)
 
 Posuvník lze konfigurovat pomocí rozevíracího tlačítka v levé části uzlu. Omezme posuvník na maximální hodnotu 15.
 
@@ -70,7 +70,7 @@ Pokračujte v přidávání uzlů a jejich připojením k naší logice, abych
 
 Zkopírujte tyto uzly čtyřikrát, aby kružnice definovaly povrch, a změňte názvy **posuvníku čísel**, jak je znázorněno níže.
 
-\![](<../../.gitbook/assets/vase4 (1).png>)
+![](<../../.gitbook/assets/vase4 (1).png>)
 
 > 1. Kružnice jsou vytvořeny pomocí středu a poloměru.
 
@@ -78,7 +78,7 @@ Zkopírujte tyto uzly čtyřikrát, aby kružnice definovaly povrch, a změňte 
 
 Chybí nám klíčový parametr naší vázy: její výška. Abychom mohli ovládat výšku vázy, vytvoříme další posuvník čísel. Přidáme také uzel **Code Block**. Bloky kódu umožňují do pracovního postupu přidat vlastní fragmenty kódu. Pomocí bloku kódu vynásobíme posuvník výšky různými koeficienty, abychom mohli umístit kružnice podél výšky vázy.
 
-\![](<../../.gitbook/assets/vase15 (1).png>)
+![](<../../.gitbook/assets/vase15 (1).png>)
 
 Poté pomocí uzlu **Geometry.Translate** umístíme kružnice do požadované výšky. Protože chceme kružnice distribuovat podél výšky vázy, použijeme bloky kódu k vynásobení parametru výšky koeficientem.
 
