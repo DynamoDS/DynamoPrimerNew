@@ -10,7 +10,7 @@ Přečtěte si další informace o [rozdílu mezi verzemi **Dynamo Core** / **R
 
 Aplikace Dynamo umožňuje vizuální programování, tedy propojovat prvky, určovat mezi nimi vazby a vytvářet tak algoritmy složené z posloupnosti akcí. Tyto algoritmy lze použít pro širokou škálu aplikací, od zpracování dat po generování geometrií, to vše v reálném čase a bez jediného řádku kódu (`code`).
 
-![](<../.gitbook/assets/nodes and wires – tok data.jpg>)
+![](<../.gitbook/assets/nodes and wires - flow of data.jpg>)
 
 ### Propojení uzlů pomocí drátů
 
