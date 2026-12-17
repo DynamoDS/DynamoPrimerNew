@@ -1,4 +1,4 @@
-# Správa a aktualizace závislostí v aplikaci Dynamo
+# Správa a aktualizace závislostí v aplikaci Dynamo]
 
 ### Kdy se tato wiki použije
 

@@ -58,7 +58,7 @@ Je důležité vybrat správnou větev úložiště, abyste zajistili, že při 
 
 Před vytvořením úložiště bude nutné obnovit balíčky NuGet se souborem `restorepackages.bat` umístěným ve složce `src`. Tento soubor BAT používá správce balíčku [NuGet](https://www.nuget.org) k získání vestavěných sestavených binárních souborů jádra aplikace Dynamo, které potřebuje doplněk DynamoRevit. Můžete se také rozhodnout sestavit je ručně, ale pouze pokud provádíte změny v doplňku DynamoRevit a ne v jádře aplikace Dynamo. Díky tomu bude začátek práce rychlejší. Nezapomeňte tento soubor spustit jako správce.
 
-![Spustit jako správce](../../.gitbook/assets/fe-restorepackages.jpg).
+![Spustit jako správce](../../.gitbook/assets/fe-restorepackages.jpg)
 
 > 1. Klikněte pravým tlačítkem myši na soubor `restorepackages.bat` a vyberte příkaz `Run as administrator`.
 
