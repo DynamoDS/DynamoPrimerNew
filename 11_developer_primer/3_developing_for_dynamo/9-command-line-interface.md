@@ -47,10 +47,10 @@
  * Écriture de fichiers de commandes qui exécutent plusieurs exécutions en ligne de commande
  * Écriture d’un autre programme pour contrôler et automatiser l’exécution des graphes Dynamo et tirer parti des résultats de ces calculs
 
-#### What
-L’interface en ligne de commande (DynamoCLI) est un complément de DynamoSandbox. Il s’agit d’un utilitaire en ligne de commande DOS/Terminal conçu pour fournir la commodité des arguments en ligne de commande pour exécuter Dynamo. Dans sa première implémentation, l’utilitaire ne s’exécute pas de manière autonome. Il doit être exécuté à partir du dossier qui stocke les fichiers binaires Dynamo, car il dépend des mêmes DLL de base que le bac à sable. Il ne peut pas interagir avec d’autres versions de Dynamo.
+#### De quoi s’agit-il ?
+L’interface de ligne de commande (DynamoCLI) vient compléter DynamoSandbox. Il s’agit d’un utilitaire de ligne de commande DOS ou terminal, conçu pour faciliter l’exécution de Dynamo au moyen d’arguments de ligne de commande. Dans sa première implémentation, il ne s’exécute pas de manière autonome : il doit être exécuté à partir du dossier qui contient les fichiers binaires Dynamo, car il dépend des mêmes DLL de base que Sandbox. Il n’est pas interopérable avec d’autres builds de Dynamo.
 
-Il existe quatre façons d’exécuter la CLI : à partir d’une invite DOS, à partir de fichiers de commandes DOS et en tant que raccourci de bureau Windows dont le chemin est modifié pour inclure les indicateurs en ligne de commande spécifiés. La spécification du fichier DOS peut être complète ou relative, et les lecteurs mappés et la syntaxe de l’URL sont également pris en charge. Elle peut également être construite avec Mono et exécutée sous Linux ou Mac à partir du terminal.
+Il existe quatre façons d’exécuter la CLI : à partir d’une invite DOS, à partir de fichiers de commandes DOS et à partir d’un raccourci de bureau Windows dont le chemin est modifié pour inclure les indicateurs de ligne de commande spécifiés. La spécification de fichier DOS peut être complète ou relative. Les lecteurs mappés et la syntaxe des URL sont également pris en charge. La CLI peut également être générée avec Mono et exécutée à partir du terminal sous Linux ou Mac.
 
 Les packages Dynamo sont pris en charge par l’utilitaire. Toutefois, vous ne pouvez pas charger de nœuds personnalisés (dyf), mais uniquement des graphes autonomes (dyn).
 
@@ -68,14 +68,14 @@ Cette commande indiquera à Dynamo d’ouvrir le fichier spécifié à *"C:\\som
 
 * La méthode préférée pour interagir avec DynamoCLI consiste à utiliser une interface d’invite de commande.
 * À ce stade, vous devez exécuter DynamoCLI à partir depuis son emplacement d’installation dans le dossier [Version de Dynamo]. La CLI doit accéder aux mêmes fichiers .dll que Dynamo. Elle ne doit donc pas être déplacée.
-* Vous devriez être en mesure d’exécuter des graphes actuellement ouverts dans Dynamo, mais cela peut entraîner des effets secondaires inattendus.
-* Tous les chemins d’accès de fichiers sont entièrement compatibles avec DOS, donc les chemins relatifs et complets devraient fonctionner, mais assurez-vous de placer vos chemins entre guillemets *"C:path\\to\\file.dyn"* 
-* DynamoCLI est une nouvelle fonctionnalité et actuellement en cours de développement. Actuellement, la **CLI ne charge qu’un seul sous-ensemble** de bibliothèques Dynamo standard, tenez-en compte si un graphe ne s’exécute pas correctement. Ces bibliothèques sont spécifiées [ici](https://github.com/DynamoDS/Dynamo/blob/master/src/DynamoApplications/PathResolvers.cs#L28) 
+* Vous devriez pouvoir exécuter des graphiques actuellement ouverts dans Dynamo, mais cela peut entraîner des effets secondaires imprévus.
+* Tous les chemins d’accès aux fichiers sont entièrement compatibles avec DOS. Les chemins relatifs et complets devraient donc fonctionner, mais veillez à les mettre entre guillemets : *"C:path\\to\\file.dyn"* 
+* DynamoCLI est une nouvelle fonctionnalité, encore en cours d’évolution. Pour le moment, la **CLI ne charge qu’un sous-ensemble** des bibliothèques Dynamo standard : tenez-en compte si un graphique ne s’exécute pas correctement. Ces bibliothèques sont spécifiées [ici](https://github.com/DynamoDS/Dynamo/blob/master/src/DynamoApplications/PathResolvers.cs#L28) 
 * Actuellement, aucune sortie std n’est fournie si aucune erreur n’est rencontrée. Dans ce cas, la CLI se fermera simplement une fois l’exécution terminée.
  
 #### Comment
 
-`-o` : vous pouvez ouvrir Dynamo en pointant vers un fichier .dyn, dans un mode sans interface qui exécutera le graphe.
+`-o` : permet d’ouvrir un fichier .dyn dans Dynamo en mode sans interface graphique, puis d’exécuter le graphique.
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"`
 
@@ -123,15 +123,15 @@ Le fichier de géométrie JSON se présentera sous la forme suivante :
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -h`
 
-L’indicateur -i peut être utilisé plusieurs fois pour importer plusieurs assemblages que le graphe que vous essayez d’ouvrir doit exécuter.
+L’indicateur -i peut être utilisé plusieurs fois pour importer les différents assemblages nécessaires à l’exécution du graphique que vous essayez d’ouvrir.
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn" -i"a.dll" -i"aSecond.dll"`
 
-L’indicateur -l peut être utilisé pour exécuter Dynamo sous un paramètre régional différent. Mais en général, le paramètre régional n’affecte pas les résultats du graphe
+L’indicateur -l permet d’exécuter Dynamo avec un autre paramètre régional. Mais en général, le paramètre régional n’a pas d’incidence sur les résultats du graphique
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn" -l "de-DE"`
 
-L’indicateur --GeometryPath peut être utilisé pour faire pointer DynamoSandbox ou CLI vers un ensemble spécifique de fichiers binaires ASM. Utilisez-le comme suit :
+L’indicateur --GeometryPath permet de faire pointer DynamoSandbox ou la CLI vers un ensemble précis de fichiers binaires ASM. Utilisez-le comme suit :
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoSandbox.exe --GeometryPath "\pathToGeometryBinaries\"`
 
@@ -139,11 +139,11 @@ ou
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoSandbox.exe --GeometryPath "\pathToGeometryBinaries\"`
 
-L’indicateur -k peut être utilisé pour laisser le processus Dynamo s’exécuter jusqu’à ce qu’une extension chargée l’arrête.
+L’indicateur -k permet de laisser le processus Dynamo en cours d’exécution jusqu’à ce qu’une extension chargée l’arrête.
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -k`
 
-L’indicateur --HostName peut être utilisé pour identifier la variation Dynamo associée à l’hôte.
+L’indicateur --HostName permet d’identifier la variante de Dynamo associée à l’hôte.
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe --HostName "DynamoFormIt"`
 
@@ -151,10 +151,10 @@ ou
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoSandbox.exe --HostName "DynamoFormIt"`
 
-L’indicateur -s peut être utilisé pour identifier l’ID de session d’analyse d’hôte Dynamo
+L’indicateur -s permet de préciser l’ID de session d’analyse de l’hôte Dynamo
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -s [HostSessionId]`
 
-L’indicateur -p peut être utilisé pour identifier l’ID parent d’analyse d’hôte Dynamo
+L’indicateur -p permet de préciser l’ID parent d’analyse de l’hôte Dynamo
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -p "RVT&2022&MUI64&22.0.2.392"`

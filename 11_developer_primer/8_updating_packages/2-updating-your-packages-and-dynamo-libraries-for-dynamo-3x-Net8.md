@@ -22,6 +22,12 @@ Vous pouvez également remarquer ce type d'avertissement dans vos fichiers journ
 
 #### Utilisation des modules Dynamo 3.x dans Dynamo 2.x 
 
-Il est très peu probable qu'un module créé pour Dynamo 3.x (*à l'aide de .Net8*) fonctionne sur Dynamo 2.x. Un avertissement s'affiche également lors du téléchargement de modules créés pour des versions plus récentes de Dynamo lorsque vous utilisez une version antérieure.
+Il est très peu probable qu'un module créé pour Dynamo 3.x (*à l'aide de .Net8*) fonctionne sur Dynamo 2.x. Un avertissement s’affiche également lorsque vous téléchargez, dans une version antérieure de Dynamo, des packages créés pour des versions plus récentes.
 
+#### Compatibilité .NET entre les versions mineures
+
+Le fait que la surface d’API du package n’ait pas changé ne suffit pas à garantir la compatibilité entre les versions mineures de Dynamo. Plus précisément, la compatibilité varie selon que la version de .NET sous-jacente est identique ou non :
+
+> 1. Version de .NET identique d’une version à l’autre : si un package est créé pour Dynamo 3.(N+1) et que cette version utilise le même environnement d’exécution .NET que >Dynamo 3.N, le package fonctionnera probablement aussi dans 3.N, à condition qu’il n’utilise aucune API modifiée ou ajoutée >entre ces versions.
+>2. Version de .NET différente d’une version à l’autre : si Dynamo 3.(N+1) est passé à une nouvelle version majeure de .NET (p. ex. de .NET 8 à .NET 10), alors que 3.N >utilise encore l’ancienne, un package créé pour 3.(N+1) ne peut pas être utilisé sans risque dans 3.N. Cette différence d’environnement d’exécution peut entraîner un échec >ou un comportement imprévisible (API manquantes, incompatibilité binaire, etc.).
 

@@ -2,9 +2,9 @@
 
 ### Introduction : <a href="#introduction" id="introduction"></a>
 
-Dynamo 2.0 est une version majeure et certaines API ont été modifiées ou supprimées. L’un des changements les plus importants qui affectera les auteurs de nœuds et de packages est le passage au format de fichier JSON.
+Dynamo 2.0 est une version majeure et certaines API ont été modifiées ou supprimées. L’un des changements les plus importants pour les auteurs de nœuds et de packages est le passage au format de fichier JSON.
 
-Dans la plupart des cas, les auteurs de nœuds Zero-Touch n’auront que peu ou pas de travail à faire pour que leurs packages fonctionnent dans la version 2.0.
+En général, les auteurs de nœuds Zero Touch n’auront que peu de travail à faire, voire aucun, pour que leurs packages fonctionnent dans la version 2.x.
 
 Les nœuds d’interface utilisateur et les nœuds qui dérivent directement de NodeModel nécessiteront plus de travail pour fonctionner dans la version 2.x.
 
@@ -14,34 +14,16 @@ Les auteurs d’extensions peuvent également avoir des changements potentiels �
 
 ### Règles générales relatives aux packages : <a href="#general-packaging-rules" id="general-packaging-rules"></a>
 
-* n’intégrez pas les fichiers .dll de Dynamo ou de Dynamo Revit dans votre package. Ces fichiers .dll seront déjà chargés par Dynamo. Si vous intégrez une version différente de celle que l’utilisateur a chargée _(p. ex. vous distribuez sur Dynamo Core 1.3 mais l’utilisateur exécute votre package sur Dynamo 2.0)_, des bogues d’exécution inattendus se produiront. Cela inclut les fichiers .dll tels que `DynamoCore.dll`, `DynamoServices.dll`, `DSCodeNodes.dll`, `ProtoGeometry.dll` ;
-* évitez d’intégrer et de distribuer des `newtonsoft.json.net` avec votre package si vous pouvez l’éviter. Ce fichier .dll sera également chargé par Dynamo 2.x. Le même problème que ci-dessus peut se produire ;
-* évitez d’intégrer et de distribuer des `CEFSharp` avec votre package si vous pouvez l’éviter. Ce fichier .dll sera également chargé par Dynamo 2.x. Le même problème que ci-dessus peut se produire ;
-* de manière générale, évitez de partager des dépendances avec Dynamo ou Revit si vous avez besoin de contrôler la version de cette dépendance.
-
-### Problèmes courants : <a href="#common-issues" id="common-issues"></a>
-
-1) Lors de l’ouverture d’un graphique, certains nœuds ont plusieurs ports portant le même nom, mais le graphique semble correct lors de l’enregistrement. Ce problème peut avoir plusieurs causes.
-
-La cause principale est que le nœud a été créé à l’aide d’un constructeur qui a recréé les ports. Au lieu de cela, il aurait fallu utiliser un constructeur capable de charger les ports. Ces constructeurs sont généralement marqués `[JsonConstructor]`. _Voir les exemples ci-dessous_
-
-![JSON endommagé](images/broken-json.jpg)
-
-Cela peut se produire pour les raisons suivantes :
-
-* il n’y avait tout simplement pas de `[JsonConstructor]` correspondant, ou il n’a pas été transmis par les fichiers `Inports` et `Outports` du fichier JSON .dyn ;
-* deux versions de JSON.net ont été chargées simultanément dans le même processus, ce qui a entraîné une erreur au niveau de l’exécution .net, de sorte que l’attribut `[JsonConstructor]` n’a pas pu être utilisé correctement pour marquer le constructeur ;
-* une version de DynamoServices.dll différente de la version actuelle de Dynamo a été incluse dans le package et provoque l’échec de l’exécution .net à identifier l’attribut `[MultiReturn]`, de sorte que les nœuds Zero-Touch marqués avec divers attributs ne pourront pas être appliqués. Il se peut qu’un nœud renvoie une seule sortie de dictionnaire au lieu de plusieurs ports.
-
-2) Des nœuds sont complètement absents lors du chargement du graphique avec des erreurs dans la console.
-
-* Cela peut se produire si votre désérialisation a échoué pour une raison quelconque. Il est recommandé de ne sérialiser que les propriétés dont vous avez besoin. Nous pouvons utiliser `[JsonIgnore]` sur les propriétés complexes que vous n’avez pas besoin de charger ou d’enregistrer pour les ignorer. Il s’agit de propriétés telles que `function pointer, delegate, action,` ou `event` etc. Elles ne doivent pas être sérialisées car elles échoueront généralement à la désérialisation et provoqueront une erreur d’exécution.
+* N’intégrez pas les fichiers .dll de Dynamo ou de Dynamo Revit à votre package. Ces fichiers .dll seront déjà chargés par Dynamo. Si vous intégrez une version différente de celle que l’utilisateur a chargée _(p. ex. vous distribuez Dynamo Core 1.3, mais l’utilisateur exécute votre package dans Dynamo 2.0)_, de mystérieux bogues d’exécution se produiront. Cela inclut les fichiers .dll tels que `DynamoCore.dll`, `DynamoServices.dll`, `DSCoreNodes.dll` et `ProtoGeometry.dll`
+* Dans la mesure du possible, évitez d’intégrer `newtonsoft.json.net` au package que vous distribuez. Ce fichier .dll sera, lui aussi, déjà chargé par Dynamo 2.x. Le même problème que ci-dessus peut se produire.
+* Dans la mesure du possible, évitez d’intégrer `CEFSharp` au package que vous distribuez. Ce fichier .dll sera, lui aussi, déjà chargé par Dynamo 2.x. Le même problème que ci-dessus peut se produire.
+* De manière générale, évitez de partager une dépendance avec Dynamo ou Revit si vous devez en contrôler la version.
 
 ### Mise à niveau détaillée : <a href="#upgrading-in-depth" id="upgrading-in-depth"></a>
 
 ### Nœuds personnalisés 1.3 - > 2.0<a href="#custom-nodes-13----20" id="custom-nodes-13----20"></a>
 
-[Organiser les nœuds personnalisés dans librarie.js](https://github.com/DynamoDS/Dynamo/wiki/Library-2.0-Add-Ons-Organization#customnodes)
+[Organiser les nœuds personnalisés dans librarie.js](../3_developing_for_dynamo/8-defining-custom-package-organisation-dynamo2.0+.md)
 
 Problèmes connus :
 
@@ -129,15 +111,15 @@ comparé à
 
 `InPorts.Add(new PortModel(PortType.Input, this, new PortData("Port Name", "Port Description"))); //Recommended 2.0`
 
-Des exemples de code converti sont disponibles dans le dépôt Dynamo -> [DynamoConvert.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/DynamoConvert.cs#L142) ou [FileSystem.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/Input/FileSystem.cs#L281)
+Des exemples de code converti sont disponibles dans le dépôt Dynamo -> [DynamoConvert.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/DynamoConvert.cs#L142) ou [FileSystem.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/Input/FileSystem.cs#L281)
 
-L’autre cas d’utilisation courant affecté par les modifications de l’API 2.0 est lié aux méthodes couramment utilisées dans la méthode `BuildAst()` pour déterminer le comportement du nœud en fonction de la présence ou de l’absence de connecteurs de port. Auparavant, `HasConnectedInput(index)` était utilisé pour valider un état de port connecté. Les développeurs doivent maintenant utiliser la propriété `InPorts[0].IsConnected` pour vérifier l’état de la connexion au port. Un exemple de ceci peut être trouvé dans [ColorRange.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/ColorRange.cs#L83) dans le dépôt Dynamo.
+L’autre cas d’utilisation courant affecté par les modifications de l’API 2.0 est lié aux méthodes couramment utilisées dans la méthode `BuildAst()` pour déterminer le comportement du nœud en fonction de la présence ou de l’absence de connecteurs de port. Auparavant, `HasConnectedInput(index)` était utilisé pour valider un état de port connecté. Les développeurs doivent maintenant utiliser la propriété `InPorts[0].IsConnected` pour vérifier l’état de la connexion au port. Un exemple de ceci peut être trouvé dans [ColorRange.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/ColorRange.cs#L83) dans le dépôt Dynamo.
 
 ### Exemples : <a href="#examples" id="examples"></a>
 
-Nous allons voir comment mettre à jour un nœud d’interface utilisateur 1.3 vers Dynamo 2.x.
+Voici comment mettre à niveau un nœud d’interface utilisateur 1.3 vers Dynamo 2.x.
 
-```
+```c#
 using System;
 using System.Collections.Generic;
 using Dynamo.Graph.Nodes;
@@ -192,9 +174,9 @@ namespace CustomNodeModel.CustomNodeModel
 }
 ```
 
-Pour charger et enregistrer correctement cette classe `nodeModel` dans la version 2.0, il suffit d’ajouter un jsonConstructor pour gérer le chargement des ports. Nous passons simplement les ports au constructeur de base et cette implémentation est vide.
+Pour que cette classe `nodeModel` se charge et s’enregistre correctement dans la version 2.0, il suffit d’y ajouter un constructeur JSON qui gère le chargement des ports. Les ports sont simplement transmis au constructeur de base, et cette implémentation est vide.
 
-```
+```c#
 [JsonConstructor]
 protected GridNodeModel(IEnumerable<PortModel> Inports, IEnumerable<PortModel> Outports ) :
 base(Inports,Outports)
@@ -203,19 +185,19 @@ base(Inports,Outports)
 }
 ```
 
-Remarque : n’appelez pas `RegisterPorts()` ou une variante de ce paramètre dans votre JsonConstructor. Cela utilisera les attributs des paramètres d’entrée et de sortie de votre classe de nœuds pour construire de nouveaux ports ! **Ce n’est pas ce que nous souhaitons**, puisque nous voulons utiliser les ports chargés qui sont passés au constructeur.
+Remarque : n’appelez pas `RegisterPorts()`, ni aucune variante de cette méthode, dans votre constructeur JSON. Cet appel utiliserait les attributs des paramètres d’entrée et de sortie de votre classe de nœud pour construire de nouveaux ports ! **Ce n’est pas l’effet recherché**, puisque le but est d’utiliser les ports chargés, qui sont transmis à votre constructeur.
 
-```
+```c#
 [InPortNames("xCount", "yCount")]
 [InPortTypes("double", "double")]
 ```
 
-Cet exemple ajoute le constructeur JSON le moins chargé possible. Mais qu’en est-il si nous avons besoin d’une logique de construction plus complexe, comme la mise en place d’écouteurs pour la gestion des événements à l’intérieur du constructeur. L’échantillon suivant, tiré du \
-[dépôt DynamoSamples](https://github.com/DynamoDS/DynamoSamples), est lié ci-dessus dans la `JsonConstructors Section` de ce document.
+Cet exemple ajoute le constructeur JSON le moins chargé possible. Mais que faire si une logique de construction plus complexe est nécessaire, p. ex. pour configurer des écouteurs d’événements dans le constructeur ? L’exemple suivant, extrait du
+[référentiel DynamoSamples](https://github.com/DynamoDS/DynamoSamples), est accessible par le lien fourni plus haut, dans la partie `JsonConstructors Section` de ce document.
 
 Voici un constructeur plus complexe pour un nœud d’interface utilisateur :
 
-```
+```c#
  public ButtonCustomNodeModel()
         {
             // When you create a UI node, you need to do the
@@ -239,25 +221,25 @@ Voici un constructeur plus complexe pour un nœud d’interface utilisateur :
             // The arugment lacing is the way in which Dynamo handles
             // inputs of lists. If you don't want your node to
             // support argument lacing, you can set this to LacingStrategy.Disabled.
-            ArgumentLacing = LacingStrategy.Disabled;
+            this.ArgumentLacing = LacingStrategy.Disabled;
 
             // We create a DelegateCommand object which will be 
             // bound to our button in our custom UI. Clicking the button 
             // will call the ShowMessage method.
-            ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
+            var ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
 
             // Setting our property here will trigger a 
             // property change notification and the UI 
             // will be updated to reflect the new value.
-            ButtonText = defaultButtonText;
-            WindowText = defaultWindowText;
+            this.ButtonText = defaultButtonText;
+            this.WindowText = defaultWindowText;
         }
 ```
 
 Lorsque nous ajoutons un constructeur JSON pour charger ce nœud à partir d’un fichier, nous devons recréer une partie de cette logique, mais notez que nous n’incluons pas le code qui crée les ports, définit la combinaison ou les valeurs par défaut des propriétés que nous pouvons charger à partir du fichier.
 
-```
-        // This constructor is called when opening a Json graph.
+```c#
+        // This constructor is called when opening a JSON graph.
 
         [JsonConstructor]
         ButtonCustomNodeModel(IEnumerable<PortModel> inPorts, IEnumerable<PortModel> outPorts) : base(inPorts, outPorts)
