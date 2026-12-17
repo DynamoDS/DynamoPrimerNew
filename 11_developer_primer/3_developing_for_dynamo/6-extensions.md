@@ -6,7 +6,7 @@
 
 Мы возьмем пример SampleViewExtension из репозитория DynamoSamples на GitHub и выполним действия, необходимые для создания простого немодального окна, в котором отображаются активные узлы на графике в реальном времени. Для расширения вида требуется создать пользовательский интерфейс для окна и привязать значения к модели вида.
 
-![Окно расширения вида](../images/dyn-viewextension.png)
+![Окно расширения вида](../../.gitbook/assets/dyn-viewextension.png)
 
 > 1. Окно расширения вида, созданное в соответствии с примером SampleViewExtension в репозитории GitHub.
 
@@ -20,17 +20,17 @@
 
 Расширение вида состоит из трех основных частей:
 
-* сборка, содержащая класс, который реализует `IViewExtension`, а также класс, который создает модель вида.
-* файл `.xml`, указывающий Dynamo, где следует искать эту сборку во время выполнения, и тип расширения.
+* сборка, содержащая класс, который реализует `IViewExtension`, а также класс, который создает модель вида;
+* файл `.xml`, указывающий Dynamo, где следует искать данную сборку во время выполнения, а также тип расширения;
 * файл `.xaml`, который привязывает данные к графическому отображению и определяет внешний вид окна.
 
 **1\. Создание структуры проекта**
 
 Начните с создания нового проекта `Class Library` (Библиотека классов) с именем `SampleViewExtension`.
 
-![Создание новой библиотеки классов](../images/vs-new-project-viewextension-1.jpg)
+![Создание новой библиотеки классов](../../.gitbook/assets/vs-new-project-viewextension-1.jpg)
 
-![Настройка нового проекта](../images/vs-new-project-viewextension-2.jpg)
+![Настройка нового проекта](../../.gitbook/assets/vs-new-project-viewextension-2.jpg)
 
 > 1. Создайте новый проект, выбрав `File > New > Project` (Файл > Создать > Проект).
 > 2. Выберите `Class Library` (Библиотека классов).
@@ -39,14 +39,14 @@
 
 В этом проекте нам потребуется два класса. Один класс будет реализовывать `IViewExtension`, а другой, который реализует `NotificationObject.` `IViewExtension`, будет содержать все сведения о развертывании, загрузке, ссылке и удалении расширения. `NotificationObject` будет предоставлять уведомления об изменениях в Dynamo, а `IDisposable` будет обновлять количество при внесении изменений.
 
-![Файлы классов расширений вида](../images/vs-viewextension-classes.jpg)
+![Файлы классов расширений вида](../../.gitbook/assets/vs-viewextension-classes.jpg)
 
 > 1. Файл класса с именем `SampleViewExtension.cs`, который будет реализовывать `IViewExtension`.
 > 2. Файл класса с именем `SampleWindowViewMode.cs`, который будет реализовывать `NotificationObject`.
 
 Для использования `IViewExtension` нам потребуется пакет NuGet WpfUILibrary. При установке этого пакета будут автоматически установлены пакеты Core, Services и ZeroTouchLibrary.
 
-![Пакеты расширений вида](../images/vs-viewextension-packages.jpg)
+![Пакеты расширений вида](../../.gitbook/assets/vs-viewextension-packages.jpg)
 
 > 1. Выберите библиотеку WpfUILibrary.
 > 2. Нажмите `Install` (Установить) для установки всех зависимых пакетов.
@@ -55,7 +55,7 @@
 
 В классе `IViewExtension` мы определим, что происходит при запуске Dynamo, при загрузке расширения и при завершении работы Dynamo. В файл класса `SampleViewExtension.cs` добавьте следующий код:
 
-```
+```c#
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -78,9 +78,8 @@ namespace SampleViewExtension
 
         public void Loaded(ViewLoadedParams p)
         {
-            // Save a reference to your loaded parameters.
-            // You'll need these later when you want to use
-            // the supplied workspaces
+            // Save a reference to your loaded parameters
+            // You'll need these later when you want to use the supplied workspaces
 
             sampleMenuItem = new MenuItem {Header = "Show View Extension Sample Window"};
             sampleMenuItem.Click += (sender, args) =>
@@ -133,7 +132,7 @@ namespace SampleViewExtension
 * `public class SampleViewExtension : IViewExtension` `SampleViewExtension` наследуется из интерфейса `IViewExtension` и предоставляет все необходимое для создания пункта меню.
 * `sampleMenuItem = new MenuItem { Header = "Show View Extension Sample Window" };` создает MenuItem (Пункт меню) и добавляет его в меню `View` (Вид).
 
-![Пункт меню](../images/dyn-menuitem.jpg)
+![Пункт меню](../../.gitbook/assets/dyn-menuitem.jpg)
 
 > 1. Пункт меню
 
@@ -146,7 +145,7 @@ namespace SampleViewExtension
 
 Определив некоторые основные параметры окна, добавим логику для реагирования на различные события, связанные с Dynamo, а также поставим для пользовательского интерфейса задачу обновления данных в соответствии с этими событиями. Скопируйте следующий код в файл класса `SampleWindowViewModel.cs`:
 
-```
+```c#
 using System;
 using Dynamo.Core;
 using Dynamo.Extensions;
@@ -208,7 +207,7 @@ namespace SampleViewExtension
 
 Теперь, когда определена основная логика расширения, мы зададим параметры отображения окна с помощью файла `.xaml`. Нам нужно простое окно, в котором будет отображаться строка с помощью привязки свойства `ActiveNodeTypes` в `TextBlock` `Text`.
 
-![Добавление окна](../images/vs-window.jpg)
+![Добавление окна](../../.gitbook/assets/vs-window.jpg)
 
 > 1. Щелкните проект правой кнопкой мыши и выберите `Add > New Item...` (Добавить > Новый элемент).
 > 2. Выберите шаблон пользовательского элемента управления, который будет изменен для создания окна.
@@ -217,7 +216,7 @@ namespace SampleViewExtension
 
 В коде окна `.xaml` нам потребуется привязать `SelectedNodesText` к текстовому блоку. Добавьте следующий код в файл `SampleWindow.xaml`:
 
-```
+```xml
 <Window x:Class="SampleViewExtension.SampleWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -237,9 +236,9 @@ namespace SampleViewExtension
 
 * `Text="{Binding ActiveNodeTypes}"` привязывает значение свойства `ActiveNodeTypes` в `SampleWindowViewModel.cs` к значению `TextBlock` `Text` в окне.
 
-Теперь инициализируем окно образца в файле резервной копии XAML C# `SampleWindow.xaml.cs`. Добавьте следующий код в файл `SampleWindow.xaml`:
+Теперь инициализируем образец окна во вспомогательном файле `.xaml` на языке C# под названием `SampleWindow.xaml.cs`. Добавьте следующий код в файл `SampleWindow.xaml`:
 
-```
+```c#
 using System.Windows;
 
 namespace SampleViewExtension
@@ -259,7 +258,7 @@ namespace SampleViewExtension
 
 Теперь можно приступать к сборке и добавлению расширения вида в Dynamo. Для регистрации выходного файла `.dll` в качестве расширения Dynamo требуется файл `xml`.
 
-![Добавление нового XML](../images/vs-viewextension-xml.jpg)
+![Добавление нового XML](../../.gitbook/assets/vs-viewextension-xml.jpg)
 
 > 1. Щелкните проект правой кнопкой мыши и выберите `Add > New Item...` (Добавить > Новый элемент).
 > 2. Выберите файл XML.
@@ -268,9 +267,9 @@ namespace SampleViewExtension
 
 * Имя файла соответствует стандарту Dynamo для ссылки на сборку расширения: `"extensionName"_ViewExtensionDefinition.xml`
 
-В файле `xml` добавьте следующий код, указывающий Dynamo, где искать сборку расширения:
+В файле `.xml` добавьте следующий код, указывающий Dynamo, где искать сборку расширения:
 
-```
+```xml
 <ViewExtensionDefinition>
   <AssemblyPath>C:\Users\username\Documents\Visual Studio 2015\Projects\SampleViewExtension\SampleViewExtension\bin\Debug\SampleViewExtension.dll</AssemblyPath>
   <TypeName>SampleViewExtension.SampleViewExtension</TypeName>
@@ -279,9 +278,9 @@ namespace SampleViewExtension
 
 * В этом примере сборка была создана в папке проекта Visual Studio по умолчанию. Замените целевое расположение `<AssemblyPath>...</AssemblyPath>` на путь к сборке.
 
-Наконец, скопируйте файл `SampleViewExtension_ViewExtensionDefinition.xml` в папку расширений видов Dynamo, расположенную в каталоге установки Dynamo Core `C:\Program Files\Dynamo\Dynamo Core\1.3\viewExtensions`. Важно отметить, что для `extensions` и `viewExtensions` существуют отдельные папки. Если разместить файл `xml` в неправильной папке, во время выполнения может произойти сбой загрузки.
+Наконец, скопируйте файл `SampleViewExtension_ViewExtensionDefinition.xml` в папку расширений видов Dynamo, расположенную в каталоге установки Dynamo Core `C:\Program Files\Dynamo\Dynamo Core\1.3\viewExtensions`. Важно отметить, что для `extensions` и `viewExtensions` существуют отдельные папки. Если разместить файл `.xml` не в той папке, во время выполнения может произойти сбой загрузки.
 
-![Файл XML, скопированный в папку Extensions](../images/fe-viewextension-xml.jpg)
+![Файл XML, скопированный в папку Extensions](../../.gitbook/assets/fe-viewextension-xml.jpg)
 
 > 1. Файл `.xml`, скопированный в папку расширений видов Dynamo.
 

@@ -4,7 +4,7 @@
 
 Dynamo 2.0 — это основной выпуск, в котором изменены или удалены некоторые API. Одно из самых значительных изменений, которое повлияет на разработчиков узлов и пакетов, — это переход на формат JSON.
 
-В целом, от разработчиков узлов Zero-Touch не требуется никаких дополнительных действий для запуска пакетов версии 2.0.
+В целом, от разработчиков узлов Zero-Touch не потребуется практически никаких дополнительных действий для запуска пакетов версии 2.x.
 
 Узлы пользовательского интерфейса и узлы, производные от NodeModel, требуют доработки для совместимости с версией 2.x.
 
@@ -14,16 +14,16 @@ Dynamo 2.0 — это основной выпуск, в котором изме
 
 ### Общие правила упаковки: <a href="#general-packaging-rules" id="general-packaging-rules"></a>
 
-* Не объединяйте DLL-файлы Dynamo или Dynamo Revit с пакетом. Эти DLL-файлы будут загружены Dynamo. Если ваша версия отличается от той, которую загрузил пользователь, _(то есть, вы распространяете Dynamo Core 1.3, а пользователь запускает пакет в Dynamo 2.0)_ во время выполнения возникнут непредвиденные ошибки. Это относится к таким библиотекам DLL, как `DynamoCore.dll`, `DynamoServices.dll`, `DSCodeNodes.dll`, `ProtoGeometry.dll`.
-* Не объединяйте и не распространяйте `newtonsoft.json.net` вместе с пакетом, если это возможно. Этот DLL-файл также будет загружен в Dynamo 2.x. Может возникнуть та же проблема, что и выше.
-* Не объединяйте и не распространяйте `CEFSharp` вместе с пакетом, если этого можно избежать. Этот DLL-файл также будет загружен в Dynamo 2.x. Может возникнуть та же проблема, что и выше.
-* В целом, не допускайте совместного использования зависимостей Dynamo или Revit, если требуется управлять версией такой зависимости.
+* Не объединяйте DLL-файлы Dynamo или Dynamo Revit с пакетом. Эти файлы DLL уже будут загружены Dynamo. Если поставляемая вами версия отличается от той, которую загрузил пользователь _(например, вы распространяете Dynamo Core 1.3, а пользователь запускает ваш пакет в Dynamo 2.0)_, то во время выполнения возникнут непредвиденные ошибки. Это относится к таким библиотекам DLL, как `DynamoCore.dll`, `DynamoServices.dll`, `DSCoreNodes.dll` и `ProtoGeometry.dll`.
+* Не объединяйте и не распространяйте `newtonsoft.json.net` вместе с пакетом, если это возможно. Этот файл DLL также будет уже загружен в Dynamo 2.x. Может возникнуть та же проблема, что и выше.
+* Не объединяйте и не распространяйте `CEFSharp` вместе с пакетом, если этого можно избежать. Этот файл DLL также будет уже загружен в Dynamo 2.x. Может возникнуть та же проблема, что и выше.
+* В целом, старайтесь не использовать те же зависимости, что имеются в Dynamo или Revit, если вам необходимо контролировать версию такой зависимости.
 
 ### Подробное описание обновления: <a href="#upgrading-in-depth" id="upgrading-in-depth"></a>
 
 ### Пользовательские узлы 1.3 - > 2.0 <a href="#custom-nodes-13----20" id="custom-nodes-13----20"></a>
 
-[Организация пользовательских узлов в файле librarie.js](https://github.com/DynamoDS/Dynamo/wiki/Library-2.0-Add-Ons-Organization#customnodes)
+[Организация пользовательских узлов в файле librarie.js](../3_developing_for_dynamo/8-defining-custom-package-organisation-dynamo2.0+.md)
 
 Известные проблемы
 
@@ -119,7 +119,7 @@ vs
 
 Рассмотрим обновление узла пользовательского интерфейса версии 1.3 до версии Dynamo 2.x.
 
-```
+```c#
 using System;
 using System.Collections.Generic;
 using Dynamo.Graph.Nodes;
@@ -174,9 +174,9 @@ namespace CustomNodeModel.CustomNodeModel
 }
 ```
 
-Все, что нам нужно сделать с этим классом `nodeModel`, чтобы он корректно загружался и сохранялся в версии 2.0, — это добавить jsonConstructor для обработки загрузки портов. Мы просто передаем порты в базовом конструкторе, и это пустая реализация.
+Все, что нам нужно сделать с этим классом `nodeModel`, чтобы он корректно загружался и сохранялся в версии 2.0, — это добавить конструктор JSON для обработки загрузки портов. Мы просто передаем порты в базовом конструкторе, и это пустая реализация.
 
-```
+```c#
 [JsonConstructor]
 protected GridNodeModel(IEnumerable<PortModel> Inports, IEnumerable<PortModel> Outports ) :
 base(Inports,Outports)
@@ -185,19 +185,19 @@ base(Inports,Outports)
 }
 ```
 
-Примечание. Не вызывайте `RegisterPorts()` и какие-либо его варианты в JsonConstructor, потому что при этом для создания новых портов будут использоваться атрибуты входных и выходных параметров класса узла. **Нам это не нужно**, так как требуется использовать загруженные порты, которые передаются в конструктор.
+Примечание. Не вызывайте `RegisterPorts()` и какие-либо его варианты в своем конструкторе JSON, потому что при этом для создания новых портов будут использоваться атрибуты входных и выходных параметров вашего класса узла. **Нам это не нужно**, так как требуется использовать загруженные порты, которые передаются в конструктор.
 
-```
+```c#
 [InPortNames("xCount", "yCount")]
 [InPortTypes("double", "double")]
 ```
 
-В этом примере конструктор JSON добавляется с минимальной загрузкой. Но что если нам потребуется более сложная логика построения, например, настроить слушатели для обработки событий в конструкторе? Следующий пример, взятый из \
-[репозитория DynamoSamples](https://github.com/DynamoDS/DynamoSamples), приведен выше в разделе `JsonConstructors Section` в этом документе.
+В этом примере конструктор JSON добавляется с минимальной загрузкой. Но что если нам потребуется более сложная логика построения, например, настроить слушатели для обработки событий в конструкторе? Следующий пример взят из
+[репозитория DynamoSamples](https://github.com/DynamoDS/DynamoSamples), ссылка на который приведена в этом документе выше: `JsonConstructors Section`.
 
 Ниже приведен более сложный конструктор для узла пользовательского интерфейса:
 
-```
+```c#
  public ButtonCustomNodeModel()
         {
             // When you create a UI node, you need to do the
@@ -221,25 +221,25 @@ base(Inports,Outports)
             // The arugment lacing is the way in which Dynamo handles
             // inputs of lists. If you don't want your node to
             // support argument lacing, you can set this to LacingStrategy.Disabled.
-            ArgumentLacing = LacingStrategy.Disabled;
+            this.ArgumentLacing = LacingStrategy.Disabled;
 
             // We create a DelegateCommand object which will be 
             // bound to our button in our custom UI. Clicking the button 
             // will call the ShowMessage method.
-            ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
+            var ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
 
             // Setting our property here will trigger a 
             // property change notification and the UI 
             // will be updated to reflect the new value.
-            ButtonText = defaultButtonText;
-            WindowText = defaultWindowText;
+            this.ButtonText = defaultButtonText;
+            this.WindowText = defaultWindowText;
         }
 ```
 
 При добавлении конструктора JSON для загрузки этого узла из файла необходимо воссоздать часть этой логики, но при этом следует помнить, что мы не включаем код, который создает порты, устанавливает переплетение или задает значения по умолчанию для свойств, которые можно загрузить из файла.
 
-```
-        // This constructor is called when opening a Json graph.
+```c#
+        // This constructor is called when opening a JSON graph.
 
         [JsonConstructor]
         ButtonCustomNodeModel(IEnumerable<PortModel> inPorts, IEnumerable<PortModel> outPorts) : base(inPorts, outPorts)
