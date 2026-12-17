@@ -22,11 +22,11 @@
 
 Обратите внимание, что в библиотеке Dynamo появилась группа с именем buildz. Это имя разработчика пакета, а в группе содержится пользовательский узел. Его можно сразу использовать.
 
-\![](<../../.gitbook/assets/package introduction - installing a package 03.jpg>)
+![](<../../.gitbook/assets/package introduction - installing a package 03.jpg>)
 
 Используйте узел **Code Block** для быстрого определения прямоугольной сетки, вывода результата в узел **Polygon.ByPoints**, а затем узел **Surface.ByPatch** для просмотра списка только что созданных прямоугольных панелей.
 
-\![](<../../.gitbook/assets/package introduction - installing a package 04.jpg>)
+![](<../../.gitbook/assets/package introduction - installing a package 04.jpg>)
 
 ### Установка папки пакета — DynamoUnfold
 
@@ -40,7 +40,7 @@
 
 В библиотеке Dynamo появилась группа _DynamoUnfold_ с несколькими категориями и пользовательскими узлами.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 02.jpg>)
+![](<../../.gitbook/assets/package introduction - installing package folder 02.jpg>)
 
 Рассмотрим структуру файлов и папок пакета.
 
@@ -52,7 +52,7 @@
 
 Откроется корневая папка пакета. Обратите внимание, что в ней содержится три папки и файл.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 05.jpg>)
+![](<../../.gitbook/assets/package introduction - installing package folder 05.jpg>)
 
 > 1. В папке _bin_ находятся файлы DLL. Этот пакет Dynamo был разработан с помощью функции Zero-Touch, поэтому пользовательские узлы хранятся в этой папке.
 > 2. В папке _dyf_ хранятся пользовательские узлы. Так как данный пакет был разработан без пользовательских узлов Dynamo, папка пуста.
@@ -87,7 +87,7 @@
 
 Если требуется узнать, где хранятся файлы пакетов, в верхней части окна навигации выберите «Dynamo» > «Настройки» > «Параметры пакета» > «Пути к узлу и файлу пакета», чтобы найти текущую корневую папку.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 08.png>)
+![](<../../.gitbook/assets/package introduction - installing package folder 08.png>)
 
 По умолчанию пакеты устанавливаются в следующей папке: _C:/Users/[имя пользователя]/AppData/Roaming/Dynamo/[версия Dynamo_.
 
