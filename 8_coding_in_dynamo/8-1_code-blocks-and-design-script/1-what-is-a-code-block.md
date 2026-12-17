@@ -12,7 +12,7 @@ Stručně řečeno, bloky kódu představují rozhraní pro textové skriptován
 
 Bloky kódu umožňují uživatelům flexibilně určit, které vstupy bude uzel obsahovat. Zde je několik způsobů, jak vytvořit základní bod se souřadnicemi _(10, 5, 0)_:
 
-\![](<../images/codeblock brief overview.jpg>)
+![](<../images/codeblock brief overview.jpg>)
 
 Jakmile se seznámíte s pokročilejšími funkcemi v knihovně, zjistíte, že ruční zadání textu „Point.ByCoordinates“ je rychlejší, než hledání správného uzlu v knihovně. Pokud například zadáte _Point._, aplikace Dynamo zobrazí seznam možných funkcí, které lze použít pro výraz Point. Díky tomu je skriptování intuitivnější a usnadní vám používání funkcí v aplikaci Dynamo.
 
@@ -20,7 +20,7 @@ Jakmile se seznámíte s pokročilejšími funkcemi v knihovně, zjistíte, ž
 
 Blok kódu se nachází v části _Core>Input>Actions>Code Block_. Stačí však dvakrát kliknout na pracovní plochu a blok kódu se ihned zobrazí. Tento uzel se používá tak často, že jej lze vytvořit i dvojím kliknutím.
 
-\![](<../images/creating codeblock nodes.jpg>)
+![](<../images/creating codeblock nodes.jpg>)
 
 ### Čísla, řetězce a vzorce
 
@@ -30,7 +30,7 @@ Na obrázku níže vidíte starý způsob práce, který je poněkud zdlouhavý:
 
 Uzly number a string představují dva příklady uzlů aplikace Dynamo, které jsou v porovnání s blokem kódu poněkud zastaralé.
 
-\![](<../images/old school vs code blocks nodes.jpg>)
+![](<../images/old school vs code blocks nodes.jpg>)
 
 > 1. „Stará škola“
 > 2. Bloky kódu
