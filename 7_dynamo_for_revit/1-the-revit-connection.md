@@ -1,6 +1,6 @@
 # Propojení s aplikací Revit
 
-\![](<../.gitbook/assets/revit connection link.jpg>)
+![](<../.gitbook/assets/revit connection link.jpg>)
 
 Modul Dynamo pro aplikaci Revit rozšiřuje informační model budovy o data a logiku grafického editoru algoritmů. Jeho flexibilita spolu s robustní databázi aplikace Revit umožňují pracovat na BIM inovativním způsobem.
 
@@ -39,7 +39,7 @@ V projektu aplikace Revit nebo Editoru rodiny přejděte na doplňky a kliknět
 *Aplikace Dynamo se spustí pouze v souboru, ve kterém byla otevřena.
 {% endhint %}
 
-\![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
+![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
 
 Po otevření aplikace Dynamo v aplikaci Revit je k dispozici nová kategorie s názvem „Revit“. Jedná se o rozšíření uživatelského rozhraní, které nabízí uzly pro práci s aplikací Revit.*
 
@@ -47,7 +47,7 @@ Po otevření aplikace Dynamo v aplikaci Revit je k dispozici nová kategorie 
 *Pokud použijete uzly určené pro práci v aplikaci Revit, graf aplikace Dynamo bude fungovat pouze při otevření v modulu Dynamo pro aplikaci Revit. Pokud graf modulu Dynamo pro aplikaci Revit otevřete například v aplikaci Dynamo Sandbox, uzly aplikace Revit budou chybět.
 {% endhint %}
 
-\![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
+![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
 
 ### Zmrazení uzlů
 
