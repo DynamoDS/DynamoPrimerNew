@@ -78,7 +78,7 @@ _Příklad ovládacích panelů NVIDIA:_
 
 V současné době následující moduly Dynamo používají komponentu WebView2: Prohlížeč dokumentace, Prohlídky s průvodcem a Knihovna. Abychom zajistili, že tyto části aplikace Dynamo správně zobrazují webový obsah, je nutné nainstalovat instalační program WebView2 Evergreen Runtime ( je třeba ověřit, zda je již v počítači nainstalován, nebo je třeba jej nainstalovat).
 
-Zde je odkaz pro instalaci WebView2 Runtime: [https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section)
+Zde je odkaz pro instalaci WebView2 Runtime: [https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section](https://developer.microsoft.com/cs-cz/microsoft-edge/webview2/?form=MA13LH#download-section)
 
 ![](../.gitbook/assets/dynamo-builds-7.png)
 
@@ -103,3 +103,15 @@ Stabilní verze
 Denní sestavení a stabilní verze
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## Je generativní návrh k dispozici v aplikaci Dynamo Sandbox?
+
+Generativní návrh se dodává a je podporován pouze v aplikaci Autodesk Revit. Při instalaci aplikace Revit jsou součástí aplikace Generativní návrh a Přehrávač skriptů Dynamo a lze je ihned použít v doplňku Dynamo pro aplikaci Revit.
+
+Dynamo Sandbox a Dynamo na jiných hostitelích (včetně Dynamo pro Civil 3D) neobsahují generativní návrh a oficiálně jej nepodporují.
+
+Někteří pokročilí uživatelé spustili Generativní návrh v prostředí Sandbox přidáním balíčků z instalace aplikace Revit do cest balíčků v prostředí Sandbox. Toto nastavení není testováno ani podporováno a některé jeho části, například „Otevřít v aplikaci Dynamo“, nemusí fungovat podle očekávání. Pokud to zkusíte, považujte to za experimentální.
+
+{% hint style="info" %}
+Pokud Generativní návrh potřebujete ke své práci, podporovanou cestou je Generativní návrh v aplikaci Revit. Pokud byste ho chtěli vidět v jiných verzích Dynamo, dejte nám vědět na stránce [Diskuzní fórum Dynamo](https://forum.dynamobim.com/). Tato zpětná vazba pomáhá utvářet, co bude následovat.
+{% endhint %}

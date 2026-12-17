@@ -10,13 +10,13 @@ Přečtěte si další informace o [rozdílu mezi verzemi **Dynamo Core** / **R
 
 Aplikace Dynamo umožňuje vizuální programování, tedy propojovat prvky, určovat mezi nimi vazby a vytvářet tak algoritmy složené z posloupnosti akcí. Tyto algoritmy lze použít pro širokou škálu aplikací, od zpracování dat po generování geometrií, to vše v reálném čase a bez jediného řádku kódu (`code`).
 
-![](<../.gitbook/assets/nodes and wires - flow of data.jpg>)
+! [](<../.gitbook/assets/nodes and wires – tok data.jpg>)
 
 ### Propojení uzlů pomocí drátů
 
 Uzly a dráty jsou v aplikaci Dynamo klíčovými komponentami, které podporují proces [vizuálního programování](../a_appendix/a-1_visual-programming-and-dynamo.md). Pomáhají vytvořit silné vizuální a systémové vztahy mezi součástmi návrhu. Jednoduchým kliknutím myši snadno propojíte uzly při vývoji a optimalizaci pracovního postupu návrhu.
 
-![](<../.gitbook/assets/what is dynamo - connecting nodes with wires.gif>)
+\![](<../.gitbook/assets/what is dynamo - connecting nodes with wires.gif>)
 
 ## K čemu lze aplikaci Dynamo používat?
 

@@ -1,12 +1,14 @@
-# Rozdíly mezi výpočetní službou Dynamo a počítačovou aplikací Desktop
+# Rozdíly mezi cloudovou výpočetní službou Dynamo a počítačovou aplikací Dynamo
 
 Na této stránce naleznete informace o rozdílech, které byste měli znát při psaní programů pro aplikaci Dynamo, které se mají spustit v cloudovém kontextu výpočetní služby Dynamo.
 
 ## Co je DaaS?
 
-DaaS, Dynamo jako služba, výpočetní služba Dynamo atd. označují totéž: základní modul runtime Dynamo spuštěný v cloudovém kontextu. To znamená, že graf se nespouští ve vašem počítači. Služba DaaS je v současné době přístupná pouze prostřednictvím rozšíření Dynamo Player pro aplikaci Forma, kde mohou uživatelé nahrávat a spravovat soubory `.dyn` vytvořené v počítači, spouštět soubory `.dyn` sdílené kolegy prostřednictvím tohoto rozšíření nebo používat předinstalované rutiny `.dyn` poskytované společností Autodesk jako vzorky.
+Možná jste viděli dokumentaci odkazující na DaaS, Dynamo jako službu nebo Dynamo Cloud Compute. Všechny tyto prvky označují totéž: základní modul runtime aplikace Dynamo spuštěný v cloudovém kontextu. To znamená, že graf se nespouští ve vašem počítači. Služba DaaS je v současné době přístupná pouze prostřednictvím rozšíření Dynamo Player pro aplikaci Forma, kde mohou uživatelé nahrávat a spravovat soubory `.dyn` vytvořené v počítači, spouštět soubory `.dyn` sdílené kolegy prostřednictvím tohoto rozšíření nebo používat předinstalované rutiny `.dyn` poskytované společností Autodesk jako vzorky.
 
 Vzhledem k tomu, že grafy běží v tomto cloudovém kontextu, a nikoli ve vašem počítači, DaaS v současné době nemůže přímo využívat tradiční hostitelské kontexty Dynamo (Revit, Civil 3D atd.). Pokud chcete ve svém grafu používat typy z těchto programů, budete je muset serializovat (uložit) do grafu pomocí uzlu `Data.Remember` nebo jiných technik serializace v grafu. Jedná se o podobné pracovní postupy, které se používají při psaní grafů pro generativní návrh v aplikaci Revit.
+
+Další informace o výpočetní službě Dynamo najdete v části [Dokumentace k výpočetní službě Dynamo](../dynamo-compute-service/README.md).
 
 ## Jaká verze aplikace Dynamo provádí můj kód?
 

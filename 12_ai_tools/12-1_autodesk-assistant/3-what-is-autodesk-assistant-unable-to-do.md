@@ -1,6 +1,6 @@
 # Co ještě nástroj Autodesk Assistant neumí
 
-### Aktualizace balíčků
+### Aktualizace balíčkůA
 
 Autodesk Assistant zatím nedokáže stahovat balíčky do aplikace Dynamo a instalovat je.
 
