@@ -19,11 +19,11 @@ Pro uživatele, kteří si chtějí prohlédnout ukázku pracovních postupů ap
 
 * [Parametrická váza](../10_sample_workflow/10-1_getting-started-workflows/1-parametric-vase.md)
 
-\![](<../.gitbook/assets/vase1 (3).gif>)
+![](<../.gitbook/assets/vase1 (3).gif>)
 
 * [Body atraktoru](../10_sample_workflow/10-1_getting-started-workflows/2-attractor-points.md)
 
-\![](<../.gitbook/assets/attractor1 (1).gif>)
+![](<../.gitbook/assets/attractor1 (1).gif>)
 
 {% hint style="info" %}
 Další tematická cvičení najdete v dalších kapitolách týkajících se různých aspektů aplikace Dynamo. **Cvičení** se obvykle nacházejí v poslední části každé stránky.
