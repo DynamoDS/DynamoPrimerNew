@@ -84,7 +84,7 @@ Kromě zjednodušení a zefektivnění grafu nejvíce, jak je to možné, snažt
 * Pokud s grafem budou pracovat i ostatní, měli byste se **před jeho odesláním ujistit, že rozvržení drátů a uzlů je přehledné**.
 * Chcete-li si usnadnit zarovnání, **použijte funkci Rozvržení uzlů vyčištění k automatickému zarovnání** grafu, zarovnání však bude méně přesné, než když je uděláte sami.
 
-\![](<../.gitbook/assets/graphstrategy5 (1).png>)
+![](<../.gitbook/assets/graphstrategy5 (1).png>)
 
 > 1. Neuspořádaný graf
 > 2. Zarovnaný graf
