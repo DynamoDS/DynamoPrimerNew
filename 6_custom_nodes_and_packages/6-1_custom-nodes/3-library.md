@@ -18,11 +18,11 @@ Quando publicar um nó localmente, o nó estará acessível na biblioteca do Dyn
 
 Vamos avançar com o nó personalizado que criamos na seção anterior. Quando o nó personalizado PointsToSurface é aberto, vemos o gráfico no Editor de nós personalizados do Dynamo. Também é possível abrir um nó personalizado clicando duas vezes nele no Editor de gráficos do Dynamo.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 01.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 01.jpg>)
 
 Para publicar um nó personalizado localmente, basta clicar com o botão direito do mouse na tela e selecionar _“Publicar este nó personalizado...”_
 
-\![](<../../.gitbook/assets/publish custom node exercise - 02.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 02.jpg>)
 
 Preencha as informações relevantes de forma similar à imagem acima e selecione _“Publicar localmente”_. Observe que o campo Grupo define o elemento principal acessível no menu do Dynamo.
 
@@ -30,7 +30,7 @@ Preencha as informações relevantes de forma similar à imagem acima e selecion
 
 Escolha uma pasta para armazenar todos os nós personalizados que você planeja publicar localmente. O Dynamo verificará essa pasta sempre que ela for carregada, portanto, certifique-se de que a pasta esteja em um local permanente. Navegue até essa pasta e escolha _“Selecionar pasta”_. O nó do Dynamo agora é publicado localmente e permanecerá na biblioteca do Dynamo cada vez que você carregar o programa.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 04 (1).jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 04 (1).jpg>)
 
 Para verificar a localização da pasta de nós personalizados, vá para _Dynamo > Preferências > Configurações do pacote > Caminhos de nós e pacotes._
 
@@ -50,8 +50,8 @@ Alteramos a ordem dos nomes de caminhos para que o caminho padrão do Dynamo sej
 
 Navegando para essa pasta local, poderemos encontrar o nó personalizado original na pasta _“.dyf”_, que é a extensão de arquivo de nós personalizados do Dynamo. Podemos editar o arquivo nessa pasta e o nó será atualizado na interface do usuário. Também é possível adicionar mais nós à pasta principal _DynamoCustomNode_. O Dynamo os adicionará à biblioteca ao ser reiniciado.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 08.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 08.jpg>)
 
 O Dynamo agora será carregado sempre com “PointsToSurface” no grupo “DynamoPrimer” da biblioteca do Dynamo.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 09.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 09.jpg>)
