@@ -12,7 +12,7 @@ Em resumo, os blocos de código são uma interface de scripts de texto em um amb
 
 Com os blocos de código, um usuário tem a flexibilidade de decidir como especificar as entradas. Confira a seguir várias maneiras de criar um ponto básico com coordenadas _(10, 5, 0)_:
 
-\![](<../images/codeblock brief overview.jpg>)
+![](<../images/codeblock brief overview.jpg>)
 
 À medida que você aprende mais sobre as funções disponíveis na biblioteca, lembre-se de que digitar “Point.ByCoordinates” é mais rápido do que pesquisar na biblioteca e localizar o nó apropriado. Quando você digita _“Point.”_, por exemplo, o Dynamo exibirá uma lista de possíveis funções para aplicar a um ponto. Isso torna o script mais intuitivo e ajudará no processo de aprendizagem de como aplicar funções no Dynamo.
 
@@ -20,7 +20,7 @@ Com os blocos de código, um usuário tem a flexibilidade de decidir como especi
 
 O bloco de código pode ser encontrado em _Core>Input>Actions>Code Block_. Mas existe um modo mais rápido: basta clicar duas vezes na tela e o bloco de código aparece. Esse nó é usado com tanta frequência que recebeu o privilégio de ser acionado com duplo clique.
 
-\![](<../images/creating codeblock nodes.jpg>)
+![](<../images/creating codeblock nodes.jpg>)
 
 ### Números, sequências de caracteres e fórmulas
 
@@ -30,7 +30,7 @@ Na imagem abaixo, é possível ver que a forma de fazer as coisas “à moda ant
 
 Os nós de número e de sequência de caracteres são dois exemplos de nós do Dynamo que são provavelmente obsoletos em comparação ao bloco de código.
 
-\![](<../images/old school vs code blocks nodes.jpg>)
+![](<../images/old school vs code blocks nodes.jpg>)
 
 > 1. “Tradicional”
 > 2. Blocos de código
