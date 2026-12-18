@@ -22,11 +22,11 @@ Kliknij przycisk Zainstaluj, aby dodać ten pakiet do biblioteki, a następnie z
 
 Zwróć uwagę, że w bibliotece Dynamo pojawiła się kolejna grupa o nazwie „buildz”. Ta nazwa odnosi się do programisty pakietu, a węzeł niestandardowy zostaje umieszczony w tej grupie. Możemy od razu zacząć z niego korzystać.
 
-\![](<../../.gitbook/assets/package introduction - installing a package 03.jpg>)
+![](<../../.gitbook/assets/package introduction - installing a package 03.jpg>)
 
 Użyj węzła **Code Block**, aby szybko zdefiniować prostokątną siatkę, zapisać wynik w węźle **Polygon.ByPoints**, a następnie użyj węzła **Surface.ByPatch**, aby wyświetlić listę właśnie utworzonych prostokątnych paneli.
 
-\![](<../../.gitbook/assets/package introduction - installing a package 04.jpg>)
+![](<../../.gitbook/assets/package introduction - installing a package 04.jpg>)
 
 ### Instalowanie folderu pakietu — DynamoUnfold
 
@@ -40,7 +40,7 @@ Tym razem poszukamy jednego słowa, _„DynamoUnfold”_. Po wyświetleniu pakie
 
 W bibliotece Dynamo dostępna jest grupa _DynamoUnfold_ z wieloma kategoriami i węzłami niestandardowymi.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 02.jpg>)
+![](<../../.gitbook/assets/package introduction - installing package folder 02.jpg>)
 
 Spójrzmy teraz na strukturę plików pakietu.
 
@@ -52,7 +52,7 @@ Spójrzmy teraz na strukturę plików pakietu.
 
 Spowoduje to przejście do katalogu głównego pakietu. Zwróć uwagę, że mamy 3 foldery i plik.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 05.jpg>)
+![](<../../.gitbook/assets/package introduction - installing package folder 05.jpg>)
 
 > 1. Folder _bin_ zawiera pliki .dll. Ten pakiet Dynamo został opracowany przy użyciu narzędzia Zero-Touch, więc węzły niestandardowe są przechowywane w tym folderze.
 > 2. Folder _dyf_ zawiera węzły niestandardowe. Ten pakiet nie został opracowany przy użyciu węzłów niestandardowych Dynamo, dlatego ten folder jest w przypadku tego pakietu pusty.
@@ -87,7 +87,7 @@ Innym sposobem odkrywania pakietów Dynamo jest przeglądanie witryny [Dynamo Pa
 
 Jeśli chcesz zobaczyć, gdzie przechowywane są pliki pakietu, w górnym obszarze nawigacji kliknij kolejno opcje Dynamo > Preferencje > Ustawienia pakietów > Lokalizacje plików węzłów i pakietów. Tutaj znajdziesz bieżący katalog główny.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 08.png>)
+![](<../../.gitbook/assets/package introduction - installing package folder 08.png>)
 
 Domyślnie pakiety są instalowane w położeniu podobnym do tej ścieżki folderu: _C:/Users/[nazwa_użytkownika]/AppData/Roaming/Dynamo/[wersja dodatku Dynamo]_.
 
