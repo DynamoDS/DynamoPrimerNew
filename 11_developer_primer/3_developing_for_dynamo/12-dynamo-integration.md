@@ -6,11 +6,11 @@ W tym podręczniku omówiono różne aspekty osadzania dodatku Dynamo w aplikacj
 
 Zawartość:
 
-* [To wprowadzenie](13-dynamo-integration.md#dynamo-integration) — ogólne omówienie tego, co zawiera ten podręcznik oraz czym jest i do czego służy dodatek Dynamo.
-* [Niestandardowy punkt wejścia dodatku Dynamo](13-dynamo-integration.md#dynamo-custom-entry-point) — jak utworzyć DynamoModel i od czego zacząć.
-* [Śledzenie i powiązywanie elementów](13-dynamo-integration.md#element-binding-and-trace) — używanie mechanizmu śledzenia dodatku Dynamo do powiązywania węzłów na wykresie z ich wynikami w programie nadrzędnym.
-* [Węzły wyboru dodatku Dynamo Revit](13-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they) — jak zaimplementować węzły umożliwiające użytkownikom wybieranie obiektów lub danych z programu nadrzędnego i przekazywanie ich jako danych wejściowych do wykresu Dynamo.
-* [Przegląd pakietów wbudowanych dodatku Dynamo](13-dynamo-integration.md#dynamo-built-in-packages-overview) — czym jest standardowa biblioteka dodatku Dynamo i jak używać tego mechanizmu źródłowego do dostarczania pakietów z integracją.
+* [To wprowadzenie](12-dynamo-integration.md#dynamo-integration) — ogólne omówienie zawartości tego podręcznika, a także wyjaśnienie, czym jest i do czego służy dodatek Dynamo.
+* [Niestandardowy punkt wejścia dodatku Dynamo](12-dynamo-integration.md#dynamo-custom-entry-point) — jak utworzyć model dodatku Dynamo i od czego zacząć.
+* [Śledzenie i tworzenie powiązań elementów](12-dynamo-integration.md#element-binding-and-trace) — używanie mechanizmu śledzenia dodatku Dynamo do tworzenia powiązań węzłów na wykresie z ich wynikami w programie nadrzędnym.
+* [Węzły wyboru dodatku Dynamo Revit](12-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they) — jak zaimplementować węzły umożliwiające użytkownikom wybieranie obiektów lub danych z programu nadrzędnego i przekazywanie ich jako danych wejściowych do wykresu Dynamo.
+* [Przegląd pakietów wbudowanych dodatku Dynamo](12-dynamo-integration.md#dynamo-built-in-packages-overview) — czym jest standardowa biblioteka dodatku Dynamo i jak używać tego mechanizmu źródłowego do dostarczania pakietów z integracją.
 
 **Informacje o terminologii:**
 
@@ -26,11 +26,11 @@ W tych dokumentach będziemy używać zamiennie terminów „skrypt”, „wykre
 
 Do ustawiania parametrów wspólnych w `DynamoModel` podczas konstruowania tego modelu służy obiekt konfiguracji.
 
-Przykłady w tym dokumencie zaczerpnięto z implementacji DynamoRevit, czyli integracji, w której program Revit jest programem nadrzędnym `DynamoModel` używanego jako dodatek. (Architektura wtyczek do programu Revit). Wczytanie tego dodatku powoduje uruchomienie `DynamoModel`, a następnie wyświetlenie go użytkownikowi z `DynamoView` i `DynamoViewModel`.
+Przykłady w tym dokumencie zaczerpnięto z implementacji DynamoRevit, czyli integracji, w której program Revit jest programem nadrzędnym `DynamoModel` używanego jako dodatek. Wczytanie tego dodatku powoduje uruchomienie `DynamoModel`, a następnie wyświetlenie go użytkownikowi z `DynamoView` i `DynamoViewModel`.
 
-Dodatek Dynamo jest projektem w języku C# .NET i aby używać go w procesie w aplikacji, musisz mieć możliwość hostowania i wykonywania kodu .NET.
+Dodatek Dynamo jest projektem w języku C# .NET. Aby używać go w aplikacji, trzeba mieć możliwość hostowania i wykonywania kodu .NET.
 
-DynamoCore to wieloplatformowy silnik obliczeniowy i kolekcja modeli podstawowych, które można kompilować przy użyciu platformy .NET lub Mono (w przyszłości .NET Core). Jednak narzędzie DynamoCoreWPF zawiera komponenty interfejsu użytkownika dodatku Dynamo tylko dla systemu Windows i nie można go kompilować na innych platformach.
+DynamoCore to wieloplatformowy aparat obliczeniowy i kolekcja modeli podstawowych, które można kompilować przy użyciu platformy .NET lub Mono (w przyszłości .NET Core). Jednak narzędzie DynamoCoreWPF zawiera komponenty interfejsu użytkownika dodatku Dynamo tylko dla systemu Windows i nie można go kompilować na innych platformach.
 
 ### Kroki dostosowywania punktu wejścia dodatku Dynamo
 
@@ -38,15 +38,15 @@ Aby zainicjować `DynamoModel`, twórcy integracji muszą wykonać te kroki w do
 
 ### Wstępne wczytywanie udostępnionych plików dll dodatku Dynamo z programu nadrzędnego
 
-Obecnie lista w dodatku D4R zawiera tylko plik `Revit\SDA\bin\ICSharpCode.AvalonEdit.dll.`. Ma to na celu uniknięcie konfliktów wersji bibliotek między dodatkiem Dynamo i programem Revit. np. w przypadku konfliktów dotyczących biblioteki `AvalonEdit` funkcja bloku kodu może zostać całkowicie uszkodzona. Problem został zgłoszony dla dodatku Dynamo 1.1.x (w [https://github.com/DynamoDS/Dynamo/issues/7130](https://github.com/DynamoDS/Dynamo/issues/7130)) i można go również odtworzyć ręcznie. Jeśli twórcy integracji wykryją konflikty bibliotek między funkcją programu nadrzędnego a dodatkiem Dynamo, zaleca się zrobienie tego w pierwszej kolejności. Czasami jest to wymagane, aby powstrzymać inną wtyczkę lub samą aplikację nadrzędną przed wczytaniem niezgodnej wersji jako zależności współdzielonej. Lepszym rozwiązaniem jest rozstrzygnięcie konfliktu wersji przez dopasowanie wersji — lub użycie przekierowania powiązania .net w pliku app.config programu nadrzędnego, jeśli to możliwe.
+Obecnie lista w dodatku D4R zawiera tylko plik `Revit\SDA\bin\ICSharpCode.AvalonEdit.dll.`. Ma to na celu uniknięcie konfliktów wersji bibliotek między dodatkiem Dynamo i programem Revit. Przykład: W przypadku konfliktów dotyczących biblioteki `AvalonEdit` funkcja bloków kodu może zostać całkowicie uszkodzona. Problem został zgłoszony dla dodatku Dynamo 1.1.x (w [https://github.com/DynamoDS/Dynamo/issues/7130](https://github.com/DynamoDS/Dynamo/issues/7130)) i można go również odtworzyć ręcznie. Jeśli twórcy integracji wykryją konflikty bibliotek między funkcją programu nadrzędnego a dodatkiem Dynamo, zaleca się zrobienie tego w pierwszej kolejności. Czasami jest to wymagane, aby powstrzymać inną wtyczkę lub samą aplikację nadrzędną przed wczytaniem niezgodnej wersji jako zależności współdzielonej. Lepszym rozwiązaniem jest rozstrzygnięcie konfliktu wersji przez dopasowanie wersji albo użycie przekierowania powiązania .net w pliku app.config programu nadrzędnego, jeśli to możliwe.
 
-### Wczytywanie ASM
+### Wczytywanie biblioteki ASM
 
-#### Czym są ASM i libG
+#### Czym są ASM i LibG
 
-ASM to biblioteka geometrii ADSK, na której opiera się dodatek Dynamo.
+ASM to biblioteka geometrii ADSK, na której jest oparta biblioteka geometrii dodatku Dynamo.
 
-Biblioteka libG to przyjazne dla użytkownika platformy .Net opakowanie dla jądra geometrii ASM. Biblioteka libG współdzieli schemat obsługi wersji z biblioteką ASM — używany jest w jej przypadku ten sam numer wersji głównej i pomocniczej co w przypadku ASM, aby wskazać, że jest to odpowiednie opakowanie określonej wersji ASM. Wersja biblioteki libG odpowiadająca danej wersji biblioteki ASM powinna być taka sama. Biblioteka libG w większości przypadków powinna współdziałać ze wszystkimi wersjami biblioteki ASM w określonej wersji głównej. Na przykład biblioteka libG 223 powinna być w stanie wczytać dowolną wersję biblioteki ASM 223.
+Biblioteka LibG jest przyjaznym dla użytkownika środowiskiem .Net, które stanowi opakowanie jądra geometrii ASM. Biblioteka LibG współdzieli schemat obsługi wersji z biblioteką ASM. Używa tych samych numerów wersji głównej i pomocniczej co biblioteka ASM, aby wskazać, że jest to opakowanie odpowiadające konkretnej wersji biblioteki ASM. Wersja biblioteki LibG odpowiadająca danej wersji biblioteki ASM powinna być taka sama. Biblioteka LibG w większości przypadków powinna współdziałać ze wszystkimi wersjami biblioteki ASM o określonej wersji głównej. Na przykład biblioteka LibG 223 powinna być w stanie wczytać dowolną wersję biblioteki ASM 223.
 
 #### Środowisko Dynamo Sandbox wczytujące bibliotekę ASM
 
@@ -58,11 +58,9 @@ private static readonly List<string> ProductsWithASM = new List<string>()
  { "Revit", "Civil", "Robot Structural Analysis", "FormIt" }; 
 ```
 
-Dodatek Dynamo przeszuka rejestr systemu Windows i sprawdzi, czy produkty firmy Autodesk z tej listy są zainstalowane na komputerze użytkownika. Jeśli którykolwiek z nich jest zainstalowany, dodatek wyszuka pliki binarne ASM i pobierze tę wersję oraz wyszuka odpowiednią wersję biblioteki libG w dodatku Dynamo.
+Dodatek Dynamo przeszukuje rejestr systemu Windows i sprawdza, czy produkty firmy Autodesk z tej listy są zainstalowane na komputerze użytkownika. Jeśli którykolwiek z nich jest zainstalowany, dodatek wyszukuje pliki binarne ASM, pobiera wersję oraz wyszukuje odpowiednią wersję biblioteki LibG w dodatku Dynamo.
 
-Na podstawie wersji biblioteki ASM następujący interfejs API ShapeManager wybierze odpowiednią lokalizację mechanizmu wstępnego wczytywania biblioteki libG do wczytania. Jeśli istnieje dokładnie zgodna wersja, zostanie ona użyta. W przeciwnym razie zostanie wczytana najbliższa niższa wersja biblioteki libG, ale z tą samą wersją główną.
-
-np. Jeśli dodatek Dynamo jest zintegrowany z kompilacją deweloperską programu Revit, w której istnieje nowsza kompilacja biblioteki ASM — 225.3.0, dodatek Dynamo spróbuje użyć biblioteki libG 225.3.0, jeśli ta biblioteka istnieje. W przeciwnym razie spróbuje użyć najbliższej wersji głównej niższej niż pierwsza wybrana, czyli 225.0.0.
+Na podstawie wersji biblioteki ASM następujący interfejs API ShapeManager wybiera odpowiednią lokalizację mechanizmu wstępnego wczytywania biblioteki LibG do wczytania. Jeśli istnieje dokładnie zgodna wersja, jest ona używana. W przeciwnym razie jest wczytywana najbliższa niższa wersja biblioteki LibG, ale z tą samą wersją główną. Jeśli na przykład dodatek Dynamo jest zintegrowany z kompilacją deweloperską programu Revit, w której istnieje nowsza kompilacja ASM 225.3.0, dodatek Dynamo próbuje użyć biblioteki LibG 225.3.0, jeśli ona istnieje. W przeciwnym razie próbuje użyć najbliższej wersji głównej niższej niż preferowana, tj. 225.0.0.
 
 `public static string GetLibGPreloaderLocation(Version asmVersion, string dynRootFolder)`
 
@@ -70,7 +68,7 @@ np. Jeśli dodatek Dynamo jest zintegrowany z kompilacją deweloperską programu
 
 Program Revit jest pierwszą pozycją na liście wyszukiwania produktów z biblioteką ASM, co oznacza, że domyślnie program `DynamoSandbox.exe` będzie próbował wczytać bibliotekę ASM z programu Revit. Następnie chcemy się upewnić, że zintegrowana sesja robocza dodatku D4R wczytuje bibliotekę ASM z bieżącego programu nadrzędnego Revit: np. jeśli użytkownik ma na komputerze zarówno wersję R2018, jak i wersję R2020, podczas uruchamiania dodatku D4R z wersji R2020 dodatek D4R powinien używać biblioteki ASM 225 z wersji R2020, a nie ASM 223 z R2018. Twórcy integracji muszą zaimplementować wywołania podobne do poniższych, aby wymusić wczytanie określonej wersji.
 
-```
+```c#
 internal static Version PreloadAsmFromRevit() 
 
 { 
@@ -116,33 +114,33 @@ Ten komponent składa się z następujących elementów:
 
 Domyślną ścieżką ustawień preferencji zarządza się za pomocą wartości `PathManager.PreferenceFilePath`, np. `"AppData\\Roaming\\Dynamo\\Dynamo Revit\\2.5\\DynamoSettings.xml"`. Twórcy integracji mogą zdecydować, czy chcą również dostarczyć niestandardowy plik ustawień preferencji do lokalizacji, która musi być zgodna z menedżerem ścieżek. Poniżej przedstawiono właściwości ustawień preferencji, które są serializowane:
 
-* IsFirstRun // Wskazuje, czy jest to pierwsze uruchomienie danej wersji dodatku Dynamo, np. służy do określenia, czy należy wyświetlić komunikat o wyrażeniu zgody na lub rezygnacji z GA. Służy również do określenia, czy jest wymagana migracja starszych ustawień preferencji dodatku Dynamo podczas uruchamiania nowej wersji dodatku Dynamo, aby zapewnić użytkownikom spójne środowisko
-* IsUsageReportingApproved // Wskazuje, czy zatwierdzono raporty użycia
-* IsAnalyticsReportingApproved // Wskazuje, czy zatwierdzono raporty analityczne
+* IsFirstRun // Wskazuje, czy jest to pierwsze uruchomienie danej wersji dodatku Dynamo. Służy na przykład do określenia, czy należy wyświetlić komunikat o wyrażeniu zgody dotyczącej ogólnie dostępnej wersji lub rezygnacji z niej. Służy również do określenia, czy jest wymagana migracja starszych ustawień preferencji dodatku Dynamo podczas uruchamiania jego nowej wersji, aby zapewnić użytkownikom spójne środowisko.
+* IsUsageReportingApproved // Wskazuje, czy zatwierdzono raporty użycia.
+* IsAnalyticsReportingApproved // Wskazuje, czy zatwierdzono raporty analityczne.
 * LibraryWidth // Szerokość lewego panelu biblioteki dodatku Dynamo.
-* ConsoleHeight // Wysokość ekranu konsoli
-* ShowPreviewBubbles // Wskazuje, czy dymki podglądu powinny być wyświetlane
-* ShowConnector // Wskazuje, czy są wyświetlane złącza
-* ConnectorType //Wskazuje typ złącza: Beziera lub polilinia
-* BackgroundPreviews // Wskazuje aktywny stan określonego podglądu tła
+* ConsoleHeight // Wysokość ekranu konsoli.
+* ShowPreviewBubbles // Wskazuje, czy powinny być wyświetlane etykiety podglądu.
+* ShowConnector // Wskazuje, czy są wyświetlane złącza.
+* ConnectorType // Wskazuje typ złącza: Beziera lub polilinia.
+* BackgroundPreviews // Wskazuje aktywny stan określonego podglądu tła.
 * RenderPrecision: // Poziom dokładności renderowania — niższy generuje siatki z mniejszą liczbą trójkątów. Ustawienie wyższego spowoduje wygenerowanie gładszej geometrii w podglądzie tła. Wartość 128 zapewnia dobry i szybki podgląd geometrii.
-* ShowEdges // Wskazuje, czy będą renderowane krawędzie powierzchni i bryły
-* ShowDetailedLayout // Nieużywane
-* WindowX, WindowY // Ostatnia współrzędna X, Y okna dodatku Dynamo
-* WindowW, WindowH // Ostatnia szerokość, wysokość okna dodatku Dynamo
-* UseHardwareAcceleration // Określa, czy dodatek Dynamo powinien używać przyspieszenia sprzętowego, jeśli jest ono obsługiwane
+* ShowEdges // Wskazuje, czy będą renderowane krawędzie powierzchni i bryły.
+* ShowDetailedLayout // NIEUŻYWANA.
+* WindowX, WindowY // Ostatnia współrzędna X, Y okna dodatku Dynamo.
+* WindowW, WindowH // Ostatnia szerokość, wysokość okna dodatku Dynamo.
+* UseHardwareAcceleration // Określa, czy dodatek Dynamo powinien używać przyspieszenia sprzętowego, jeśli jest ono obsługiwane.
 * NumberFormat // Dokładność dziesiętna używana do wyświetlania liczb w dymku podglądu funkcji toString().
-* MaxNumRecentFiles // Maksymalna liczba ostatnio używanych ścieżek plików do zapisania
-* RecentFiles // Lista ścieżek ostatnio otwartych plików — zmiana tej listy wpłynie bezpośrednio na listę ostatnio używanych plików na stronie startowej dodatku Dynamo
-* BackupFiles // Lista ścieżek plików kopii zapasowej
+* MaxNumRecentFiles // Maksymalna liczba ostatnio używanych ścieżek plików do zapisania.
+* RecentFiles // Lista ścieżek ostatnio otwieranych plików. Modyfikacja tej właściwości wpływa bezpośrednio na listę ostatnio używanych plików na stronie głównej dodatku Dynamo.
+* BackupFiles // Lista ścieżek plików kopii zapasowej.
 * CustomPackageFolders // Lista folderów zawierających pliki binarne typu Zero Touch i ścieżki katalogów, które będą skanowane w poszukiwaniu pakietów i węzłów niestandardowych.
 * PackageDirectoriesToUninstall // Lista pakietów używana przez Menedżera pakietów do określenia, które pakiety mają zostać oznaczone do usunięcia. Te ścieżki zostaną usunięte, jeśli będzie to możliwe podczas uruchamiania dodatku Dynamo.
 * PythonTemplateFilePath // Ścieżka pliku w języku Python (.py) używana jako szablon początkowy podczas tworzenia nowego węzła PythonScript — tej pozycji można użyć do skonfigurowania szablonu niestandardowego w języku Python dla integracji.
-* BackupInterval // Wskazuje, co jaki czas (w milisekundach) wykres będzie automatycznie zapisywany
-* BackupFilesCount // Wskazuje, ile kopii zapasowych zostanie utworzonych
-* PackageDownloadTouAccepted // Wskazuje, czy użytkownik zaakceptował Warunki użytkowania pobierania pakietów z Menedżera pakietów
-* OpenFileInManualExecutionMode // Wskazuje domyślny stan pola wyboru „Otwórz w trybie ręcznym” w oknie dialogowym OpenFileDialog
-* NamespacesToExcludeFromLibrary // Wskazuje, które (jeśli w ogóle jakieś) przestrzenie nazw nie powinny być wyświetlane w bibliotece węzłów dodatku Dynamo. Format ciągu: „[nazwa biblioteki]:[w pełni kwalifikowana przestrzeń nazw]”
+* BackupInterval // Wskazuje, co jaki czas (w milisekundach) wykres jest automatycznie zapisywany.
+* BackupFilesCount // Wskazuje, ile kopii zapasowych jest tworzonych.
+* PackageDownloadTouAccepted // Wskazuje, czy użytkownik zaakceptował warunki użytkowania pobierania pakietów z Menedżera pakietów.
+* OpenFileInManualExecutionMode // Wskazuje domyślny stan pola wyboru „Otwórz w trybie ręcznym” w oknie dialogowym otwierania plików.
+* NamespacesToExcludeFromLibrary // Wskazuje, które (jeśli w ogóle jakieś) przestrzenie nazw nie powinny być wyświetlane w bibliotece węzłów dodatku Dynamo. Format ciągu: „[nazwa biblioteki]:[w pełni kwalifikowana przestrzeń nazw]”.
 
 Przykład zserializowanych ustawień preferencji:
 
@@ -246,9 +244,9 @@ Przykład zserializowanych ustawień preferencji:
 </PreferenceSettings> 
 ```
 
-* Extensions // Lista rozszerzeń implementujących interfejs IExtension; jeśli ma wartość null, dodatek Dynamo będzie wczytywać rozszerzenia ze ścieżki domyślnej (folderu `extensions` w folderze dodatku Dynamo)
+* Extensions // Lista rozszerzeń implementujących interfejs IExtension. Jeśli wartość wynosi null, dodatek Dynamo wczytuje rozszerzenia ze ścieżki domyślnej (folderu `extensions` w folderze Dynamo).
 * IsHeadless // Wskazuje, czy dodatek Dynamo został uruchomiony bez interfejsu użytkownika — wpływa na analizę.
-* UpdateManager // Implementacja UpdateManager danego twórcy integracji, patrz opis powyżej
+* UpdateManager // Implementacja menedżera aktualizacji danego twórcy integracji. Zobacz opis powyżej.
 * ProcessMode // Odpowiednik TaskProcessMode; synchroniczny w trybie testowym; w przeciwnym razie asynchroniczny — steruje zachowaniem harmonogramu. W środowiskach jednowątkowych można również ustawić dla tej opcji wartość synchroniczną.
 
 Używanie docelowej konfiguracji StartConfiguration do uruchomienia `DynamoModel`
@@ -299,9 +297,9 @@ W razie otwarcia wykresu Dynamo z dysku zapisane w nim dane śledzenia zostają 
 #### słownik:
 
 * Mechanizm śledzenia:
-  * Implementuje powiązywanie elementów w dodatku Dynamo
-  * Mechanizm śledzenia może być używany do zapewnienia ponownego powiązywania obiektów z geometrią, którą utworzyły
-  * Mechanizm miejsca wywołania (Callsite) i śledzenia obsługuje dostarczanie trwałego identyfikatora GUID, którego można użyć w ramach implementacji węzła do ponownego połączenia
+  * Implementuje tworzenie powiązań elementów w dodatku Dynamo.
+  * Mechanizm śledzenia może być używany do zapewnienia ponownego tworzenia powiązań obiektów z geometrią, którą utworzyły.
+  * Mechanizm miejsca wywołania (Callsite) i śledzenia obsługuje dostarczanie trwałego identyfikatora GUID, którego można użyć w ramach implementacji węzła do ponownego połączenia.
 * Miejsce wywołania (Callsite)
   * Plik wykonywalny zawiera wiele miejsc wywołań. Te miejsca wywołań służą do wykonania wysyłania do różnych miejsc, w których należy wykonać wysyłanie:
     * Biblioteka C#
@@ -369,15 +367,15 @@ Wróćmy do naszego przykładowego modelu architektonicznego.
 
 Najpierw przeanalizujmy przykład z wyłączonym powiązywaniem elementów — tym razem użytkownik ma program, który generuje pewne ściany architektoniczne.
 
-Użytkownik uruchamia ten program, a ten generuje pewne ściany w aplikacji nadrzędnej. Następnie użytkownik opuszcza wykres Dynamo i za pomocą zwykłych narzędzi programu Revit umieszcza kilka okien w tych ścianach. Okna są powiązane z tymi konkretnymi ścianami jako część modelu programu Revit.
+Użytkownik uruchamia ten program, a ten generuje pewne ściany w aplikacji nadrzędnej. Następnie użytkownik opuszcza wykres dodatku Dynamo i za pomocą zwykłych narzędzi programu Revit umieszcza kilka okien w tych ścianach. Okna są powiązane z tymi konkretnymi ścianami jako część modelu programu Revit.
 
 Użytkownik ponownie uruchamia dodatek Dynamo i ponownie uruchamia wykres — teraz, podobnie jak w ostatnim przykładzie, ma dwa zestawy ścian. Pierwszy zestaw ma dodane okna, ale nowy zestaw ścian — nie.
 
-Gdyby włączono powiązywanie elementów, można by było zachować dotychczasową pracę wykonaną ręcznie w aplikacji nadrzędnej bez dodatku Dynamo. Przykładowo jeśli powiązanie byłoby włączone, gdy użytkownik uruchomił program po raz drugi, ściany zostałyby zmodyfikowane, a nie usunięte, a dalsze zmiany wprowadzone w aplikacji nadrzędnej zostałyby zachowane. Model zawierałby ściany z oknami, zamiast dwóch zestawów ścian w różnych stanach.
+Jeśli włączono by wiązanie elementów, można by było zachować dotychczasową pracę wykonaną ręcznie w aplikacji nadrzędnej bez dodatku Dynamo. Przykładowo jeśli wiązanie byłoby włączone, gdy użytkownik uruchomił program po raz drugi, ściany zostałyby zmodyfikowane, a nie usunięte, a dalsze zmiany wprowadzone w aplikacji nadrzędnej zostałyby zachowane. Model zawierałby ściany z oknami zamiast dwóch zestawów ścian w różnych stanach.
 
 ***
 
-![Tworzenie ścian](../images/creates_walls.png)
+![Tworzenie ścian](../../.gitbook/assets/creates_walls.png)
 
 #### Powiązywanie elementów w porównaniu ze śledzeniem
 
@@ -393,7 +391,7 @@ Natomiast mechanizm powiązywania elementów (ElementBinding) jest oparty na int
 
 #### Interfejsy API śledzenia
 
-Niektóre z niskopoziomowych interfejsów API śledzenia, o których warto wiedzieć, to:
+Niektóre z niskopoziomowych interfejsów API śledzenia, o których warto wiedzieć:
 
 ```c#
 public static string GetTraceData(string key)
@@ -403,9 +401,9 @@ public static void SetTraceData(string key, string value)
 ///Set the data bound to a particular key
 ```
 
-Poniżej przedstawiono przykład ich zastosowania
+Poniżej przedstawiono przykład ich zastosowania.
 
-Na potrzeby interakcji z danymi śledzenia wczytanymi przez dodatek Dynamo z istniejącego pliku lub wygenerowanymi można obejrzeć następujące elementy:
+Na potrzeby interakcji z danymi śledzenia wczytanymi przez dodatek Dynamo z istniejącego pliku lub wygenerowanymi warto zapoznać się z następującymi elementami:
 
 ```c#
  public IDictionary<Guid, List<CallSite.RawTraceData>> 
@@ -420,7 +418,7 @@ Na potrzeby interakcji z danymi śledzenia wczytanymi przez dodatek Dynamo z ist
 
 ***
 
-Przykład węzła Dynamo, który bezpośrednio używa funkcji śledzenia, znajduje się tutaj w [repozytorium DynamoSamples](https://github.com/DynamoDS/DynamoSamples/blob/master/src/SampleLibraryZeroTouch/Examples/TraceExample.cs)
+Przykład węzła dodatku Dynamo, który bezpośrednio używa funkcji śledzenia, znajduje w [repozytorium DynamoSamples](https://github.com/DynamoDS/DynamoSamples/blob/master/src/SampleLibraryZeroTouch/Examples/TraceExample.cs).
 
 Podsumowanie klasy zawiera wyjaśnienie istotę tego, o co chodzi w śledzeniu:
 
@@ -466,15 +464,15 @@ Przy następnym uruchomieniu wykresu szukamy w śladzie, znajdujemy zapisany tam
 
 Przepływ dwóch kolejnych wykonań wykresu, który tworzy pojedynczy obiekt `TraceExampleItem` wygląda następująco:
 
-![Pierwsze wywołanie](../images/Trace-first-call.png)
+![Pierwsze wywołanie](../../.gitbook/assets/Trace-first-call.png)
 
-![Drugie wywołanie](../images/Trace-second-call.png)
+![Drugie wywołanie](../../.gitbook/assets/Trace-second-call.png)
 
 Ten sam pomysł przedstawiono w następnym przykładzie z bardziej realistycznym przypadkiem użycia węzła DynamoRevit.
 
 #### Diagram śledzenia
 
-![Kroki śledzenia](../images/trace_diagram.png) ![Przepływ śledzenia](../images/trace_alt_diagram.png)
+![Kroki śledzenia](../../.gitbook/assets/trace_diagram.png) ![Przepływ śledzenia](../../.gitbook/assets/trace_alt_diagram.png)
 
 #### UWAGA:
 
@@ -560,7 +558,7 @@ Oto ważne etapy wykonywania konstruktora w odniesieniu do powiązywania element
 
 * Obiekty śledzenia zapisane w wersjach starszych niż Dynamo 3.0 są przechowywane przy użyciu protokołu SOAP, dlatego nie są obsługiwane w nowszych wersjach. Poprzednio zapisane dane powiązań elementów zostaną zignorowane, a poniższy komunikat będzie wyświetlany w dodatku Dynamo 3.0 i nowszych wersjach. Dane powiązań elementów zostaną zapisane następnym razem przy uruchomieniu i zapisaniu obszaru roboczego.
 
-![Zgodność powiązań elementów](../images/element_binding_compatibility_message.jpg)
+![Zgodność powiązań elementów](../../.gitbook/assets/element_binding_compatibility_message.jpg)
 
 #### Czy powiązywanie elementów (ElementBinding) powinno być domyślnie włączone?
 
@@ -574,13 +572,14 @@ Ogólnie rzecz biorąc, **dobrym sposobem myślenia o tych węzłach jest trakto
 
 W dodatku DynamoRevit istnieje wiele węzłów wyboru (`Selection`). Można je podzielić na co najmniej dwie grupy:
 
-![Węzły wyboru programu Revit](../images/revitSelectionNodes.png)
+![Węzły wyboru programu Revit](../../.gitbook/assets/revitSelectionNodes.png)
 
 1.  Wskazywanie w interfejsie użytkownika:
 
     Przykładowe węzły `DynamoRevit` w tej kategorii to `SelectModelElement`, `SelectElementFace`
 
-    Te węzły umożliwiają użytkownikowi przełączenie się do kontekstu interfejsu użytkownika programu Revit i wybranie elementu lub zestawu elementów. Identyfikatory tych elementów są przechwytywane i uruchamiana jest jedna z funkcji konwersji — utworzone zostaje opakowanie lub z elementu zostaje wyodrębniona i przekonwertowana geometria. Przebieg konwersji zależy od typu węzła wybranego przez użytkownika.
+    Te węzły umożliwiają użytkownikowi przełączenie się do kontekstu interfejsu programu Revit i wybranie elementu lub zestawu elementów. Identyfikatory tych elementów są przechwytywane i jest uruchamiana określona konwersja — albo jest tworzone opakowanie, albo geometria jest wyodrębniana i konwertowana z elementu. Wybór tej konwersji zależy od typu węzła wybranego przez użytkownika.
+
 2.  Zapytanie dotyczące dokumentu:
 
     Przykładowe węzły w tej kategorii to `AllElementsOfClass`, `AllElementsOfCategory`
@@ -602,7 +601,7 @@ W dodatku DynamoRevit istnieje wiele węzłów wyboru (`Selection`). Można je p
 
 Procesy robocze w dodatku D4C są bardzo podobne do opisanych powyżej dla programu Revit. Poniżej przedstawiono dwa typowe zestawy węzłów wyboru w dodatku D4C:
 
-![Węzły wyboru programu Civil 3D](../images/civilSelectionNodes.png)
+![Węzły wyboru programu Civil 3D](../../.gitbook/assets/civilSelectionNodes.png)
 
 ### Problemy:
 
@@ -613,9 +612,9 @@ Procesy robocze w dodatku D4C są bardzo podobne do opisanych powyżej dla progr
 
 ### Diagramy przepływu danych
 
-![Przepływ wyboru](../images/selectModelElement.png)
+![Przepływ wyboru](../../.gitbook/assets/selectModelElement.png)
 
-![Przepływ wyboru2](../images/selectElementFace.png)
+![Przepływ wyboru2](../../.gitbook/assets/selectElementFace.png)
 
 ### Implementacja techniczna: (patrz powyższe schematy):
 
@@ -624,7 +623,7 @@ Węzły wyboru są implementowane przez dziedziczenie z typów ogólnych `Select
 * Implementacja metody `BuildOutputAST`: ta metoda musi zwrócić drzewo AST, które zostanie wykonane w pewnym momencie w przyszłości, kiedy ma zostać wykonany węzeł. W przypadku węzłów wyboru (Selection) powinny zostać zwrócone elementy lub geometria na podstawie identyfikatorów elementów. [https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280](https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280)
 * Implementacja metody `BuildOutputAST` jest jedną z najtrudniejszych części implementacji węzłów `NodeModel`/interfejsu użytkownika. Najlepiej jest umieścić jak największą część logiki w funkcji C# i po prostu osadzić węzeł z wywołaniem funkcji AST w drzewie AST. Należy pamiętać, że w tym przypadku `node` jest węzłem AST w drzewie składni abstrakcyjnej, a nie węzłem wykresu Dynamo.
 
-![Przepływ wyboru2](../images/selectionAST.png)
+![Przepływ wyboru2](../../.gitbook/assets/selectionAST.png)
 
 * Serializacja —
   *   Ponieważ są to jawne typy pochodne `NodeModel` (a nie ZeroTouch), wymagają one również zaimplementowania konstruktora [JsonConstructor], który będzie używany podczas deserializacji węzła z pliku .dyn.
@@ -638,9 +637,10 @@ Węzły wyboru są implementowane przez dziedziczenie z typów ogólnych `Select
 
 * [https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs](https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs)
 * [Analiza przypadku NodeModel — niestandardowy interfejs użytkownika](5-nodemodel-case-study-custom-ui.md)
-* [Aktualizowanie pakietów i bibliotek dodatku Dynamo dla dodatku Dynamo 2.x](6-0-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
-* [Aktualizowanie pakietów i bibliotek dodatku Dynamo dla dodatku Dynamo 3.x](6-1-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
-* [Aktualizowanie pakietów i bibliotek dodatku Dynamo dla dodatku Dynamo 4.x](6-2-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [Aktualizowanie pakietów i bibliotek dodatku Dynamo dla dodatku Dynamo 2.x](../8_updating_packages\1-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
+* [Aktualizowanie pakietów i bibliotek dodatku Dynamo dla dodatku Dynamo 3.x](../8_updating_packages\2-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
+* [Aktualizowanie pakietów i bibliotek dodatku Dynamo dla dodatku Dynamo 4.x](../8_updating_packages\3-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [Migracja ikon węzłów dla dodatku Dynamo 4.x](../8_updating_packages\4-migrating-node-icons.md)
 
 #### DynamoRevit:
 
@@ -649,9 +649,9 @@ Węzły wyboru są implementowane przez dziedziczenie z typów ogólnych `Select
 
 ## Przegląd pakietów wbudowanych dodatku Dynamo
 
-Mechanizm pakietów wbudowanych ma na celu dołączenie do dodatku Dynamo Core większej ilości zawartości węzłów bez rozszerzania samego rdzenia (Core) przez wykorzystanie funkcji wczytywania pakietów dodatku Dynamo zaimplementowanej przez rozszerzenia `PackageLoader` i `PackageManager`.
+Mechanizm pakietów wbudowanych ma na celu dołączenie do dodatku Dynamo Core większej ilości zawartości węzłów bez rozszerzania samego rdzenia (Core) przez użycie funkcji wczytywania pakietów dodatku Dynamo zaimplementowanej przez rozszerzenia `PackageLoader` i `PackageManager`.
 
-W tym dokumencie będziemy używać zamiennie terminów „pakiety wbudowane” i „pakiety wbudowane dodatku Dynamo” — oznaczają one to samo.
+W tym dokumencie używamy zamiennie terminów „pakiety wbudowane” i „pakiety wbudowane dodatku Dynamo”. Oznaczają one to samo.
 
 ### Czy należy dostarczyć pakiet jako pakiet wbudowany?
 
@@ -671,13 +671,13 @@ Ogólnie użytkownik powinien mieć pełną kontrolę nad pakietem, możliwość
 
 Z pewnymi ograniczeniami tej lokalizacji mogą używać klienci i twórcy integracji dodatku ADSK Dynamo do dystrybucji pakietów charakterystycznych dla integracji. _(Na przykład integracja dodatku Dynamo z programem Formit wymaga niestandardowego pakietu Dynamo dla programu Formit)._
 
-Ponieważ mechanizm źródłowy wczytywania jest taki sam zarówno dla pakietów podstawowych, jak i dla pakietów charakterystycznych dla integracji z programem nadrzędnym, konieczne będzie upewnienie się, że pakiety dystrybuowane w ten sposób nie powodują u użytkowników mylenia pakietów podstawowych `Built-In Packages` z pakietami charakterystycznymi dla integracji, które są dostępne tylko w jednym produkcie programu nadrzędnego. Zaleca się, aby w celu uniknięcia pomyłek u użytkowników przedstawić wprowadzenie dotyczące pakietów charakterystycznych dla programu nadrzędnego w ramach dyskusji z zespołami ds. dodatku Dynamo.
+Ponieważ mechanizm źródłowy wczytywania jest taki sam zarówno dla pakietów podstawowych, jak i dla pakietów charakterystycznych dla integracji z programem nadrzędnym, należy się upewnić, że pakiety rozpowszechniane w ten sposób nie powodują u użytkowników mylenia pakietów podstawowych `Built-In Packages` z pakietami charakterystycznymi dla integracji, które są dostępne tylko w jednym produkcie nadrzędnym. Zaleca się, aby w celu uniknięcia pomyłek u użytkowników przedstawić wprowadzenie dotyczące pakietów charakterystycznych dla programu nadrzędnego w ramach dyskusji z zespołami ds. dodatku Dynamo.
 
 ### Lokalizacja pakietu
 
-Ponieważ pakiety z zestawu `Built-In Packages` będą dostępne dla większej liczby klientów, a gwarancje, których w związku z nimi udzielamy, będą bardziej rygorystyczne (patrz wyżej), powinny one być zlokalizowane.
+Ponieważ pakiety z zestawu `Built-In Packages` będą dostępne dla większej liczby klientów, a gwarancje, których w związku z nimi udzielamy, będą bardziej rygorystyczne (patrz wyżej), powinny one zostać zlokalizowane.
 
-W przypadku wewnętrznych pakietów ADSK przeznaczonych do dołączenia do zestawu `Built-In Packages` — bieżące ograniczenia związane z brakiem możliwości opublikowania zlokalizowanej zawartości w Menedżerze pakietów nie blokują działań, ponieważ pakiety niekoniecznie muszą być publikowane w Menedżerze pakietów.
+W przypadku wewnętrznych pakietów ADSK przeznaczonych do dołączenia do zestawu `Built-In Packages` bieżące ograniczenia związane z brakiem możliwości opublikowania zlokalizowanej zawartości w Menedżerze pakietów nie blokują działań, ponieważ pakiety niekoniecznie muszą być publikowane w Menedżerze pakietów.
 
 Korzystając z obejścia, można ręcznie tworzyć (a nawet publikować) pakiety z podkatalogami kultur w folderze /bin pakietu.
 

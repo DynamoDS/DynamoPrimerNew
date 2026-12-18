@@ -4,7 +4,7 @@
 
 Dodatek Dynamo 2.0 jest wersją główną i niektóre interfejsy API zostały w nim zmienione lub usunięte. Jedną z największych zmian istotnych dla twórców węzłów i pakietów jest przejście na format pliku JSON.
 
-Ogólnie twórcy węzłów Zero Touch nie muszą robić wiele albo w ogóle nic, aby zadbać o działanie pakietów w wersji 2.0.
+Zasadniczo twórcy węzłów Zero Touch nie muszą robić wiele albo w ogóle nic, aby zadbać o działanie pakietów w wersji 2.x.
 
 Zadbanie o działanie w wersji 2.x węzłów interfejsu użytkownika i węzłów pochodnych bezpośrednio od klasy NodeModel wymaga więcej pracy.
 
@@ -14,34 +14,16 @@ Twórcy rozszerzeń również mogą być zmuszeni do wprowadzenia pewnych zmian 
 
 ### Ogólne zasady dotyczące pakowania: <a href="#general-packaging-rules" id="general-packaging-rules"></a>
 
-* Nie należy łączyć z pakietem plików .dll dodatku Dynamo ani dodatku Dynamo Revit. Te biblioteki dll zostaną już wczytane przez dodatek Dynamo. W przypadku utworzenia pakietu z wersją inną niż wersja wczytana przez użytkownika _(na przykład zostanie utworzona dystrybucja Dynamo Core 1.3, podczas gdy użytkownik uruchamia pakiet w dodatku Dynamo 2.0)_ wystąpią tajemnicze błędy w czasie wykonywania. Obejmuje to pliki dll takie jak `DynamoCore.dll`, `DynamoServices.dll`, `DSCodeNodes.dll`, `ProtoGeometry.dll`
-* Należy w miarę możliwości unikać dodawania do pakietu i dystrybuowania z pakietem pliku `newtonsoft.json.net`. Ten plik dll również zostanie wcześniej wczytany przez dodatek Dynamo 2.x. Może wystąpić ten sam problem co powyżej.
-* Należy w miarę możliwości unikać dodawania do pakietu i dystrybuowania z pakietem pliku `CEFSharp`. Ten plik dll również zostanie wcześniej wczytany przez dodatek Dynamo 2.x. Może wystąpić ten sam problem co powyżej.
-* Ogólnie należy unikać udostępniania zależności wraz z dodatkiem Dynamo lub programem Revit, jeśli zachodzi potrzeba kontrolowania wersji tej zależności.
-
-### Typowe problemy: <a href="#common-issues" id="common-issues"></a>
-
-1) Po otwarciu wykresu niektóre węzły mają wiele portów o tej samej nazwie, mimo że wykres wyglądał dobrze podczas zapisywania. Ten problem może mieć kilka przyczyn.
-
-Typową przyczyną jest to, że węzeł utworzono za pomocą konstruktora ponownie tworzącego porty. Zamiast tego należało użyć konstruktora wczytującego porty. Te konstruktory mają zwykle oznaczenie `[JsonConstructor]` _zobacz przykłady poniżej_
-
-![Uszkodzony kod JSON](images/broken-json.jpg)
-
-Inna możliwa przyczyna:
-
-* Nie było zgodnych elementów `[JsonConstructor]` lub nie przekazano elementów `Inports` i `Outports` z pliku JSON.dyn.
-* W tym samym czasie do tego samego procesu wczytano dwie wersje JSON.net, co spowodowało błąd środowiska uruchomieniowego .NET, więc nie można było poprawnie użyć atrybutu `[JsonConstructor]` do oznaczenia konstruktora.
-* Do pakietu dołączono plik DynamoServices.dll w wersji innej niż bieżąca wersja dodatku Dynamo i powoduje to, że środowisko uruchomieniowe .NET nie może zidentyfikować atrybutu `[MultiReturn]`, więc dla węzłów Zero-Touch oznaczonych różnymi atrybutami nie można zastosować tych atrybutów. Może się okazać, że węzeł zwraca jeden słownik wyjściowy zamiast wielu portów.
-
-2) Całkowicie brakuje węzłów po wczytaniu wykresu z pewnymi błędami w konsoli.
-
-* Może tak się zdarzyć, jeśli z jakiegoś powodu nie powiedzie się deserializacja. Zaleca się serializowanie tylko potrzebnych właściwości. Można używać atrybutu `[JsonIgnore]` w przypadku złożonych właściwości, których nie trzeba wczytywać ani zapisywać, aby je zignorować. Chodzi o właściwości takie jak `function pointer, delegate, action,` czy `event`. Nie należy ich serializować, ponieważ zazwyczaj nie można ich zdeserializować i powodują one błąd w trakcie wykonywania.
+* Nie należy łączyć z pakietem plików .dll dodatku Dynamo ani dodatku Dynamo Revit. Te pliki .dll zostaną już wczytane przez dodatek Dynamo. W przypadku utworzenia pakietu z wersją inną niż wersja wczytana przez użytkownika _(na przykład rozpowszechniania wersji Dynamo Core 1.3, podczas gdy użytkownik uruchamia pakiet w dodatku Dynamo 2.0)_ wystąpią tajemnicze błędy w czasie wykonywania. Obejmuje to pliki .dll takie jak `DynamoCore.dll`, `DynamoServices.dll`, `DSCoreNodes.dll` i `ProtoGeometry.dll`.
+* Należy w miarę możliwości unikać dodawania do pakietu i dystrybuowania z pakietem pliku `newtonsoft.json.net`. Ten plik .dll również zostanie wcześniej wczytany przez dodatek Dynamo 2.x. Może wystąpić ten sam problem co powyżej.
+* Należy w miarę możliwości unikać dodawania do pakietu i dystrybuowania z pakietem pliku `CEFSharp`. Ten plik .dll również zostanie wcześniej wczytany przez dodatek Dynamo 2.x. Może wystąpić ten sam problem co powyżej.
+* Zasadniczo należy unikać udostępniania zależności wraz z dodatkiem Dynamo lub programem Revit, jeśli zachodzi potrzeba kontrolowania wersji tej zależności.
 
 ### Szczegółowe omówienie uaktualnienia: <a href="#upgrading-in-depth" id="upgrading-in-depth"></a>
 
 ### Węzły niestandardowe z wersji 1.3 do wersji 2.0 <a href="#custom-nodes-13----20" id="custom-nodes-13----20"></a>
 
-[Organizowanie węzłów niestandardowych w pliku librarie.js](https://github.com/DynamoDS/Dynamo/wiki/Library-2.0-Add-Ons-Organization#customnodes)
+[Organizowanie węzłów niestandardowych w pliku librarie.js](../3_developing_for_dynamo/8-defining-custom-package-organisation-dynamo2.0+.md)
 
 Znane problemy:
 
@@ -129,15 +111,15 @@ w porównaniu z nową
 
 `InPorts.Add(new PortModel(PortType.Input, this, new PortData("Port Name", "Port Description"))); //Recommended 2.0`
 
-Przykłady przekonwertowanego kodu można znaleźć tutaj w repozytorium dodatku Dynamo -> [DynamoConvert.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/DynamoConvert.cs#L142) lub [FileSystem.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/Input/FileSystem.cs#L281)
+Przykłady przekonwertowanego kodu można znaleźć tutaj w repozytorium dodatku Dynamo -> [DynamoConvert.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/DynamoConvert.cs#L142) lub [FileSystem.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/Input/FileSystem.cs#L281)
 
-Inny typowy przypadek użycia, na który wpływają zmiany interfejsu API 2.0, dotyczy metod powszechnie używanych w metodzie `BuildAst()` w celu określania zachowania węzłów na podstawie występowania lub braku złączy portów. Wcześniej do sprawdzania stanu połączenia portu używano metody `HasConnectedInput(index)`. Programiści powinni teraz sprawdzać stan połączenia portu za pomocą właściwości `InPorts[0].IsConnected`. Przykład tego można znaleźć w pliku [ColorRange.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/ColorRange.cs#L83) w repozytorium dodatku Dynamo.
+Inny typowy przypadek użycia, na który wpływają zmiany interfejsu API 2.0, dotyczy metod powszechnie używanych w metodzie `BuildAst()` w celu określania zachowania węzłów na podstawie występowania lub braku złączy portów. Wcześniej do sprawdzania stanu połączenia portu używano metody `HasConnectedInput(index)`. Programiści powinni teraz sprawdzać stan połączenia portu za pomocą właściwości `InPorts[0].IsConnected`. Przykład tego można znaleźć w pliku [ColorRange.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/ColorRange.cs#L83) w repozytorium dodatku Dynamo.
 
 ### Przykłady: <a href="#examples" id="examples"></a>
 
 Przeanalizujmy proces uaktualniania węzła interfejsu użytkownika w wersji 1.3 do wersji Dynamo 2.x.
 
-```
+```c#
 using System;
 using System.Collections.Generic;
 using Dynamo.Graph.Nodes;
@@ -192,9 +174,9 @@ namespace CustomNodeModel.CustomNodeModel
 }
 ```
 
-W przypadku klasy `nodeModel`, aby zapewnić poprawne wczytywanie i zapisywanie portów w wersji 2.0, wystarczy tylko dodać konstruktor jsonConstructor do obsługi wczytywania portów. Po prostu przekazujemy porty do konstruktora bazowego, a ta implementacja jest pusta.
+W przypadku klasy `nodeModel`, aby zapewnić poprawne wczytywanie i zapisywanie portów w wersji 2.0, wystarczy tylko dodać konstruktor JSON na potrzeby obsługi wczytywania portów. Po prostu przekazujemy porty do konstruktora bazowego, a ta implementacja jest pusta.
 
-```
+```c#
 [JsonConstructor]
 protected GridNodeModel(IEnumerable<PortModel> Inports, IEnumerable<PortModel> Outports ) :
 base(Inports,Outports)
@@ -203,19 +185,19 @@ base(Inports,Outports)
 }
 ```
 
-Uwaga: nie należy wywoływać operacji `RegisterPorts()` ani jej odmian w konstruktorze JsonConstructor — użyje ona atrybutów parametrów wejściowych i wyjściowych w klasie węzła w celu utworzenia nowych portów. **Nie chcemy, aby tak się stało**, ponieważ chcemy używać wczytanych portów, które są przekazywane do konstruktora.
+Uwaga: nie należy wywoływać operacji `RegisterPorts()` ani jej odmian w konstruktorze JSON. Spowoduje to użycie atrybutów parametrów wejściowych i wyjściowych w klasie węzła w celu utworzenia nowych portów. **Nie chcemy, aby tak się stało**, ponieważ chcemy używać wczytanych portów, które są przekazywane do konstruktora.
 
-```
+```c#
 [InPortNames("xCount", "yCount")]
 [InPortTypes("double", "double")]
 ```
 
-W tym przykładzie dodano minimalny konstruktor JSON wczytywania. Co jednak zrobić, jeśli trzeba utworzyć bardziej złożoną logikę konstrukcji, na przykład skonfigurować pewne detektory do obsługi zdarzeń wewnątrz konstruktora. Następny przykład pochodzący z\
- [repozytorium DynamoSamples](https://github.com/DynamoDS/DynamoSamples) połączono powyżej części `JsonConstructors Section` w tym dokumencie.
+W tym przykładzie dodano minimalny konstruktor JSON wczytywania. Co jednak zrobić, jeśli trzeba utworzyć bardziej złożoną logikę konstrukcji, na przykład skonfigurować pewne detektory do obsługi zdarzeń wewnątrz konstruktora. Następna próbka pobrana z
+[repozytorium DynamoSamples](https://github.com/DynamoDS/DynamoSamples) znajduje się powyżej w części `JsonConstructors Section` tego dokumentu.
 
 Poniżej przedstawiono bardziej złożony konstruktor węzła interfejsu użytkownika:
 
-```
+```c#
  public ButtonCustomNodeModel()
         {
             // When you create a UI node, you need to do the
@@ -239,25 +221,25 @@ Poniżej przedstawiono bardziej złożony konstruktor węzła interfejsu użytko
             // The arugment lacing is the way in which Dynamo handles
             // inputs of lists. If you don't want your node to
             // support argument lacing, you can set this to LacingStrategy.Disabled.
-            ArgumentLacing = LacingStrategy.Disabled;
+            this.ArgumentLacing = LacingStrategy.Disabled;
 
             // We create a DelegateCommand object which will be 
             // bound to our button in our custom UI. Clicking the button 
             // will call the ShowMessage method.
-            ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
+            var ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
 
             // Setting our property here will trigger a 
             // property change notification and the UI 
             // will be updated to reflect the new value.
-            ButtonText = defaultButtonText;
-            WindowText = defaultWindowText;
+            this.ButtonText = defaultButtonText;
+            this.WindowText = defaultWindowText;
         }
 ```
 
 Podczas dodawania konstruktora JSON na potrzeby wczytywania tego węzła z pliku należy ponownie utworzyć niektóre elementy tej logiki, ale nie należy dodawać kodu tworzącego porty, ustawiającego skratowanie ani ustawiającego wartości domyślne właściwości, który można wczytać z pliku.
 
-```
-        // This constructor is called when opening a Json graph.
+```c#
+        // This constructor is called when opening a JSON graph.
 
         [JsonConstructor]
         ButtonCustomNodeModel(IEnumerable<PortModel> inPorts, IEnumerable<PortModel> outPorts) : base(inPorts, outPorts)

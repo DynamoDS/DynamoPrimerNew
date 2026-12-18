@@ -24,4 +24,10 @@ Ten typ ostrzeżenia może też pojawiać się w plikach dziennika dodatku Dynam
 
 Jest bardzo mało prawdopodobne, że pakiet utworzony dla dodatku Dynamo 3.x (*przy użyciu platformy .Net8*) będzie działał w dodatku Dynamo 2.x. Ponadto w przypadku pobierania w starszej wersji dodatku Dynamo pakietów przeznaczonych dla nowszych wersji również są wyświetlane ostrzeżenia.
 
+#### Zgodność platformy .NET między wersjami pomocniczymi
+
+Zgodność między wersjami pomocniczymi dodatku Dynamo nie jest gwarantowana nawet wtedy, gdy interfejs API pakietu nie uległa zmianie. W szczególności zależy ona od tego, czy podstawowa wersja platformy .NET jest taka sama:
+
+> 1. Ta sama wersja platformy .NET w wielu wersjach: jeśli pakiet opracowano dla dodatku Dynamo 3.(N+1) i ta wersja używa tego samego środowiska uruchomieniowego .NET co wersja Dynamo 3.N, pakiet prawdopodobnie będzie również działał poprawnie w wersji 3.N — o ile nie używa żadnych interfejsów API, które zmieniono lub dodano między tymi wersjami.
+>2. Różne wersje platformy .NET w różnych wersjach: jeśli w przypadku dodatku Dynamo 3.(N+1) nastąpiło przejście do nowej głównej wersji platformy .NET (np. zmiana wersji .NET 8 na .NET 10), podczas gdy dodatek w wersji 3.N nadal używa starszej platformy, pakiet utworzony dla dodatku w wersji 3.(N+1) nie może być bezpiecznie używany w wersji 3.N. Niezgodność środowiska uruchomieniowego może skutkować błędami lub nieprzewidywalnym zachowaniem (przez brak interfejsów API, niezgodność plików binarnych itp.).
 

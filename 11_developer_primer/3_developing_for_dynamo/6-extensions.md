@@ -6,7 +6,7 @@ Rozszerzenia są zaawansowanym narzędziem programistycznym w ekosystemie dodatk
 
 Korzystając z przykładu SampleViewExtension z repozytorium DynamoSamples z serwisu GitHub, przeanalizujemy czynności niezbędne do utworzenia prostego okna niemodalnego, w którym wyświetlane są aktywne węzły na wykresie w czasie rzeczywistym. Rozszerzenie widoku wymaga utworzenia interfejsu użytkownika dla tego okna i powiązania wartości z modelem widoku.
 
-![Okno rozszerzenia widoku](../images/dyn-viewextension.png)
+![Okno rozszerzenia widoku](../../.gitbook/assets/dyn-viewextension.png)
 
 > 1. To okno rozszerzenia widoku opracowano na podstawie przykładu SampleViewExtension z repozytorium GitHub.
 
@@ -22,15 +22,15 @@ Rozszerzenie widoku zawiera trzy zasadnicze części:
 
 * Zespół zawierający klasę z zaimplementowanym interfejsem `IViewExtension` oraz klasę tworzącą model widoku
 * Plik `.xml` informujący dodatek Dynamo, gdzie należy szukać tego zespołu w czasie wykonywania oraz jaki jest typ rozszerzenia
-* Plik `.xaml`, który wiąże dane z wyświetlaniem grafiki i określa wygląd okna
+* Plik `.xaml` wiążący dane z wyświetlaniem grafiki i określający wygląd okna
 
 **1\. Tworzenie struktury projektu**
 
 Rozpocznij od utworzenia nowego projektu `Class Library` o nazwie `SampleViewExtension`.
 
-![Tworzenie nowej biblioteki klas](../images/vs-new-project-viewextension-1.jpg)
+![Tworzenie nowej biblioteki klas](../../.gitbook/assets/vs-new-project-viewextension-1.jpg)
 
-![Konfigurowanie nowego projektu](../images/vs-new-project-viewextension-2.jpg)
+![Konfigurowanie nowego projektu](../../.gitbook/assets/vs-new-project-viewextension-2.jpg)
 
 > 1. Utwórz nowy projekt, wybierając opcję `File > New > Project`
 > 2. Wybierz opcję `Class Library`
@@ -39,14 +39,14 @@ Rozpocznij od utworzenia nowego projektu `Class Library` o nazwie `SampleViewExt
 
 W tym projekcie będą potrzebne dwie klasy. W jednej klasie zostanie zaimplementowany interfejs `IViewExtension`, a w drugiej — klasa `NotificationObject.` Interfejs `IViewExtension` będzie zawierać wszystkie informacje o sposobie wdrażania, wczytywania, i usuwania rozszerzenia oraz odwoływania się do niego. Klasa `NotificationObject` będzie udostępniać powiadomienia o zmianach w dodatku Dynamo i interfejsie `IDisposable`. Po wprowadzeniu zmiany liczba zostanie odpowiednio zaktualizowana.
 
-![Wyświetlanie plików klas rozszerzeń](../images/vs-viewextension-classes.jpg)
+![Wyświetlanie plików klas rozszerzeń](../../.gitbook/assets/vs-viewextension-classes.jpg)
 
 > 1. Plik klasy o nazwie `SampleViewExtension.cs`, w której zostanie zaimplementowany interfejs `IViewExtension`
 > 2. Plik klasy o nazwie `SampleWindowViewMode.cs`, w której zostanie zaimplementowana klasa `NotificationObject`
 
 Aby można było użyć interfejsu `IViewExtension`, potrzebny jest pakiet NuGet WpfUILibrary. Zainstalowanie tego pakietu spowoduje automatyczne zainstalowanie pakietów Core, Services i ZeroTouchLibrary.
 
-![Wyświetlanie pakietów rozszerzeń](../images/vs-viewextension-packages.jpg)
+![Wyświetlanie pakietów rozszerzeń](../../.gitbook/assets/vs-viewextension-packages.jpg)
 
 > 1. Wybierz pakiet WpfUILibrary
 > 2. Wybierz opcję `Install`, aby zainstalować wszystkie pakiety zależne
@@ -55,7 +55,7 @@ Aby można było użyć interfejsu `IViewExtension`, potrzebny jest pakiet NuGet
 
 W klasie `IViewExtension` określimy, co się dzieje podczas uruchamiania dodatku Dynamo, gdy rozszerzenie jest wczytywane i gdy dodatek Dynamo zostaje zamknięty. W pliku klasy `SampleViewExtension.cs` dodaj następujący kod:
 
-```
+```c#
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -78,9 +78,8 @@ namespace SampleViewExtension
 
         public void Loaded(ViewLoadedParams p)
         {
-            // Save a reference to your loaded parameters.
-            // You'll need these later when you want to use
-            // the supplied workspaces
+            // Save a reference to your loaded parameters
+            // You'll need these later when you want to use the supplied workspaces
 
             sampleMenuItem = new MenuItem {Header = "Show View Extension Sample Window"};
             sampleMenuItem.Click += (sender, args) =>
@@ -133,7 +132,7 @@ Klasa `SampleViewExtension` tworzy element menu, który można kliknąć, służ
 * Instrukcja `public class SampleViewExtension : IViewExtension` `SampleViewExtension` powoduje dziedziczenie po interfejsie `IViewExtension` i udostępnia wszystkie funkcje potrzebne do utworzenia elementu menu.
 * Instrukcja `sampleMenuItem = new MenuItem { Header = "Show View Extension Sample Window" };` tworzy element MenuItem i dodaje go do menu `View`.
 
-![Element menu](../images/dyn-menuitem.jpg)
+![Element menu](../../.gitbook/assets/dyn-menuitem.jpg)
 
 > 1. Element menu
 
@@ -146,7 +145,7 @@ Klasa `SampleViewExtension` tworzy element menu, który można kliknąć, służ
 
 Po ustaleniu niektórych podstawowych parametrów okna dodamy logikę reagowania na różne zdarzenia związane z dodatkiem Dynamo i poinstruujemy interfejs użytkownika, aby dokonał aktualizacji na podstawie tych zdarzeń. Skopiuj następujący kod do pliku klasy `SampleWindowViewModel.cs`:
 
-```
+```c#
 using System;
 using Dynamo.Core;
 using Dynamo.Extensions;
@@ -204,11 +203,11 @@ namespace SampleViewExtension
 }
 ```
 
-Ta implementacja klasy modelu widoku nasłuchuje elementu `CurrentWorkspaceModel` i wyzwala zdarzenie w przypadku dodania lub usunięcia węzła z obszaru roboczego. Powoduje to zgłoszenie zmiany właściwości i powiadomienie interfejsu użytkownika lub powiązanych elementów o zmianie danych i konieczności ich zaktualizowania. Wywoływany jest mechanizm pobierania `ActiveNodeTypes`, który wewnętrznie wywołuje dodatkową funkcję pomocniczą `getNodeTypes()`. Ta funkcja iteruje przez wszystkie aktywne węzły w obszarze rysunku, wypełnia ciąg zawierający nazwy tych węzłów i zwraca ten ciąg do powiązania w pliku .xaml do wyświetlenia w wyskakującym oknie.
+Ta implementacja klasy modelu widoku nasłuchuje elementu `CurrentWorkspaceModel` i wyzwala zdarzenie w przypadku dodania lub usunięcia węzła z obszaru roboczego. Powoduje to zgłoszenie zmiany właściwości i powiadomienie interfejsu użytkownika lub powiązanych elementów o zmianie danych i konieczności ich zaktualizowania. Wywoływany jest mechanizm pobierania `ActiveNodeTypes`, który wewnętrznie wywołuje dodatkową funkcję pomocniczą `getNodeTypes()`. Ta funkcja iteruje przez wszystkie aktywne węzły w obszarze rysunku, wypełnia ciąg zawierający nazwy tych węzłów i zwraca ten ciąg do powiązania w pliku .xaml do wyświetlenia w oknie wyskakującym.
 
-Po zdefiniowaniu logiki podstawowej rozszerzenia określimy teraz szczegóły wyglądu okna za pomocą pliku `.xaml`. Wystarczy proste okno, w którym ten ciąg będzie wyświetlany za pomocą powiązania właściwości `ActiveNodeTypes` w kontrolce `TextBlock` `Text`.
+Zdefiniowaliśmy logikę podstawową rozszerzenia. Teraz określimy szczegóły wyglądu okna za pomocą pliku `.xaml`. Wystarczy proste okno, w którym ten ciąg będzie wyświetlany za pomocą powiązania właściwości `ActiveNodeTypes` w kontrolce `TextBlock` `Text`.
 
-![Dodawanie okna](../images/vs-window.jpg)
+![Dodawanie okna](../../.gitbook/assets/vs-window.jpg)
 
 > 1. Kliknij prawym przyciskiem myszy projekt i wybierz pozycję `Add > New Item...`
 > 2. Wybierz szablon kontroli użytkownika, który zmienimy w celu utworzenia okna
@@ -217,7 +216,7 @@ Po zdefiniowaniu logiki podstawowej rozszerzenia określimy teraz szczegóły wy
 
 W kodzie `.xaml` okna należy powiązać element `SelectedNodesText` z blokiem tekstowym. Dodaj następujący kod do pliku `SampleWindow.xaml`:
 
-```
+```xml
 <Window x:Class="SampleViewExtension.SampleWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -237,9 +236,9 @@ W kodzie `.xaml` okna należy powiązać element `SelectedNodesText` z blokiem t
 
 * Instrukcja `Text="{Binding ActiveNodeTypes}"` wiąże wartość właściwości `ActiveNodeTypes` w pliku `SampleWindowViewModel.cs` z wartością `Text` elementu `TextBlock` w oknie.
 
-Teraz zainicjujemy okno przykładowe w pliku zaplecza pliku C# .xaml: `SampleWindow.xaml.cs`. Dodaj następujący kod do pliku `SampleWindow.xaml`:
+Teraz zainicjujemy okno przykładowe w pliku zaplecza C# `.xaml`: `SampleWindow.xaml.cs`. Dodaj następujący kod do pliku `SampleWindow.xaml`:
 
-```
+```c#
 using System.Windows;
 
 namespace SampleViewExtension
@@ -259,7 +258,7 @@ namespace SampleViewExtension
 
 Rozszerzenie widoku jest teraz gotowe do skompilowania i dodania do dodatku Dynamo. Dodatek Dynamo wymaga pliku `xml`, aby zarejestrować wynikowy plik `.dll` jako rozszerzenie.
 
-![Dodawanie nowego pliku XML](../images/vs-viewextension-xml.jpg)
+![Dodawanie nowego pliku XML](../../.gitbook/assets/vs-viewextension-xml.jpg)
 
 > 1. Kliknij prawym przyciskiem myszy projekt i wybierz pozycję `Add > New Item...`
 > 2. Wybierz plik XML
@@ -268,9 +267,9 @@ Rozszerzenie widoku jest teraz gotowe do skompilowania i dodania do dodatku Dyna
 
 * Ta nazwa pliku jest zgodna ze standardem dodatku Dynamo dotyczącego odwoływania się do zespołu rozszerzenia: `"extensionName"_ViewExtensionDefinition.xml`
 
-W pliku `xml` dodaj następujący kod, aby wskazać dodatkowi Dynamo, gdzie ma szukać zespołu rozszerzenia:
+W pliku `.xml` dodaj następujący kod, aby wskazać dodatkowi Dynamo, gdzie ma szukać zespołu rozszerzenia:
 
-```
+```xml
 <ViewExtensionDefinition>
   <AssemblyPath>C:\Users\username\Documents\Visual Studio 2015\Projects\SampleViewExtension\SampleViewExtension\bin\Debug\SampleViewExtension.dll</AssemblyPath>
   <TypeName>SampleViewExtension.SampleViewExtension</TypeName>
@@ -279,9 +278,9 @@ W pliku `xml` dodaj następujący kod, aby wskazać dodatkowi Dynamo, gdzie ma s
 
 * W tym przykładzie skompilowaliśmy zespół w domyślnym folderze projektu programu Visual Studio. Zastąp położenie docelowe `<AssemblyPath>...</AssemblyPath>` położeniem zespołu.
 
-Ostatnią czynnością jest skopiowanie pliku `SampleViewExtension_ViewExtensionDefinition.xml` do folderu rozszerzeń widoku dodatku Dynamo znajdującego się w katalogu instalacyjnym Dynamo Core `C:\Program Files\Dynamo\Dynamo Core\1.3\viewExtensions`. Należy pamiętać, że istnieją oddzielne foldery dla rozszerzeń `extensions` i `viewExtensions`. Umieszczenie pliku `xml` w niewłaściwym folderze może spowodować błąd podczas wczytywania pliku w trakcie wykonywania.
+Ostatnią czynnością jest skopiowanie pliku `SampleViewExtension_ViewExtensionDefinition.xml` do folderu rozszerzeń widoku dodatku Dynamo znajdującego się w katalogu instalacyjnym Dynamo Core `C:\Program Files\Dynamo\Dynamo Core\1.3\viewExtensions`. Należy pamiętać, że istnieją oddzielne foldery dla rozszerzeń `extensions` i `viewExtensions`. Umieszczenie pliku `.xml` w niewłaściwym folderze może spowodować błąd podczas jego wczytywania w trakcie wykonywania.
 
-![Plik XML skopiowany do folderu rozszerzeń](../images/fe-viewextension-xml.jpg)
+![Plik XML skopiowany do folderu rozszerzeń](../../.gitbook/assets/fe-viewextension-xml.jpg)
 
 > 1. Plik `.xml` skopiowany do folderu rozszerzeń widoku dodatku Dynamo
 
