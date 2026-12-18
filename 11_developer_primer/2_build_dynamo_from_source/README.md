@@ -71,7 +71,7 @@ Po sklonowaniu plików źródłowych na komputer lokalny można utworzyć plik w
 > 4. Znajdź pozycję **Visual Studio 2022 Preview / 2026 Insider** (Community, Professional lub Enterprise).
 > 5. Kliknij przycisk **Zainstaluj**, aby dodać program równolegle do istniejącej instalacji programu Visual Studio.
 
-\![Visual Studio Preview](<../../.gitbook/assets/vs-preview (1).png>) \![Visual Studio 2026 Insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
+![Visual Studio Preview](<../../.gitbook/assets/vs-preview (1).png>) ![Visual Studio 2026 Insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
 
 Po zakończeniu instalacji można uruchomić program Visual Studio i otworzyć rozwiązanie `Dynamo.All.sln` znajdujące się w folderze `Dynamo\src`.
 
