@@ -12,7 +12,7 @@ W skrócie: bloki kodu są interfejsem skryptów tekstowych w środowisku skrypt
 
 Bloki kodu pozwalają użytkownikowi elastycznie decydować, w jaki sposób będą określane dane wejściowe. Oto kilka różnych sposobów na ustawienie podstawowego punktu o współrzędnych _(10, 5, 0)_:
 
-\![](<../images/codeblock brief overview.jpg>)
+![](<../images/codeblock brief overview.jpg>)
 
 Po poznaniu większej liczby dostępnych funkcji w bibliotece użytkownik może nawet stwierdzić, że wpisanie „Point.ByCoordinates” jest szybsze niż wyszukanie odpowiedniego węzła w bibliotece. Na przykład po wpisaniu _„Point.”_ w dodatku Dynamo zostanie wyświetlona lista funkcji, które można zastosować do punktu. Dzięki temu tworzenie skryptów jest bardziej intuicyjne. Pomaga to też w nauce stosowania funkcji w dodatku Dynamo.
 
@@ -20,7 +20,7 @@ Po poznaniu większej liczby dostępnych funkcji w bibliotece użytkownik może 
 
 Blok kodu (Code Block) można znaleźć w sekcji _Podstawowe > Dane wejściowe > Operacje > Code Block_. Jeszcze szybciej: wystarczy kliknąć dwukrotnie obszar rysunku, a zostanie wyświetlony blok kodu. Ten węzeł jest używany tak często, że przypisano do niego funkcję dwukrotnego kliknięcia.
 
-\![](<../images/creating codeblock nodes.jpg>)
+![](<../images/creating codeblock nodes.jpg>)
 
 ### Liczby, ciągi i formuły
 
@@ -30,7 +30,7 @@ Na poniższej ilustracji pokazano „stary” i nieco pracochłonny sposób real
 
 Number i String to dwa przykłady węzłów dodatku Dynamo, które są najprawdopodobniej przestarzałe w porównaniu z węzłem Code Block.
 
-\![](<../images/old school vs code blocks nodes.jpg>)
+![](<../images/old school vs code blocks nodes.jpg>)
 
 > 1. Rozwiązanie tradycyjne
 > 2. Węzły Code Block
