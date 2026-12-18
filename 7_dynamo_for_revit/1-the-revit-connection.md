@@ -1,6 +1,6 @@
 # Revit 連接
 
-\![](<../.gitbook/assets/revit connection link.jpg>)
+![](<../.gitbook/assets/revit connection link.jpg>)
 
 適用於 Revit 的 Dynamo 使用圖形演算法編輯器的資料和邏輯環境來延伸建築資訊模型。其靈活性以及功能強大的 Revit 資料庫，為 BIM 提供了新視角。
 
@@ -39,7 +39,7 @@ Dynamo 最初建立的目的是為了簡化 Revit 中的 AEC 工作流程。雖�
 *Dynamo 只會在開啟它的檔案中執行。
 {% endhint %}
 
-\![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
+![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
 
 在 Revit 中開啟 Dynamo 時，會有一個稱為「Revit」的新品類。這是使用者介面的全面新增組件，其中提供了專用於 Revit 工作流程的節點。*
 
@@ -47,7 +47,7 @@ Dynamo 最初建立的目的是為了簡化 Revit 中的 AEC 工作流程。雖�
 *使用 Revit 特定的節點族群，Dynamo 圖表就只能在於 Dynamo for Revit 中開啟時運作。例如，如果在 Dynamo Sandbox 中開啟 Dynamo for Revit 圖表，則 Revit 節點將會遺失。
 {% endhint %}
 
-\![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
+![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
 
 ### 凍結節點
 
