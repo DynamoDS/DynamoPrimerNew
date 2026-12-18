@@ -71,7 +71,7 @@ Dynamo 的原始碼託管在 DynamoDS GitHub 上的 [https://github.com/DynamoDS
 > 4. 尋找 **Visual Studio 2022 Preview/2026 Insider** (Community、Professional 或 Enterprise)
 > 5. 按一下**「安裝」**將它加入現有的 Visual Studio 安裝
 
-\![Visual Studio 預覽](<../../.gitbook/assets/vs-preview (1).png>) \![Visual Studio 2026 Insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
+![Visual Studio 預覽](<../../.gitbook/assets/vs-preview (1).png>) ![Visual Studio 2026 Insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
 
 所有檔案安裝完成後，我們可以啟動 Visual Studio，並開啟位於 `Dynamo\src` 的 `Dynamo.All.sln` 方案。
 
