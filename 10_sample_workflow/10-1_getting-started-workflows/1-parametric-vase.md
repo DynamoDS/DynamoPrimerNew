@@ -48,7 +48,7 @@ description: suggested exercise
 
 此節點與我們先前的節點稍有不同，因為它包含滑棒。您可以使用介面變更滑棒的輸出值。
 
-\![](<../../.gitbook/assets/vase13 (1).gif>)
+![](<../../.gitbook/assets/vase13 (1).gif>)
 
 您可以使用節點左側的下拉式按鈕規劃滑棒。我們將滑棒限制最大值為 15。
 
@@ -70,7 +70,7 @@ description: suggested exercise
 
 我們複製這些節點 4 次，讓這些圓定義曲面，變更 **Number Slider** 的名稱，如下圖所示。
 
-\![](<../../.gitbook/assets/vase4 (1).png>)
+![](<../../.gitbook/assets/vase4 (1).png>)
 
 > 1. 圓是由一個中心點和一個半徑產生
 
@@ -78,7 +78,7 @@ description: suggested exercise
 
 我們缺少花瓶的關鍵參數，也就是花瓶的高度。為了控制花瓶的高度，我們要建立另一個數字滑棒。我們也加入一個 **Code Block** 節點。Code Block 可協助將個人化的程式碼片段加入我們的工作流程。我們將使用 Code Block 讓高度滑棒乘以不同係數，以便我們可以沿花瓶高度放置圓。
 
-\![](<../../.gitbook/assets/vase15 (1).png>)
+![](<../../.gitbook/assets/vase15 (1).png>)
 
 然後，我們使用 **Geometry.Translate** 節點，將圓放在所需的高度。由於我們要將圓分佈到花瓶中，因此我們使用 Code Block 將高度參數乘以一個係數。
 
