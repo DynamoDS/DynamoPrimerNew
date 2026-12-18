@@ -71,7 +71,7 @@ git がインストールされていると、Dynamo リポジトリをクロー
 > 4. **Visual Studio 2022 Preview /2026 Insider**(コミュニティ、Professional、または Enterprise)を検索します
 > 5. **[インストール]**をクリックして、既存の Visual Studio インストールとともに追加します
 
-\![Visual Studio Preview](<../../.gitbook/assets/vs-preview (1).png>) \![Visual Studio 2026 Insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
+![Visual Studio Preview](<../../.gitbook/assets/vs-preview (1).png>) ![Visual Studio 2026 Insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
 
 インストールがすべて完了したら、Visual Studio を起動して、`Dynamo\src` にある `Dynamo.All.sln` ソリューションを開きます。
 
