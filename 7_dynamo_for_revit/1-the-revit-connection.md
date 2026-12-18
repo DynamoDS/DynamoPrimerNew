@@ -1,6 +1,6 @@
 # Conexão do Revit
 
-\![](<../.gitbook/assets/revit connection link.jpg>)
+![](<../.gitbook/assets/revit connection link.jpg>)
 
 O Dynamo for Revit estende a modelagem de informação da construção com o ambiente de dados e de lógica de um editor de algoritmo gráfico. Sua flexibilidade, juntamente com um banco de dados robusto do Revit, oferece uma nova perspectiva para o BIM.
 
@@ -39,7 +39,7 @@ Em um editor de família ou um projeto do Revit, navegue para Complementos e cli
 Observação: O Dynamo será executado somente no arquivo no qual foi aberto.
 {% endhint %}
 
-\![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
+![](<../.gitbook/assets/launchdynamofromrevit (1).jpg>)
 
 Quando o Dynamo é aberto no Revit, há uma nova categoria chamada “Revit”. Essa é uma adição abrangente à interface de usuário, oferecendo nós especificamente voltados para os fluxos de trabalho do Revit.*
 
@@ -47,7 +47,7 @@ Quando o Dynamo é aberto no Revit, há uma nova categoria chamada “Revit”. 
 *Usando a família de nós específica do Revit, o gráfico do Dynamo só funcionará quando for aberto no Dynamo for Revit. Se um gráfico do Dynamo for Revit for aberto no Dynamo Sandbox, por exemplo, os nós do Revit estarão ausentes.
 {% endhint %}
 
-\![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
+![](<../.gitbook/assets/revit connection - running dynamo in revit 02.jpg>)
 
 ### Congelar nós
 
