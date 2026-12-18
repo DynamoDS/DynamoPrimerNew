@@ -71,7 +71,7 @@ Com os arquivos de origem agora clonados em nosso computador local, podemos comp
 > 4. Localize o **Visual Studio 2022 Preview/2026 Insider** (Comunidade, Professional ou Empresarial)
 > 5. Clique em **Instalar** para adicioná-lo junto com a instalação existente do Visual Studio
 
-\![Visualização do Visual Studio](<../../.gitbook/assets/vs-preview (1).png>) \![Visual Studio 2026 insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
+![Visualização do Visual Studio](<../../.gitbook/assets/vs-preview (1).png>) ![Visual Studio 2026 insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
 
 Quando tudo estiver pronto, podemos iniciar o Visual Studio e abrir a solução `Dynamo.All.sln` localizada em `Dynamo\src`.
 
