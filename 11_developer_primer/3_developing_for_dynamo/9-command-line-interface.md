@@ -48,9 +48,9 @@
  * 编写另一个程序来控制和自动执行 Dynamo 图形的运行，并利用这些计算结果执行一些很酷的操作
 
 #### 内容
-命令行界面 (DynamoCLI) 是对 DynamoSandbox 的补充。它是一个 DOS/终端命令行实用程序，旨在为运行 Dynamo 提供命令行参数的便利。在第一次实现中，它不是独立的运行，它必须从 Dynamo 二进制文件所在的文件夹中运行，因为它依赖于与沙盒相同的核心 DLL。它不能与其他内部版本的 Dynamo 互操作。
+命令行界面 (DynamoCLI) 是对 DynamoSandbox 的补充。它是一款 DOS/终端命令行实用程序，旨在提供通过命令行参数运行 Dynamo 的便利。在最初的实现中，它不能独立运行；它必须从 Dynamo 二进制文件所在的文件夹中运行，因为它依赖于与沙盒相同的核心 DLL。它无法与其他 Dynamo 内部版本互操作。
 
-有四种方法可以运行 CLI：从 Dos 提示符、从 Dos 批处理文件，以及作为 Windows 桌面快捷方式（其路径已修改为包含指定的命令行标志）。Dos 文件规范可以是完全限定的或相对的，并且还支持映射驱动器和 URL 语法。也可以使用 Mono 构建它，并从终端在 Linux 或 Mac 上运行。
+有四种方法可以运行 CLI：从 DOS 提示符、从 DOS 批处理文件，以及作为 Windows 桌面快捷方式（其路径已修改为包含指定的命令行标志）。DOS 文件规范可以是完全限定的或相对的，同时也支持映射驱动器和 URL 语法。也可以使用 Mono 构建它，并从终端在 Linux 或 Mac 上运行。
 
 该实用程序支持 Dynamo 软件包，但不能加载自定义节点 (dyf)，只能加载独立图表 (dyn)。
 
@@ -69,13 +69,13 @@
 * 与 DynamoCLI 交互的首选方法是通过命令提示符界面。
 * 此时，您需要从 [Dynamo 版本] 文件夹内的安装位置运行 DynamoCLI。CLI 需要访问与 Dynamo 相同的 .dll，因此不应移动它。
 * 您应该能够执行当前在 Dynamo 中打开的图形，但这可能会导致意外的附带后果。
-* 所有文件路径都完全符合 DOS 要求，因此相对路径和完全限定路径应该起作用，但请确保将路径用引号括起来 *“C:path\\to\\file.dyn”* 
+* 所有文件路径都完全符合 DOS 要求，因此相对路径和完全限定路径应该都能使用，但请确保用引号将路径括起来 *"C:path\\to\\file.dyn"* 
 * DynamoCLI 是一项新功能，目前正在不断变化：**CLI 目前仅加载标准 Dynamo 库的子集**，如果图形未正确执行，请注意这一点。这些库在[此处](https://github.com/DynamoDS/Dynamo/blob/master/src/DynamoApplications/PathResolvers.cs#L28)指定 
 * 当前不提供 std 输出，如果没有遇到错误，CLI 将在运行完成后退出。
  
 #### 方法
 
-`-o` 您可以在将运行图形的无头模式下打开指向 .dyn 的 Dynamo。
+`-o` 您可以在无头模式下打开 Dynamo 并指向某个 .dyn 文件，此时将运行该图形。
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"`
 
@@ -123,7 +123,7 @@ JSON 几何图形文件将具有以下形式：
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -h`
 
--i 标志可以多次使用，以导入尝试打开的图形需要运行的多个部件。
+可以多次使用 -i 标志，以导入要打开的图形运行所需的多个程序集。
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn" -i"a.dll" -i"aSecond.dll"`
 

@@ -18,11 +18,11 @@ Dynamo 将类型等效委派给 .NET (dotnet) 运行时。例如，来自不同�
 
 ## 如何避免嵌入式互操作类型之间的冲突
 
-某些软件包已使用嵌入式互操作类型（例如 CivilConnection）创建。加载 2 个软件包（其中包含不被视为等效的嵌入式互操作程序集（[此处](https://learn.microsoft.com/zh-cn/dotnet/framework/interop/type-equivalence-and-embedded-interop-types)定义的不同版本）将导致 `package load error`。因此，我们建议软件包作者对互操作类型使用动态绑定（也称为后期绑定）（解决方案也[此处](https://blogs.iis.net/samng/the-pain-of-deploying-primary-interop-assemblies)描述）。
+某些软件包已使用嵌入式互操作类型（例如 CivilConnection）创建。加载 2 个软件包（其中包含不被视为等效的嵌入式互操作程序集（[此处](https://learn.microsoft.com/en-us/dotnet/framework/interop/type-equivalence-and-embedded-interop-types)定义的不同版本）将导致 `package load error`。因此，我们建议软件包作者对互操作类型使用动态绑定（也称为后期绑定）（解决方案也在[此处](https://blogs.iis.net/samng/the-pain-of-deploying-primary-interop-assemblies)描述）。
 
 您可以按照以下示例作：
 
-```
+```c#
 public class Application
     {
         string m_sProdID = "SomeNamespace.Application";
@@ -44,5 +44,4 @@ public class Application
             {}
         }
     }
-}
 ```

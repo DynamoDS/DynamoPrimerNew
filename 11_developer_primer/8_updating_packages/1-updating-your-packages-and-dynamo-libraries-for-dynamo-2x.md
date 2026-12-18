@@ -4,7 +4,7 @@
 
 Dynamo 2.0 是一个主要版本，一些 API 已更改或已删除。将影响节点和软件包作者的最大更改之一是我们转为使用 JSON 文件格式。
 
-通常，Zero Touch 节点作者几乎无需进行任何操作，即可在 2.0 中运行其软件包。
+通常，Zero Touch 节点作者几乎无需进行任何操作，即可在 2.x 中运行其软件包。
 
 UI 节点和直接从 NodeModel 派生的节点需要进行更多操作才能在 2.x 中运行。
 
@@ -14,7 +14,7 @@ UI 节点和直接从 NodeModel 派生的节点需要进行更多操作才能在
 
 ### 常规打包规则：<a href="#general-packaging-rules" id="general-packaging-rules"></a>
 
-* 请勿将 Dynamo 或 Dynamo Revit .dll 与软件包捆绑在一起。这些 dll 会由 Dynamo 进行载入。如果捆绑的版本不同于用户已载入的版本 _（即，您分发 Dynamo Core 1.3，但用户运行的是基于 Dynamo 2.0 的软件包）_，则会发生意外运行时错误。这包括诸如 `DynamoCore.dll`、`DynamoServices.dll`、`DSCodeNodes.dll`、`ProtoGeometry.dll` 之类的 dll
+* 请勿将 Dynamo 或 Dynamo Revit .dll 与软件包捆绑在一起。这些 dll 会由 Dynamo 进行载入。如果捆绑的版本不同于用户已载入的版本 _（例如，您分发 Dynamo Core 1.3，但用户运行的是基于 Dynamo 2.0 的软件包）_，则会发生意外运行时错误。这包括诸如 `DynamoCore.dll`、`DynamoServices.dll`、`DSCoreNodes.dll`、`ProtoGeometry.dll` 之类的 dll
 * 如果可以避免，请勿将 `newtonsoft.json.net` 与软件包捆绑在一起并分发。此 dll 也将由 Dynamo 2.x 载入。可能会出现与上述相同的问题。
 * 如果可以避免，请勿将 `CEFSharp` 与软件包捆绑在一起并分发。此 dll 也将由 Dynamo 2.x 载入。可能会出现与上述相同的问题。
 * 通常，如果需要控制依存关系的版本，请避免将该依存关系与 Dynamo 或 Revit 共享。
@@ -23,7 +23,7 @@ UI 节点和直接从 NodeModel 派生的节点需要进行更多操作才能在
 
 ### 自定义节点 1.3 - > 2.0 <a href="#custom-nodes-13----20" id="custom-nodes-13----20"></a>
 
-[在 librarie.js 中组织自定义节点](https://github.com/DynamoDS/Dynamo/wiki/Library-2.0-Add-Ons-Organization#customnodes)
+[在 librarie.js 中组织自定义节点](../3_developing_for_dynamo/8-defining-custom-package-organisation-dynamo2.0+.md)
 
 已知问题：
 
@@ -119,7 +119,7 @@ JSON 构造函数与基础构造函数的不同之处在于，它将 `PortModel`
 
 让我们来逐步介绍如何将 1.3 UI 节点升级到 Dynamo 2.x。
 
-```
+```c#
 using System;
 using System.Collections.Generic;
 using Dynamo.Graph.Nodes;
@@ -174,9 +174,9 @@ namespace CustomNodeModel.CustomNodeModel
 }
 ```
 
-为了在 2.0 中正确载入和保存该 `nodeModel` 类，我们所需要做的就是添加一个 jsonConstructor 来处理端口的载入。我们只需在基础构造函数中传递端口，而这个实现是空的。
+为了在 2.0 中正确加载和保存该 `nodeModel` 类，我们只需添加一个 JSON 构造函数来处理端口的加载。我们只需在基础构造函数中传递端口，而这个实现是空的。
 
-```
+```c#
 [JsonConstructor]
 protected GridNodeModel(IEnumerable<PortModel> Inports, IEnumerable<PortModel> Outports ) :
 base(Inports,Outports)
@@ -185,19 +185,19 @@ base(Inports,Outports)
 }
 ```
 
-注意：请勿在 JsonConstructor 中调用 `RegisterPorts()` 或其某些变体 - 这将使用节点类中的输入和输出参数属性来构造新端口！由于我们希望使用传递给您的构造函数的已载入端口，因此**我们不希望这样**。
+注意：请勿在 JSON 构造函数中调用 `RegisterPorts()` 或其变体，否则将使用节点类中的输入和输出参数特性来构造新端口！由于我们希望使用传递给您的构造函数的已载入端口，因此**我们不希望这样**。
 
-```
+```c#
 [InPortNames("xCount", "yCount")]
 [InPortTypes("double", "double")]
 ```
 
-本例尽可能添加最小的载入 JSON 构造函数。但是，如果我们需要执行一些更复杂的构造逻辑（例如，在构造函数中设置一些用于事件处理的侦听器），该怎么办。从\
- [DynamoSamples 存储库](https://github.com/DynamoDS/DynamoSamples)获取的下一个样例的链接位于本文档的 `JsonConstructors Section` 中的上方。
+本例尽可能添加最小的载入 JSON 构造函数。但是，如果我们需要执行一些更复杂的构造逻辑（例如，在构造函数中设置一些用于事件处理的侦听器），该怎么办。下一个示例取自
+[DynamoSamples 存储库](https://github.com/DynamoDS/DynamoSamples)的链接见本文档上文的 `JsonConstructors Section` 处。
 
 以下是 UI 节点的更复杂构造函数：
 
-```
+```c#
  public ButtonCustomNodeModel()
         {
             // When you create a UI node, you need to do the
@@ -221,25 +221,25 @@ base(Inports,Outports)
             // The arugment lacing is the way in which Dynamo handles
             // inputs of lists. If you don't want your node to
             // support argument lacing, you can set this to LacingStrategy.Disabled.
-            ArgumentLacing = LacingStrategy.Disabled;
+            this.ArgumentLacing = LacingStrategy.Disabled;
 
             // We create a DelegateCommand object which will be 
             // bound to our button in our custom UI. Clicking the button 
             // will call the ShowMessage method.
-            ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
+            var ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
 
             // Setting our property here will trigger a 
             // property change notification and the UI 
             // will be updated to reflect the new value.
-            ButtonText = defaultButtonText;
-            WindowText = defaultWindowText;
+            this.ButtonText = defaultButtonText;
+            this.WindowText = defaultWindowText;
         }
 ```
 
 当我们添加用于从文件载入此节点的 JSON 构造函数时，我们必须重新创建该逻辑的一部分；但请注意，我们不会包括创建端口、设置连缀或设置特性的默认值（可以从文件载入）的代码。
 
-```
-        // This constructor is called when opening a Json graph.
+```c#
+        // This constructor is called when opening a JSON graph.
 
         [JsonConstructor]
         ButtonCustomNodeModel(IEnumerable<PortModel> inPorts, IEnumerable<PortModel> outPorts) : base(inPorts, outPorts)
