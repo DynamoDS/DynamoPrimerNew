@@ -97,7 +97,7 @@ Com o projeto aberto, podemos compilar a solução. Esse processo criará um arq
 
 > A compilação do projeto restaurará as dependências do NuGet.
 >
-> 1. Selecionar `Build > Build Solution`
+> 1. Selecionar `Build > Build Solution`.
 > 2. Verificar se a compilação foi bem-sucedida na janela Saída. Deve ser semelhante a `==== Build: 69 succeeded, 0 failed, 0 up-to-date, 0 skipped ====`
 
 ### Executar uma compilação local <a href="#running-a-local-build" id="running-a-local-build"></a>

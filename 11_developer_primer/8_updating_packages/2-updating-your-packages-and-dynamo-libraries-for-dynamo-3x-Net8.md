@@ -22,6 +22,12 @@ Você também pode observar esse tipo de aviso nos arquivos de registro do Dynam
 
 #### Usar pacotes do Dynamo 3.x no Dynamo 2.x 
 
-É muito improvável que um pacote criado para o Dynamo 3.x (*usando .Net8*) funcione no Dynamo 2.x. Você também verá um aviso ao fazer o download de pacotes criados para versões mais recentes do Dynamo enquanto usa uma versão mais antiga.
+É muito improvável que um pacote compilado para o Dynamo 3.x (*usando .Net8*) funcione no Dynamo 2.x. Você também verá um aviso ao fazer o download de pacotes criados para versões mais recentes do Dynamo enquanto usa uma versão mais antiga.
 
+#### Compatibilidade do .NET entre versões secundárias
+
+A compatibilidade entre as versões secundárias do Dynamo não é garantida apenas porque a superfície da API do pacote não foi alterada. Depende especificamente se a versão subjacente do .NET é a mesma:
+
+> 1. Mesma versão do .NET entre as versões: se um pacote for compilado para o Dynamo 3.(N+1) e essa versão usar o mesmo runtime do .NET que >Dynamo 3.N, o pacote provavelmente também funcionará bem no 3.N, desde que o pacote não use nenhuma API que tenha sido alterada ou adicionada entre essas versões.
+>2. Versão diferente do .NET entre versões: Se o Dynamo 3.(N+1) tiver avançado para uma nova versão principal do .NET (por exemplo, .NET 8 → .NET 10) enquanto o 3.N >ainda estiver na versão mais antiga, um pacote compilado para o 3.(N+1) não será seguro para uso no 3.N. A incompatibilidade de runtime pode fazer com que ele falhe ou se comporte de forma imprevisível (APIs ausentes, incompatibilidade binária etc.).
 
