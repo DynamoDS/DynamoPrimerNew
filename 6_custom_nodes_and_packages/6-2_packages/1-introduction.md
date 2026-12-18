@@ -22,11 +22,11 @@ Clique em Instalar para adicionar esse pacote à biblioteca e, em seguida, aceit
 
 Observe que agora temos outro grupo em nossa biblioteca do Dynamo, chamado “buildz”. Esse nome se refere ao desenvolvedor do pacote e o nó personalizado é colocado nesse grupo. Podemos começar a usá-lo imediatamente.
 
-\![](<../../.gitbook/assets/package introduction - installing a package 03.jpg>)
+![](<../../.gitbook/assets/package introduction - installing a package 03.jpg>)
 
 Use o **Bloco de código** para definir rapidamente um eixo retangular, gere a saída do resultado para um nó **Polygon.ByPoints** e, subsequentemente, um nó **Surface.ByPatch** para visualizar a lista de painéis retangulares que você acabou de criar.
 
-\![](<../../.gitbook/assets/package introduction - installing a package 04.jpg>)
+![](<../../.gitbook/assets/package introduction - installing a package 04.jpg>)
 
 ### Pasta Instalar pacote – DynamoUnfold
 
@@ -40,7 +40,7 @@ Desta vez, vamos procurar _“DynamoUnfold”_, uma palavra. Quando os pacotes f
 
 Na biblioteca do Dynamo, temos um grupo _DynamoUnfold_ com várias categorias e vários nós personalizados.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 02.jpg>)
+![](<../../.gitbook/assets/package introduction - installing package folder 02.jpg>)
 
 Agora, vamos analisar a estrutura de arquivos do pacote.
 
@@ -52,7 +52,7 @@ Agora, vamos analisar a estrutura de arquivos do pacote.
 
 Isso nos leva ao diretório raiz do pacote. Observe que temos três pastas e um arquivo.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 05.jpg>)
+![](<../../.gitbook/assets/package introduction - installing package folder 05.jpg>)
 
 > 1. A pasta _bin_ contém os arquivos .dll. Esse pacote do Dynamo foi desenvolvido usando a funcionalidade Sem toque; por isso, os nós personalizados são mantidos nessa pasta.
 > 2. A pasta _dyf_ contém os nós personalizados. Esse pacote não foi desenvolvido usando os nós personalizados do Dynamo; portanto, a pasta está vazia para esse pacote.
@@ -87,7 +87,7 @@ Outra forma de descobrir pacotes do Dynamo é explorar o site do [Dynamo Package
 
 Se você quiser ver onde os arquivos dos pacotes estão armazenados, na parte superior da navegação, clique em Dynamo > Preferências > Configurações do pacote > Localizações dos arquivos de nós e pacotes. Você poderá encontrar o diretório da pasta raiz atual aqui.
 
-\![](<../../.gitbook/assets/package introduction - installing package folder 08.png>)
+![](<../../.gitbook/assets/package introduction - installing package folder 08.png>)
 
 Por padrão, os pacotes são instalados em uma localização similar a este caminho de pasta: _C:/Usuários/[nome de usuário]/AppData/Roaming/Dynamo/[versão do Dynamo]_.
 
