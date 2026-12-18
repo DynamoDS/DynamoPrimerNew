@@ -4,7 +4,7 @@
 
 Dynamo 2.0 一個是重大版本，某些 API 已變更或移除。影響節點和套件作者其中一項最大的改變是我們改用 JSON 檔案格式。
 
-一般而言，Zero Touch 節點的作者幾乎不需要完成什麼工作，就能在 2.0 中執行他們的套件。
+一般而言，Zero Touch 節點的作者幾乎不需要完成什麼工作，就能在 2.x 中執行他們的套件。
 
 直接從 NodeModel 衍生的使用者介面節點和節點則要付出較多的工作，才能在 2.x 中執行。
 
@@ -14,16 +14,16 @@ Dynamo 2.0 一個是重大版本，某些 API 已變更或移除。影響節點�
 
 ### 一般封裝規則：<a href="#general-packaging-rules" id="general-packaging-rules"></a>
 
-* 請勿將 Dynamo 或 Dynamo Revit .dll 與套件一起封裝。這些 dll 將由 Dynamo 載入。如果您組合的版本與使用者載入的版本不同 _(例如您散發 dynamo core 1.3，但使用者在 dynamo 2.0 上執行套件)_，將會發生神秘的執行階段錯誤。這包括 dll，例如 `DynamoCore.dll`、`DynamoServices.dll`、`DSCodeNodes.dll`、`ProtoGeometry.dll`
-* 如果可以避免，請勿將 `newtonsoft.json.net` 與套件一起封裝並散發。此 dll 也將由 Dynamo 2.x 載入。可能會發生與上述相同的問題。
-* 如果可以避免，請勿將 `CEFSharp` 與套件一起封裝並散發。此 dll 也將由 Dynamo 2.x 載入。可能會發生與上述相同的問題。
-* 如果您需要控制相依性的版本，一般而言請避免與 dynamo 或 revit 共用相依性。
+* 請勿將 Dynamo 或 Dynamo Revit .dll 與套件一起封裝。這些 .dll 將由 Dynamo 載入。如果您組合的版本與使用者載入的版本不同 _(例如您散發 Dynamo Core 1.3，但使用者在 Dynamo 2.0 上執行套件)_，將會發生神秘的執行時期錯誤。這包括 .dll，例如 `DynamoCore.dll`、`DynamoServices.dll`、`DSCoreNodes.dll`、`ProtoGeometry.dll`
+* 如果可以避免，請勿將 `newtonsoft.json.net` 與套件一起封裝並散發。此 .dll 也將由 Dynamo 2.x 載入。可能會發生與上述相同的問題。
+* 如果可以避免，請勿將 `CEFSharp` 與套件一起封裝並散發。此 .dll 也將由 Dynamo 2.x 載入。可能會發生與上述相同的問題。
+* 如果您需要控制相依性的版本，一般而言請避免與 Dynamo 或 Revit 共用相依性。
 
 ### 深度升級：<a href="#upgrading-in-depth" id="upgrading-in-depth"></a>
 
 ### 自訂節點 1.3 -> 2.0 <a href="#custom-nodes-13----20" id="custom-nodes-13----20"></a>
 
-[在 librarie.js 中組織自訂節點](https://github.com/DynamoDS/Dynamo/wiki/Library-2.0-Add-Ons-Organization#customnodes)
+[在 librarie.js 中組織自訂節點](../3_developing_for_dynamo/8-defining-custom-package-organisation-dynamo2.0+.md)
 
 已知問題：
 
@@ -82,7 +82,7 @@ JSON 建構函式與基本建構函式不同，因為它有 `inPorts` 和 `outPo
 
 #### 轉換器：<a href="#converters" id="converters"></a>
 
-**注意**\
+**注意事項**\
  如果您建立自己的 JSON.net 轉換器類別，Dynamo 目前沒有機制可讓您將其插入載入方法和儲存方法，因此即使您使用 `[JsonConverter]` 屬性標記類別，也可能不會使用它 - 您可以改為直接在 setter 或 getter 中呼叫轉換器。_//TODO 需要確認此限制。歡迎提出任何證據。_
 
 在 Dynamo 儲存庫中的[此處](https://github.com/DynamoDS/Dynamo/blob/master/src/Libraries/CoreNodeModels/DynamoConvert.cs#L66)可以找到一個範例，指定將性質轉換為字串的序列化方法。
@@ -119,7 +119,7 @@ JSON 建構函式與基本建構函式不同，因為它有 `inPorts` 和 `outPo
 
 接下來逐步解說將 1.3 使用者介面節點升級到 Dynamo 2.x。
 
-```
+```c#
 using System;
 using System.Collections.Generic;
 using Dynamo.Graph.Nodes;
@@ -174,9 +174,9 @@ namespace CustomNodeModel.CustomNodeModel
 }
 ```
 
-我們只需對此 `nodeModel` 類別加入一個 jsonConstructor 處理埠的載入，就能在 2.0 中正確載入和儲存。我們只是在基本建構函式上傳入埠，此實作為空的。
+我們只需對此 `nodeModel` 類別加入一個 JSON 建構函式處理埠的載入，就能在 2.0 中正確載入和儲存。我們只是在基本建構函式上傳入埠，此實作為空的。
 
-```
+```c#
 [JsonConstructor]
 protected GridNodeModel(IEnumerable<PortModel> Inports, IEnumerable<PortModel> Outports ) :
 base(Inports,Outports)
@@ -185,19 +185,19 @@ base(Inports,Outports)
 }
 ```
 
-注意：請勿在 JsonConstructor 中呼叫 `RegisterPorts()` 或其某些變體 - 這會在您的節點類別上使用輸入和輸出參數屬性來建構新的埠！**我們不想要這個結果**，因為我們要使用傳入建構函式的已載入埠。
+注意事項：請勿在 JSON 建構函式中呼叫 `RegisterPorts()` 或其某些變體 - 這會在您的節點類別上使用輸入和輸出參數屬性來建構新的埠！**我們不想要這個結果**，因為我們要使用傳入建構函式的已載入埠。
 
-```
+```c#
 [InPortNames("xCount", "yCount")]
 [InPortTypes("double", "double")]
 ```
 
-此範例加入負載很低的 JSON 建構函式。但如果我們需要執行一些更複雜的建構邏輯，例如設定一些接聽程式以在建構函式內處理事件，該怎麼辦。下一個範例是從\
- [DynamoSamples 儲存庫](https://github.com/DynamoDS/DynamoSamples)取得，在本文件上方的 。`JsonConstructors Section` 有連結。
+此範例加入負載很低的 JSON 建構函式。但如果我們需要執行一些更複雜的建構邏輯，例如設定一些接聽程式以在建構函式內處理事件，該怎麼辦。下一個範例是從
+[DynamoSamples 儲存庫](https://github.com/DynamoDS/DynamoSamples)取得，在本文件上方的 `JsonConstructors Section` 有連結。
 
 以下是使用者介面節點更複雜的建構函式：
 
-```
+```c#
  public ButtonCustomNodeModel()
         {
             // When you create a UI node, you need to do the
@@ -221,25 +221,25 @@ base(Inports,Outports)
             // The arugment lacing is the way in which Dynamo handles
             // inputs of lists. If you don't want your node to
             // support argument lacing, you can set this to LacingStrategy.Disabled.
-            ArgumentLacing = LacingStrategy.Disabled;
+            this.ArgumentLacing = LacingStrategy.Disabled;
 
             // We create a DelegateCommand object which will be 
             // bound to our button in our custom UI. Clicking the button 
             // will call the ShowMessage method.
-            ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
+            var ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
 
             // Setting our property here will trigger a 
             // property change notification and the UI 
             // will be updated to reflect the new value.
-            ButtonText = defaultButtonText;
-            WindowText = defaultWindowText;
+            this.ButtonText = defaultButtonText;
+            this.WindowText = defaultWindowText;
         }
 ```
 
 當我們加入 JSON 建構函式以從檔案載入此節點時，必須重新建立其中的某些邏輯，但請注意，我們不包括建立埠、設定交織或設定性質預設值的程式碼，這些程式碼可從檔案載入。
 
-```
-        // This constructor is called when opening a Json graph.
+```c#
+        // This constructor is called when opening a JSON graph.
 
         [JsonConstructor]
         ButtonCustomNodeModel(IEnumerable<PortModel> inPorts, IEnumerable<PortModel> outPorts) : base(inPorts, outPorts)

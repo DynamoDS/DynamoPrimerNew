@@ -75,7 +75,7 @@
  
 #### 方法
 
-`-o`：您可以用無頭模式開啟 Dynamo 指向將執行圖表的 .dyn。
+`-o`：您可以用無圖形介面模式開啟 Dynamo 指向將執行圖表的 .dyn。
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"`
 

@@ -30,13 +30,13 @@ Dynamo 的開發選項主要分為兩個類別：_為_ Dynamo，以及 _在_ Dyn
 
 雖然這些程序都在視覺程式設計工作區中，相對而言也簡單易懂，但它們都是自訂 Dynamo 的可行選項。Primer 廣泛涵蓋這些內容，並在[指令碼撰寫策略](../../9_best_practices/2-scripting-strategies.md)一章中提供撰寫指令碼的秘訣和最佳實踐。
 
-*   Code Block 可在視覺程式設計環境中顯示 DesignScript，提供靈活的文字腳本和節點工作流程。Code Block 中的函數可被工作區中的任何內容呼叫。
+*   「程式碼區塊」可在視覺程式設計環境中顯示 DesignScript，提供靈活的文字腳本和節點工作流程。程式碼區塊中的函數可被工作區中的任何內容呼叫。
 
     > 下載 Code Block 範例 (按一下右鍵後另存)，或在 [Primer](https://primer.dynamobim.org/07_Code-Block/7-1_what-is-a-code-block.html) 中查看詳細的逐步解說。
 *   「自訂節點」是節點集合 (甚至整個圖表) 的容器。是收集常用常式並與社群分享的有效方式。
 
     > 下載自訂節點範例 (按一下右鍵後另存)，或在 [Primer](https://primer.dynamobim.org/10_Custom-Nodes/10-1_Introduction.html) 中查看詳細的逐步解說。
-*   「Python 節點」是視覺程式設計工作區中的腳本撰寫介面，與 Code Block 類似。Autodesk.DesignScript 資源庫使用與 DesignScript 類似的點標記法。
+*   「Python 節點」是視覺程式設計工作區中的腳本撰寫介面，與程式碼區塊類似。Autodesk.DesignScript 資源庫使用與 DesignScript 類似的點標記法。
 
     > 下載 Python 節點範例 (按一下右鍵後另存)，或在 [Primer](https://primer.dynamobim.org/10_Custom-Nodes/10-4_Python.html) 中查看詳細的逐步解說。
 
@@ -50,7 +50,7 @@ Dynamo 的開發選項主要分為兩個類別：_為_ Dynamo，以及 _在_ Dyn
 
 Dynamo 的開發選項已設計為可解決自訂需求的複雜性。無論目標是以 Python 撰寫遞迴指令碼，還是建置一個完全自訂的節點使用者介面，都有一些選項可實作只包含啟動和執行所需的程式碼。
 
-**Dynamo 中的 Code Block、Python 節點和自訂節點**
+**Dynamo 中的程式碼區塊、Python 節點和自訂節點**
 
 這些是在 Dynamo 視覺程式設計環境中撰寫程式碼的簡單選項。Dynamo 視覺程式設計工作區可讓您存取 Python、DesignScript，並且能在自訂節點內包含多個節點。
 
@@ -60,7 +60,7 @@ Dynamo 的開發選項已設計為可解決自訂需求的複雜性。無論目�
 
 * 開始撰寫 Python 或 DesignScript，幾乎不用進行設定。
 * 將 Python 資源庫匯入 Dynamo。
-* 將 Code Block、Python 節點和自訂節點做為套件的一部分與 Dynamo 社群分享。
+* 將程式碼區塊、Python 節點和自訂節點做為套件的一部分與 Dynamo 社群分享。
 
 **Zero-Touch 節點**
 

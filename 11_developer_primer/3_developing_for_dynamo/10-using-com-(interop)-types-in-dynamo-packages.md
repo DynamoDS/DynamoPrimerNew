@@ -10,7 +10,7 @@
 
 這篇文章仔細描述了這個問題：
 
-* [https://learn.microsoft.com/zh-tw/dotnet/framework/interop/type-equivalence-and-embedded-interop-types](https://learn.microsoft.com/zh-tw/dotnet/framework/interop/type-equivalence-and-embedded-interop-types)
+* [https://learn.microsoft.com/en-us/dotnet/framework/interop/type-equivalence-and-embedded-interop-types](https://learn.microsoft.com/zh-tw/dotnet/framework/interop/type-equivalence-and-embedded-interop-types)
 
 ## Dynamo 如何管理類型對等項
 
@@ -18,11 +18,11 @@ Dynamo 將類型對等項委派給 .NET (dotnet) 執行階段。例如，來自�
 
 ## 如何避免嵌入式互通性類型之間發生衝突
 
-一些套件已使用嵌入式互通性類型建立 (例如 CivilConnection)。載入 2 個包含不是對等項的嵌入式互通性組合的套件 ([這裡](https://learn.microsoft.com/zh-tw/dotnet/framework/interop/type-equivalence-and-embedded-interop-types)定義不同版本) 將導致 `package load error`。因此，我們建議套件作者對互通性類型使用動態繫結 (也稱為後期繫結) ([這裡](https://blogs.iis.net/samng/the-pain-of-deploying-primary-interop-assemblies)也介紹了解決方法)。
+一些套件已使用嵌入式互通性類型建立 (例如 CivilConnection)。載入 2 個包含不是對等項的嵌入式互通性組合的套件 ([這裡](https://learn.microsoft.com/en-us/dotnet/framework/interop/type-equivalence-and-embedded-interop-types)定義不同版本) 將導致 `package load error`。因此，我們建議套件作者對互通性類型使用動態繫結 (也稱為後期繫結) ([這裡](https://blogs.iis.net/samng/the-pain-of-deploying-primary-interop-assemblies)也介紹了解決方法)。
 
 您可使用此範例：
 
-```
+```c#
 public class Application
     {
         string m_sProdID = "SomeNamespace.Application";
@@ -44,5 +44,4 @@ public class Application
             {}
         }
     }
-}
 ```

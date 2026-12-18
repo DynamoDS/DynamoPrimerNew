@@ -299,7 +299,7 @@ namespace CustomNodeModel.CustomNodeModel
 
 > 1. 在 `CustomNodeModel` 上按一下右鍵，然後選取「`Add > New Item`」
 > 2. 選取「`Web`」
-> 3. 選取「`JSON File`」
+> 3. 選取 `JSON File`
 > 4. 將檔案命名為 `pkg.json`
 > 5. 按一下「`Add`」
 

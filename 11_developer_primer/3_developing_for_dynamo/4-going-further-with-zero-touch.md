@@ -180,7 +180,7 @@ Dynamo 沒有 `new` 關鍵字，因此需要使用靜態建構方法建構物件
 * 除非另有要求，否則將建構函式設為內部的 `internal ZeroTouchEssentials()`
 * 使用靜態方法建構物件，例如 `public static ZeroTouchEssentials ByTwoDoubles(a, b)`
 
-> 注意：Dynamo 使用「By」字首指出靜態方法是建構函式，雖然這是選擇性的，但使用「By」可協助您的資源庫更符合既有的 Dynamo 型式。
+> 注意事項：Dynamo 使用「By」字首指出靜態方法是建構函式，雖然這是選擇性的，但使用「By」可協助您的資源庫更符合既有的 Dynamo 型式。
 
 ```c#
 namespace ZeroTouchEssentials
@@ -219,7 +219,7 @@ Dynamo 資源庫可以使用原生 Dynamo 幾何圖形類型做為輸入，並�
 * 在專案中的 C# 檔案頂端包括 `using Autodesk.DesignScript.Geometry;` 參考「ProtoGeometry.dll」，並將 ZeroTouchLibrary NuGet 套件加入專案。
 * **重要事項：** 管理未從函數傳回的幾何圖形資源，請參閱下方的〈**Dispose/using 陳述式**〉一節。
 
-> 注意：Dynamo 幾何圖形物件的使用方式與任何其他傳入函數的物件相同。
+> 注意事項：Dynamo 幾何圖形物件的使用方式與任何其他傳入函數的物件相同。
 
 ```c#
 using Autodesk.DesignScript.Geometry;
@@ -288,7 +288,7 @@ namespace ZeroTouchEssentials
 ![移轉檔案](../../.gitbook/assets/vs-migrations-file.jpg)
 
 > 1. 按一下右鍵，然後選取「`Add > New Item`」
-> 2. 選擇「`XML File`」
+> 2. 選擇 `XML File`
 > 3. 對於此專案，我們將移轉檔案命名為 `ZeroTouchEssentials.Migrations.xml`
 
 此範例程式碼告訴 Dynamo，任何名為 `GetClosestPoint` 的節點現在都命名為 `ClosestPointTo`。

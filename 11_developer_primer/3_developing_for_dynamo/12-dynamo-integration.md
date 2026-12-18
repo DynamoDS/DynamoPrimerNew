@@ -6,11 +6,11 @@
 
 內容：
 
-* [本簡介](13-dynamo-integration.md#dynamo-integration) 重點概述本指南涵蓋的內容，以及關於 Dynamo 的所有內容。
-* [Dynamo 自訂進入點](13-dynamo-integration.md#dynamo-custom-entry-point) 如何建立 DynamoModel 以及如何開始。
-* [元素繫結和追蹤](13-dynamo-integration.md#element-binding-and-trace) 使用 Dynamo 的追蹤機制，將圖表中的節點繫結至主體中的結果。
-* [Dynamo Revit Selection 節點](13-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they) 如何實作節點，讓使用者選取主體中的物件或資料，並將其作為輸入傳入 Dynamo 圖表。
-* [Dynamo 內建套件概述](13-dynamo-integration.md#dynamo-built-in-packages-overview) 什麼是 Dynamo 標準資源庫，以及如何使用底層機制透過整合方式遞送套件。
+* [本簡介](12-dynamo-integration.md#dynamo-integration) 重點概述本指南涵蓋的內容，以及關於 Dynamo 的所有內容。
+* [Dynamo 自訂進入點](12-dynamo-integration.md#dynamo-custom-entry-point) 如何建立 DynamoModel 以及如何開始。
+* [元素繫結和追蹤](12-dynamo-integration.md#element-binding-and-trace) 使用 Dynamo 的追蹤機制，將圖表中的節點繫結至主體中的結果。
+* [Dynamo Revit Selection 節點](12-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they) 如何實作節點，讓使用者選取主體中的物件或資料，並將其作為輸入傳入 Dynamo 圖表。
+* [Dynamo 內建套件概述](12-dynamo-integration.md#dynamo-built-in-packages-overview) 什麼是 Dynamo 標準資源庫，以及如何使用底層機制透過整合方式遞送套件。
 
 **一些用語：**
 
@@ -26,7 +26,7 @@
 
 建構 `DynamoModel` 時，會使用規劃物件來設定上面的一般參數。
 
-本文件中的範例取材自 DynamoRevit 實作，Revit 在此整合中主控 `DynamoModel` 作為增益集。(適用於 Revit 的外掛程式架構)。載入此增益集時，它會啟動一個 `DynamoModel`，然後使用 `DynamoView` 和 `DynamoViewModel` 向使用者顯示。
+本文件中的範例取材自 DynamoRevit 實作，Revit 在此整合中主控 `DynamoModel` 作為增益集。載入此增益集時，它會啟動一個 `DynamoModel`，然後使用 `DynamoView` 和 `DynamoViewModel` 向使用者顯示。
 
 Dynamo 是一種 C# .NET 專案，若要在應用程式的程序中使用它，您必須能夠主控和執行 .NET 程式碼。
 
@@ -38,15 +38,15 @@ DynamoCore 是一個跨平台的計算引擎和核心模型集合，可使用 .N
 
 ### 從主體預先載入共用的 Dynamo Dll。
 
-D4R 中的清單目前只包含 `Revit\SDA\bin\ICSharpCode.AvalonEdit.dll.` 這樣做是為了避免 Dynamo 與 Revit 之間的資源庫版本發生衝突。例如，當 `AvalonEdit` 發生衝突時，Code Block 的功能可能會被完全破壞。此問題已在 Dynamo 1.1.x 的 [https://github.com/DynamoDS/Dynamo/issues/7130](https://github.com/DynamoDS/Dynamo/issues/7130) 中回報，也可手動重現。如果整合者發現主體函數和 Dynamo 之間發生資源庫衝突，建議首先執行此作業。有時必須執行此作業，來阻止其他外掛程式或主體應用程式本身載入與共用相依性不相容的版本。更好的解決方式是讓版本一致來解決版本衝突 - 或者如果可能，在主體的 app.config 中使用 .net 繫結重新導向。
+D4R 中的清單目前只包含 `Revit\SDA\bin\ICSharpCode.AvalonEdit.dll.` 這樣做是為了避免 Dynamo 與 Revit 之間的資源庫版本發生衝突。例如，當 `AvalonEdit` 發生衝突時，Code Block 的功能可能會被完全破壞。此問題已在 Dynamo 1.1.x 的 [https://github.com/DynamoDS/Dynamo/issues/7130](https://github.com/DynamoDS/Dynamo/issues/7130) 中回報，也可手動重現。如果整合者發現主體函數和 Dynamo 之間發生資源庫衝突，建議首先執行此作業。有時必須執行此作業，來阻止其他外掛程式或主體應用程式本身載入與共用相依性不相容的版本。更好的解決方式是讓版本一致來解決版本衝突，或者如果可能，在主體的 app.config 中使用 .net 繫結重新導向。
 
 ### 載入 ASM
 
 #### 什麼是 ASM 和 LibG
 
-ASM 是建置 Dynamo 的基礎 ADSK 幾何圖形資源庫。
+ASM 是建置 Dynamo 幾何圖形資源庫的基礎 ADSK 幾何圖形資源庫。
 
-LibG 是包裝 ASM 幾何圖形核心的 .Net 人性化包裝函式。libG 與 ASM 共用其版本控制配置 - 它使用與 ASM 相同的主要和次要版本號碼，來指出它是特定 ASM 版本的對應包裝函式。如果給定 ASM 版本，對應的 libG 版本應該相同。在大多數情況下，LibG 應該可以搭配特定主要版本的所有 ASM 版本運作。例如 LibG 223，應該能夠載入任何 ASM 223 版本。
+LibG 是包裝 ASM 幾何圖形核心的 .Net 人性化包裝函式。libG 與 ASM 共用其版本控制配置 - 它使用與 ASM 相同的主要和次要版本號碼，來指出它是特定 ASM 版本的對應包裝函式。如果給定 ASM 版本，對應的 libG 版本應該相同。在大多數情況下，LibG 應該可以搭配特定主要版本的所有 ASM 版本運作。例如，LibG 223 應該能夠載入任何 ASM 223 版本。
 
 #### Dynamo Sandbox 載入 ASM
 
@@ -58,11 +58,9 @@ private static readonly List<string> ProductsWithASM = new List<string>()
  { "Revit", "Civil", "Robot Structural Analysis", "FormIt" }; 
 ```
 
-Dynamo 會搜尋 Windows 登錄，尋找此清單中的 Autodesk 產品是否已安裝在使用者的電腦上 (如果已安裝其中任何一個)，接著會搜尋 ASM 二進位檔，取得版本並尋找 Dynamo 中對應的 libG 版本。
+Dynamo 將搜尋 Windows 登錄，尋找此清單中的 Autodesk 產品是否已安裝在使用者的電腦上。如果已安裝其中任何一個，接著會搜尋 ASM 二進位檔，取得版本並尋找 Dynamo 中對應的 libG 版本。
 
-找到 ASM 版本後，以下 ShapeManager API 將挑選要載入的對應 libG 預載程式位置。如果有確切符合的版本，則會使用該版本，否則會載入最接近的較低版次，但主要版本相同的 libG。
-
-例如，如果 Dynamo 與有較新版 ASM 建置版本 225.3.0 的 Revit 開發建置版本整合，Dynamo 會嘗試使用 libG 225.3.0 (如果有)，否則會嘗試使用小於其首選的最接近主要版本，即 225.0.0。
+找到 ASM 版本後，以下 ShapeManager API 將挑選要載入的對應 libG 預載程式位置。如果有確切符合的版本，則會使用該版本，否則會載入最接近的較低版次，但主要版本相同的 libG。例如，如果 Dynamo 與有較新版 ASM 建置版本 225.3.0 的 Revit 開發建置版本整合，Dynamo 會嘗試使用 libG 225.3.0 (如果有)。否則會嘗試使用小於其首選的最接近主要版本，即 225.0.0。
 
 `public static string GetLibGPreloaderLocation(Version asmVersion, string dynRootFolder)`
 
@@ -70,7 +68,7 @@ Dynamo 會搜尋 Windows 登錄，尋找此清單中的 Autodesk 產品是否已
 
 Revit 是 ASM 產品搜尋清單中的第一個項目，這表示預設情況下，`DynamoSandbox.exe` 會先嘗試從 Revit 載入 ASM，我們仍需要確保整合的 D4R 工作階段作業會從目前 Revit 主體載入 ASM：例如，如果使用者電腦同時有 R2018 和 R2020，則從 R2020 啟動 D4R 時，D4R 應使用 R2020 的 ASM 225，而不是 R2018 的 ASM 223。整合者需要實作類似下列內容的呼叫，以強制載入其指定的版本。
 
-```
+```c#
 internal static Version PreloadAsmFromRevit() 
 
 { 
@@ -116,33 +114,33 @@ internal static Version PreloadAsmFromRevit()
 
 預設偏好設定路徑由 `PathManager.PreferenceFilePath` (例如 `"AppData\\Roaming\\Dynamo\\Dynamo Revit\\2.5\\DynamoSettings.xml"`) 管理。整合者可以決定是否也要將自訂的偏好設定檔案遞送到需要與路徑管理員一致的位置。以下是序列化的偏好設定性質：
 
-* IsFirstRun // 表示是否是第一次執行此版本的 Dynamo，例如用於判斷是否需要顯示 GA 選擇加入/退出訊息。也會用於判斷在啟動新的 Dynamo 版本時，是否需要移轉舊式 Dynamo 偏好設定，讓使用者獲得一致的體驗
-* IsUsageReportingApproved // 指出使用情況報告是否已核准
-* IsAnalyticsReportingApproved // 指出分析報告是否已核准
+* IsFirstRun // 表示是否是第一次執行此版本的 Dynamo，例如用於判斷是否需要顯示 GA 選擇加入/退出訊息。也會用於判斷在啟動新的 Dynamo 版本時，是否需要移轉舊式 Dynamo 偏好設定，讓使用者獲得一致的體驗。
+* IsUsageReportingApproved // 指出使用情況報告是否已核准。
+* IsAnalyticsReportingApproved // 指出分析報告是否已核准。
 * LibraryWidth // Dynamo 左側資源庫面板的寬度。
-* ConsoleHeight // 主控台顯示的高度
-* ShowPreviewBubbles // 指出是否應顯示預覽標示圈
-* ShowConnector // 指出是否顯示連接器
-* ConnectorType // 指出連接器類型：Bezier 或 Polyline (聚合線)
-* BackgroundPreviews // 指出指定背景預覽的作用中狀態
+* ConsoleHeight // 主控台顯示的高度。
+* ShowPreviewBubbles // 指出是否應顯示預覽標示圈。
+* ShowConnector // 指出是否顯示連接器。
+* ConnectorType // 指出連接器類型：Bezier 或 Polyline (聚合線)。
+* BackgroundPreviews // 指出指定背景預覽的作用中狀態。
 * RenderPrecision // 彩現精確度等級 - 越低表示會產生三角形數越少的網格。越高表示會在背景預覽中產生越平滑的幾何圖形。128 對於預覽幾何圖形是一個很適合可靠的數字。
-* ShowEdges // 指出是否將彩現曲面和實體邊
-* ShowDetailedLayout // 未使用
-* WindowX、WindowY // Dynamo 視窗的最後 X、Y 座標
-* WindowW、WindowH // Dynamo 視窗的最後寬度、高度
-* UseHardwareAcceleration // Dynamo 是否應使用硬體加速 (如果支援)
+* ShowEdges // 指出是否將彩現曲面和實體邊。
+* ShowDetailedLayout // 未使用。
+* WindowX、WindowY // Dynamo 視窗的最後 X、Y 座標。
+* WindowW、WindowH // Dynamo 視窗的最後寬度、高度。
+* UseHardwareAcceleration // Dynamo 是否應使用硬體加速 (如果支援)。
 * NumberFormat // 用於在預覽標示圈 toString() 中顯示數字的小數精確度。
-* MaxNumRecentFiles // 要儲存的最近檔案路徑最大數目
-* RecentFiles // 最近開啟的檔案路徑清單，修改此設定會直接影響 Dynamo 開始頁面中的最近使用檔案清單
-* BackupFiles // 備份檔案路徑清單
+* MaxNumRecentFiles // 要儲存的最近檔案路徑最大數目。
+* RecentFiles // 最近開啟的檔案路徑清單。修改此項目會直接影響 Dynamo 首頁上最近使用的檔案清單。
+* BackupFiles // 備份檔案路徑清單。
 * CustomPackageFolders // 包含 zero-touch 二進位檔和目錄路徑的資料夾清單，系統會掃描這些資料夾中是否有套件和自訂節點。
 * PackageDirectoriesToUninstall // Package Manager 用來判斷哪些套件被標記為刪除的套件清單。在 Dynamo 啟動期間會刪除這些路徑 (如果可以)。
 * PythonTemplateFilePath // 建立新的 PythonScript 節點時用作起始樣板的 Python (.py) 檔案路徑 - 可用來設定自訂 Python 樣板以進行整合。
-* BackupInterval // 指出自動儲存圖表的時間長度 (以毫秒為單位)
-* BackupFilesCount // 指出要進行的備份數量
-* PackageDownloadTouAccepted // 指出使用者是否已接受使用條款從 Package Manager 下載套件
-* OpenFileInManualExecutionMode // 指出「開啟檔案」對話方塊中「以手動模式開啟」勾選方塊的預設狀態
-* NamespacesToExcludeFromLibrary // 指出哪些名稱空間 (如果有) 不應顯示在 Dynamo 節點資源庫中。字串格式："[資源庫名稱]:[完整名稱空間]"
+* BackupInterval // 指出自動儲存圖表的時間長度 (以毫秒為單位)。
+* BackupFilesCount // 指出要進行的備份數量。
+* PackageDownloadTouAccepted // 指出使用者是否已接受使用條款從 Package Manager 下載套件。
+* OpenFileInManualExecutionMode // 指出「開啟檔案」對話方塊中「以手動模式開啟」勾選方塊的預設狀態。
+* NamespacesToExcludeFromLibrary // 指出哪些名稱空間 (如果有) 不應顯示在 Dynamo 節點資源庫中。字串格式："[資源庫名稱]:[完整名稱空間]"。
 
 序列化偏好設定的範例：
 
@@ -246,9 +244,9 @@ internal static Version PreloadAsmFromRevit()
 </PreferenceSettings> 
 ```
 
-* Extensions // 實作 IExtension 的延伸清單，如果為空值，Dynamo 將從預設路徑 (Dynamo 資料夾下的 `extensions` 資料夾) 載入延伸
+* Extensions // 實作 IExtension 的延伸清單。如果為空值，Dynamo 將從預設路徑 (Dynamo 資料夾下的 `extensions` 資料夾) 載入延伸。
 * IsHeadless // 指出 Dynamo 是否在沒有 UI 的情況下啟動，供分析之用。
-* UpdateManager // 整合者的 UpdateManager 實作，請參閱上面的描述
+* UpdateManager // 整合者的 UpdateManager 實作，請參閱上面的描述。
 * ProcessMode // 相當於 TaskProcessMode，如果在測試模式下為 Synchronous (同步)，否則為 Asynchronous (非同步) - 這會控制排程器的行為。單一執行緒的環境也可能將此設定為同步。
 
 使用目標 StartConfiguration 啟動 `DynamoModel`
@@ -299,15 +297,15 @@ _追蹤_ 是 Dynamo 核心中的一種機制，能夠將資料序列化至 .dyn 
 #### 詞彙：
 
 * 追蹤機制：
-  * 在 Dynamo 中實作元素繫結
-  * 追蹤機制可用於確保物件重新繫結到它們建立的幾何圖形
-  * Callsite 和追蹤機制會處理提供永久的 GUID，節點實作程式可使用此 GUID 重新連結
+  * 在 Dynamo 中實作元素繫結。
+  * 追蹤機制可用於確保物件重新繫結到它們建立的幾何圖形。
+  * Callsite 和追蹤機制會處理提供永久的 GUID，節點實作程式可使用此 GUID 重新連結。
 * Callsite
   * 可執行檔包含多個 Callsite。這些 Callsite 用於將執行作業分派到需要分派的各個位置：
-    * C# 資源庫
-    * 內建方法
-    * DesignScript 函數
-    * 自訂節點 (DS 函數)
+    * C# 資源庫。
+    * 內建方法。
+    * DesignScript 函數。
+    * 自訂節點 (DS 函數)。
 * TraceSerializer
   * 將資料的序列化和還原序列化處理到追蹤中。此機制按照一個多步驟程序處理追蹤資料：
     * 儲存圖表 (序列化) 時，特定節點產生的資料會轉換為結構化 JSON 字串。此序列化資料使用 gzip 進行壓縮以減少檔案大小，然後使用 Base64 編碼確保安全儲存。產生的安全字串會嵌入 .dyn 檔案的 bindings 區段。
@@ -377,7 +375,7 @@ _追蹤_ 是 Dynamo 核心中的一種機制，能夠將資料序列化至 .dyn 
 
 ***
 
-![建立牆](../images/creates_walls.png)
+![建立牆](../../.gitbook/assets/creates_walls.png)
 
 #### 元素繫結與追蹤的比較
 
@@ -403,7 +401,7 @@ public static void SetTraceData(string key, string value)
 ///Set the data bound to a particular key
 ```
 
-您可以在以下範例中看到這些內容
+您可以在以下範例中看到這些內容。
 
 若要與 Dynamo 從既有檔案載入或正在產生的追蹤資料進行互動，您可以查看：
 
@@ -420,7 +418,7 @@ public static void SetTraceData(string key, string value)
 
 ***
 
-[DynamoSamples 儲存庫](https://github.com/DynamoDS/DynamoSamples/blob/master/src/SampleLibraryZeroTouch/Examples/TraceExample.cs)中提供一個直接使用追蹤的 Dynamo 節點範例
+[DynamoSamples 儲存庫](https://github.com/DynamoDS/DynamoSamples/blob/master/src/SampleLibraryZeroTouch/Examples/TraceExample.cs)中提供一個直接使用追蹤的 Dynamo 節點範例。
 
 該處的類別摘要解釋追蹤的相關要點：
 
@@ -466,15 +464,15 @@ TraceableId 類別是針對我們希望儲存到追蹤中的每個 `TraceExample
 
 連續兩次執行建立單一 `TraceExampleItem` 的圖表，流程會像這樣：
 
-![第一次呼叫](../images/Trace-first-call.png)
+![第一次呼叫](../../.gitbook/assets/Trace-first-call.png)
 
-![第二次呼叫](../images/Trace-second-call.png)
+![第二次呼叫](../../.gitbook/assets/Trace-second-call.png)
 
 下一個範例以更真實的 DynamoRevit 節點使用案例說明相同的想法。
 
 #### 追蹤圖
 
-![追蹤步驟](../images/trace_diagram.png) ![追蹤流程](../images/trace_alt_diagram.png)
+![追蹤步驟](../../.gitbook/assets/trace_diagram.png) ![追蹤流程](../../.gitbook/assets/trace_alt_diagram.png)
 
 #### 注意事項：
 
@@ -560,7 +558,7 @@ TraceableId 類別是針對我們希望儲存到追蹤中的每個 `TraceExample
 
 * 在 Dynamo 3.0 之前的版本中儲存的追蹤物件使用 SOAP 儲存，因此在較新版本中不支援。先前儲存的元素繫結資料將會忽略，並在 Dynamo 3.0 及更高版本中顯示以下訊息。下次執行並儲存工作區時，將儲存元素繫結資料。
 
-![元素繫結相容性](../images/element_binding_compatibility_message.jpg)
+![元素繫結相容性](../../.gitbook/assets/element_binding_compatibility_message.jpg)
 
 #### ElementBinding 預設應該開啟嗎？
 
@@ -574,13 +572,14 @@ TraceableId 類別是針對我們希望儲存到追蹤中的每個 `TraceExample
 
 DynamoRevit 中有多個 `Selection` 節點。我們可以將這些節點至少分為兩組：
 
-![Revit Selection 節點](../images/revitSelectionNodes.png)
+![Revit Selection 節點](../../.gitbook/assets/revitSelectionNodes.png)
 
 1.  使用者點選 UI：
 
     此品類中的範例 `DynamoRevit` 節點是 `SelectModelElement`、`SelectElementFace`
 
-    這些節點可讓使用者切換到 Revit UI 環境，然後選取一個元素或一組元素，程式會擷取這些元素的 ID，然後執行某個轉換函數，可以是建立包裝函式，或是從元素擷取並轉換幾何圖形。執行的轉換取決於使用者選擇的節點類型。
+    這些節點可讓使用者切換到 Revit UI 環境，然後選取一個元素或一組元素。程式會擷取這些元素的 ID，然後執行某個轉換函數，可以是建立包裝函式，或是從元素擷取並轉換幾何圖形。執行的轉換取決於使用者選擇的節點類型。
+
 2.  文件查詢：
 
     此品類中的範例節點是 `AllElementsOfClass`、`AllElementsOfCategory`
@@ -602,7 +601,7 @@ DynamoRevit 中有多個 `Selection` 節點。我們可以將這些節點至少�
 
 D4C 中的工作流程與上述針對 Revit 的描述非常類似，以下是 D4C 中兩組典型的 Selection 節點：
 
-![Civil 3D Selection 節點](../images/civilSelectionNodes.png)
+![Civil 3D Selection 節點](../../.gitbook/assets/civilSelectionNodes.png)
 
 ### 問題：
 
@@ -613,9 +612,9 @@ D4C 中的工作流程與上述針對 Revit 的描述非常類似，以下是 D4
 
 ### 資料流程圖
 
-![選取流程](../images/selectModelElement.png)
+![選取流程](../../.gitbook/assets/selectModelElement.png)
 
-![選取流程 2](../images/selectElementFace.png)
+![選取流程 2](../../.gitbook/assets/selectElementFace.png)
 
 ### 技術實作：(參考上圖)：
 
@@ -624,7 +623,7 @@ D4C 中的工作流程與上述針對 Revit 的描述非常類似，以下是 D4
 * 實作 `BuildOutputAST` 方法：此方法在節點要執行時需要傳回一個 AST，這會在將來某個時間點執行。如果是 Selection 節點，它應該會從元素 ID 傳回元素或幾何圖形。[https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280](https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280)
 * 實作 `BuildOutputAST` 是實作 `NodeModel` / UI 節點最困難的一個部分。最好將盡可能多的邏輯放入 C# 函數中，並簡單地將 AST 函數呼叫節點嵌入到 AST 中。請注意，這裡的 `node` 是抽象語法樹中的 AST 節點，而不是 Dynamo 圖表中的節點。
 
-![選取流程 2](../images/selectionAST.png)
+![選取流程 2](../../.gitbook/assets/selectionAST.png)
 
 * 序列化 -
   *   因為這些是明確的 `NodeModel` 衍生類型 (不是 ZeroTouch)，所以它們還需要實作一個 [JsonConstructor]，在從 .dyn 檔案還原序列化節點期間使用。
@@ -638,9 +637,10 @@ D4C 中的工作流程與上述針對 Revit 的描述非常類似，以下是 D4
 
 * [https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs](https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs)
 * [NodeModel 案例研究 - 自訂使用者介面](5-nodemodel-case-study-custom-ui.md)
-* [針對 Dynamo 2.x 更新您的套件和 Dynamo 資源庫](6-0-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
-* [針對 Dynamo 3.x 更新套件與 Dynamo 資料庫](6-1-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
-* [針對 Dynamo 4.x 更新套件與 Dynamo 資料庫](6-2-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [針對 Dynamo 2.x 更新您的套件和 Dynamo 資源庫](../8_updating_packages\1-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
+* [針對 Dynamo 3.x 更新套件與 Dynamo 資料庫](../8_updating_packages\2-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
+* [針對 Dynamo 4.x 更新套件與 Dynamo 資料庫](../8_updating_packages\3-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [移轉 Dynamo 4.x 的節點圖示](../8_updating_packages\4-migrating-node-icons.md)
 
 #### DynamoRevit：
 

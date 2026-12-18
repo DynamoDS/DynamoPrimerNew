@@ -13,7 +13,7 @@ DynamoRevit 原始碼檔案也託管在 DynamoDS GitHub 上，開發人員可以
 
 為確保能成功建置，我們將複製並建置 Dynamo 和 DynamoRevit 兩個儲存庫在此逐步解說中使用。
 
-_注意：只有當您建置 Dynamo 1.x 和 DynamoRevit 1.x 時，才需要在 DynamoRevit 之前手動建置 Dynamo - 較新版本的 DynamoRevit 儲存庫依賴 NuGet 套件管理員，才能獲得建置所需的 Dynamo 相依性。雖然 DynamoRevit 2.x 的建置版本不需要手動提取 Dynamo，但您在其他位置仍然需要核心 `dlls` 才能真正執行 DynamoRevit `add-in` \- 因此無論如何還是要提取和建置 Dynamo。參閱更多資訊：_ [_使用 Visual Studio 建置儲存庫_](1-build-dynamorevit-from-source.md#building-the-repository-using-Visual-Studio)
+_注意事項：只有當您建置 Dynamo 1.x 和 DynamoRevit 1.x 時，才需要在 DynamoRevit 之前手動建置 Dynamo - 較新版本的 DynamoRevit 儲存庫依賴 NuGet 套件管理員，才能獲得建置所需的 Dynamo 相依性。雖然 DynamoRevit 2.x 的建置版本不需要手動提取 Dynamo，但您在其他位置仍然需要核心 `dlls` 才能真正執行 DynamoRevit `add-in` \- 因此無論如何還是要提取和建置 Dynamo。參閱更多資訊：_ [_使用 Visual Studio 建置儲存庫_](1-build-dynamorevit-from-source.md#building-the-repository-using-Visual-Studio)
 
 ### 在 GitHub 上找出 DynamoRevit 儲存庫 <a href="#locating-the-dynamorevit-repository-on-github" id="locating-the-dynamorevit-repository-on-github"></a>
 
