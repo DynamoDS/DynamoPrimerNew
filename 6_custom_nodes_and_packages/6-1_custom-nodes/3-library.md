@@ -18,11 +18,11 @@ Pakiety i węzły niestandardowe można publikować w środowisku Dynamo Sandbox
 
 Kontynuujmy pracę z węzłem niestandardowym, który utworzyliśmy w poprzedniej sekcji. Po otwarciu węzła niestandardowego PointsToSurface widać wykres w Edytorze węzłów niestandardowych dodatku Dynamo. Węzeł niestandardowy można również otworzyć, klikając go dwukrotnie w Edytorze wykresu Dynamo.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 01.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 01.jpg>)
 
 Aby opublikować węzeł niestandardowy lokalnie, wystarczy kliknąć prawym przyciskiem myszy obszar rysunku i wybrać opcję _„Opublikuj ten węzeł niestandardowy...”_
 
-\![](<../../.gitbook/assets/publish custom node exercise - 02.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 02.jpg>)
 
 Podaj odpowiednie informacje (podobnie, jak to zrobiono na ilustracji powyżej) i wybierz opcję _„Opublikuj lokalnie”._ Należy zwrócić uwagę, że pole Grupa definiuje element główny dostępny w menu dodatku Dynamo.
 
@@ -30,7 +30,7 @@ Podaj odpowiednie informacje (podobnie, jak to zrobiono na ilustracji powyżej) 
 
 Wybierz folder, w którym będą przechowywane wszystkie węzły niestandardowe publikowane lokalnie. Ten folder będzie sprawdzany przy każdym wczytywaniu dodatku Dynamo, dlatego upewnij się, że jest to folder trwały. Przejdź do tego folderu i wybierz opcję _„Wybierz folder”._ Węzeł Dynamo jest teraz opublikowany lokalnie i będzie dostępny w bibliotece dodatku Dynamo po każdym wczytaniu programu.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 04 (1).jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 04 (1).jpg>)
 
 Aby sprawdzić położenie folderu węzłów niestandardowych, przejdź do obszaru _Dynamo > Preferencje > Ustawienia pakietów > Ścieżki do węzłów i pakietów_
 
@@ -50,8 +50,8 @@ Zmieniliśmy kolejność nazw ścieżek, aby lokalizacją instalacji pakietu by�
 
 Po przejściu do tego folderu lokalnego oryginalny węzeł niestandardowy znajdziemy w folderze _„.dyf”_ — ta nazwa stanowi rozszerzenie pliku węzła niestandardowego dodatku Dynamo (Dynamo Custom Node). Możemy edytować plik w tym folderze, a węzeł zostanie zaktualizowany w interfejsie użytkownika. Możemy także dodać więcej węzłów do głównego folderu _DynamoCustomNode_, a dodatek Dynamo doda je do biblioteki po ponownym uruchomieniu.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 08.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 08.jpg>)
 
 Dodatek Dynamo będzie teraz za każdym razem wczytywany z elementem „PointsToSurface” w grupie „DynamoPrimer” w bibliotece dodatku Dynamo.
 
-\![](<../../.gitbook/assets/publish custom node exercise - 09.jpg>)
+![](<../../.gitbook/assets/publish custom node exercise - 09.jpg>)
