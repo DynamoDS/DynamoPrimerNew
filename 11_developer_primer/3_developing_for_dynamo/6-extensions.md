@@ -6,7 +6,7 @@
 
 DynamoSamples GitHub リポジトリの SampleViewExtension のサンプルに従って、グラフ内のアクティブなノードをリアルタイムで表示する、簡易なモードレス ウィンドウを作成するために必要な手順を説明します。ビュー拡張機能には、ウィンドウの UI を作成し、ビュー モデルに値をバインドする必要があります。
 
-![ビュー拡張機能ウィンドウ](../images/dyn-viewextension.png)
+![ビュー拡張機能ウィンドウ](../../.gitbook/assets/dyn-viewextension.png)
 
 > 1. GitHub リポジトリの SampleViewExtension のサンプルに従って開発された、ビュー拡張機能ウィンドウ。
 
@@ -28,9 +28,9 @@ DynamoSamples リポジトリの場所: [https://github.com/DynamoDS/DynamoSampl
 
 まず、新規の `Class Library` プロジェクトを `SampleViewExtension` という名前で作成します。
 
-![新しいクラス ライブラリを作成する](../images/vs-new-project-viewextension-1.jpg)
+![新しいクラス ライブラリを作成する](../../.gitbook/assets/vs-new-project-viewextension-1.jpg)
 
-![新しいプロジェクトを設定する](../images/vs-new-project-viewextension-2.jpg)
+![新しいプロジェクトを設定する](../../.gitbook/assets/vs-new-project-viewextension-2.jpg)
 
 > 1. `File > New > Project` を選択して新しいプロジェクトを作成します。
 > 2. `Class Library` を選択します。
@@ -39,14 +39,14 @@ DynamoSamples リポジトリの場所: [https://github.com/DynamoDS/DynamoSampl
 
 このプロジェクトでは、2 つのクラスが必要です。1 つのクラスが `IViewExtension` を実装し、別のクラスは `NotificationObject.` `IViewExtension` を実装して、拡張機能がどのように配置、ロード、参照、および破棄するか、すべての情報を含めます。`NotificationObject` は、Dynamo と `IDisposable` での変更に関する通知を提供します。変更が発生すると、それに応じてカウントが更新されます。
 
-![ビュー拡張機能クラス ファイル](../images/vs-viewextension-classes.jpg)
+![ビュー拡張機能クラス ファイル](../../.gitbook/assets/vs-viewextension-classes.jpg)
 
 > 1. `SampleViewExtension.cs` というクラス ファイルは `IViewExtension` を実装します。
 > 2. `SampleWindowViewMode.cs` というクラス ファイルは `NotificationObject` を実装します。
 
 `IViewExtension` を使用するには WpfUILibrary NuGet パッケージが必要です。このパッケージをインストールすると、Core、Services、および ZeroTouchLibrary パッケージが自動的にインストールされます。
 
-![ビュー拡張機能パッケージ](../images/vs-viewextension-packages.jpg)
+![ビュー拡張機能パッケージ](../../.gitbook/assets/vs-viewextension-packages.jpg)
 
 > 1. WpfUILibrary を選択します。
 > 2. `Install` を選択して、従属パッケージをすべてインストールします。
@@ -55,7 +55,7 @@ DynamoSamples リポジトリの場所: [https://github.com/DynamoDS/DynamoSampl
 
 `IViewExtension` クラスから、Dynamo の起動時、拡張機能のロード時、 Dynamo のシャットダウン時に何が起きるかを決定します。`SampleViewExtension.cs` クラス ファイルに、次のコードを追加します。
 
-```
+```c#
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -78,9 +78,8 @@ namespace SampleViewExtension
 
         public void Loaded(ViewLoadedParams p)
         {
-            // Save a reference to your loaded parameters.
-            // You'll need these later when you want to use
-            // the supplied workspaces
+            // Save a reference to your loaded parameters
+            // You'll need these later when you want to use the supplied workspaces
 
             sampleMenuItem = new MenuItem {Header = "Show View Extension Sample Window"};
             sampleMenuItem.Click += (sender, args) =>
@@ -133,7 +132,7 @@ namespace SampleViewExtension
 * `public class SampleViewExtension : IViewExtension` `SampleViewExtension` は `IViewExtension` インタフェースから継承され、メニュー項目の作成に必要なものがすべて提供されます。
 * `sampleMenuItem = new MenuItem { Header = "Show View Extension Sample Window" };` は MenuItem を作成し、`View` メニューに追加します。
 
-![メニュー項目](../images/dyn-menuitem.jpg)
+![メニュー項目](../../.gitbook/assets/dyn-menuitem.jpg)
 
 > 1. メニュー項目
 
@@ -146,7 +145,7 @@ namespace SampleViewExtension
 
 ウィンドウの基本パラメータをいくつか設定することができました。次に、さまざまな Dynamo 関連のイベントに応答するためのロジックを追加し、これらのイベントに基づいて UI を更新するように指示します。次のコードを、`SampleWindowViewModel.cs` クラス ファイルにコピーします。
 
-```
+```c#
 using System;
 using Dynamo.Core;
 using Dynamo.Extensions;
@@ -204,11 +203,11 @@ namespace SampleViewExtension
 }
 ```
 
-このビュー モデル クラスの実装は、`CurrentWorkspaceModel` を確認し、ワークスペースにノードが追加または削除されたときにイベントを発生させます。これにより、データが変更され、更新が必要であることを UI またはバインド要素に通知するプロパティの変更が発生します。`ActiveNodeTypes` ゲッターを呼び出すことで、内部で追加のヘルパー関数 `getNodeTypes()` が呼び出されます。この関数は、キャンバス上のすべてのアクティブなノードを反復処理し、これらのノードの名前を含む文字列を生成します。次にこの文字列を、ポップアウト ウィンドウに表示される .xaml ファイル内のバインドに返します。
+このビュー モデル クラスの実装は、`CurrentWorkspaceModel` を確認し、ワークスペースにノードが追加または削除されたときにイベントを発生させます。これにより、データが変更され、更新が必要であることを UI またはバインド要素に通知するプロパティの変更が発生します。`ActiveNodeTypes` ゲッターを呼び出すことで、内部で追加のヘルパー関数 `getNodeTypes()` が呼び出されます。この関数は、キャンバス上のすべてのアクティブなノードを反復処理し、これらのノードの名前を含む文字列を生成します。次に、この文字列をポップアウト ウィンドウで表示するために、.xaml ファイル内のバインドに返します。
 
-拡張機能のコア ロジックを定義したため、ウィンドウの外観の詳細を `.xaml` ファイルで指定できるようになりました。単に必要なのは、`TextBlock` `Text` にバインドされている `ActiveNodeTypes` プロパティを介して文字列を表示する、簡易なウィンドウです。
+拡張機能のコア ロジックを定義したので、ウィンドウの外観の詳細を `.xaml` ファイルで指定します。単に必要なのは、`TextBlock` `Text` にバインドされている `ActiveNodeTypes` プロパティを介して文字列を表示する、簡易なウィンドウです。
 
-![ウィンドウを追加する](../images/vs-window.jpg)
+![ウィンドウを追加する](../../.gitbook/assets/vs-window.jpg)
 
 > 1. プロジェクトを右クリックして次を選択します: `Add > New Item...`
 > 2. ウィンドウを作成するために変更するユーザ コントロール テンプレートを選択します。
@@ -217,7 +216,7 @@ namespace SampleViewExtension
 
 ウィンドウの `.xaml` コードでは、テキスト ブロックに `SelectedNodesText` をバインドする必要があります。`SampleWindow.xaml` に、次のコードを追加します。
 
-```
+```xml
 <Window x:Class="SampleViewExtension.SampleWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -237,9 +236,9 @@ namespace SampleViewExtension
 
 * `Text="{Binding ActiveNodeTypes}"` は、`SampleWindowViewModel.cs` 内のプロパティ値 `ActiveNodeTypes` に対して、ウィンドウの `TextBlock` `Text` 値をバインドします。
 
-ここで、.xaml C# バッキング ファイル `SampleWindow.xaml.cs` のサンプル ウィンドウを初期化します。`SampleWindow.xaml` に、次のコードを追加します。
+ここで、`.xaml` C# バッキング ファイル `SampleWindow.xaml.cs` 内でサンプル ウィンドウを初期化します。`SampleWindow.xaml` に、次のコードを追加します。
 
-```
+```c#
 using System.Windows;
 
 namespace SampleViewExtension
@@ -259,7 +258,7 @@ namespace SampleViewExtension
 
 ビュー拡張機能は、構築して Dynamo に追加する準備が整いました。Dynamo には、`xml` ファイルが必要です。出力を `.dll` 拡張子として登録するためのファイルです。
 
-![新しい XML を追加する](../images/vs-viewextension-xml.jpg)
+![新しい XML を追加する](../../.gitbook/assets/vs-viewextension-xml.jpg)
 
 > 1. プロジェクトを右クリックして次を選択します: `Add > New Item...`
 > 2. XML ファイルを選択します。
@@ -268,9 +267,9 @@ namespace SampleViewExtension
 
 * ファイル名は、Dynamo 標準に従って拡張アセンブリを参照します。 `"extensionName"_ViewExtensionDefinition.xml`
 
-`xml` ファイルに次のコードを追加して、Dynamo に拡張アセンブリの検索場所を指示します。
+`.xml` ファイルに次のコードを追加して、Dynamo に拡張アセンブリの検索場所を指示します。
 
-```
+```xml
 <ViewExtensionDefinition>
   <AssemblyPath>C:\Users\username\Documents\Visual Studio 2015\Projects\SampleViewExtension\SampleViewExtension\bin\Debug\SampleViewExtension.dll</AssemblyPath>
   <TypeName>SampleViewExtension.SampleViewExtension</TypeName>
@@ -279,9 +278,9 @@ namespace SampleViewExtension
 
 * この例では、アセンブリを既定の Visual Studio プロジェクト フォルダに作成しました。`<AssemblyPath>...</AssemblyPath>` ターゲットをアセンブリの場所に置き換えます。
 
-最後の手順では、`SampleViewExtension_ViewExtensionDefinition.xml` ファイルを Dynamo の Core インストール フォルダ `C:\Program Files\Dynamo\Dynamo Core\1.3\viewExtensions` にある Dynamo のビュー拡張機能フォルダにコピーします。`extensions` と `viewExtensions` には別々のフォルダが存在することに注意が必要です。`xml` ファイルを誤ったフォルダに配置すると、実行時に正しくロードされない可能性があります。
+最後の手順では、`SampleViewExtension_ViewExtensionDefinition.xml` ファイルを Dynamo の Core インストール フォルダ `C:\Program Files\Dynamo\Dynamo Core\1.3\viewExtensions` にある Dynamo のビュー拡張機能フォルダにコピーします。`extensions` と `viewExtensions` には別々のフォルダが存在することに注意が必要です。`.xml` ファイルを誤ったフォルダに配置すると、実行時に正しくロードされない可能性があります。
 
-![拡張機能フォルダにコピーされた XML ファイル](../images/fe-viewextension-xml.jpg)
+![拡張機能フォルダにコピーされた XML ファイル](../../.gitbook/assets/fe-viewextension-xml.jpg)
 
 > 1. Dynamo のビュー拡張機能フォルダにコピーされた `.xml` ファイル
 

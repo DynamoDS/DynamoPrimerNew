@@ -4,7 +4,7 @@
 
 Dynamo 2.0 は主要なリリースであり、いくつかの API が変更または削除されました。中でも、ノードおよびパッケージの作成者に多大な影響をおよぼす変更の 1 つは、ファイル形式が JSON に移行されたことです。
 
-Zero-Touch ノードの作成者が、パッケージを 2.0 で実行するために必要となる作業は、ほとんどないのが一般的です。
+一般的に、Zero Touch ノードの作成者は、パッケージを 2.x で実行させるための作業をほとんど、あるいはまったく行う必要がありません。
 
 UI ノードと、NodeModel から直接派生したノードを 2.x で実行するためには、より多くの作業を必要とします。
 
@@ -14,16 +14,16 @@ UI ノードと、NodeModel から直接派生したノードを 2.x で実行�
 
 ### 一般的なパッケージ化のルール: <a href="#general-packaging-rules" id="general-packaging-rules"></a>
 
-* パッケージに Dynamo または Dynamo Revit の .dll をバンドルしないでください。これらの dll は、Dynamoによってもすでにロードされています。ユーザがロードしているバージョンとは異なるバージョンをバンドルした場合 _(つまり、Dynamo Core 1.3 を配布したが、ユーザが Dynamo 2.0 でパッケージを実行している場合)_、予期しないランタイム エラーが発生します。これには、`DynamoCore.dll`、`DynamoServices.dll`、`DSCodeNodes.dll`、`ProtoGeometry.dll`  などの dll が該当します 。
-* 可能な限り、パッケージに `newtonsoft.json.net` をバンドルして配布しないでください。この dll は、Dynamo 2.x によってもすでにロードされています。先ほどと同じ問題が発生する可能性があります。
-* 可能な限り、パッケージに `CEFSharp` をバンドルして配布しないでください。この dll は、Dynamo 2.x によってもすでにロードされています。先ほどと同じ問題が発生する可能性があります。
-* 一般的に、依存関係のバージョンを制御する必要がある場合は、Dynamo や Revit との依存関係を共有することは避けてください。
+* パッケージに Dynamo または Dynamo Revit の .dll をバンドルしないでください。これらの .dll は、Dynamoによってすでにロードされています。ユーザがロードしているバージョンとは異なるバージョンをバンドルした場合 _(たとえば、Dynamo Core 1.3 を配布したが、ユーザが Dynamo 2.0 でパッケージを実行している場合)_、予期しないランタイム エラーが発生します。これには、`DynamoCore.dll`、`DynamoServices.dll`、`DSCoreNodes.dll`、`ProtoGeometry.dll` などの .dll が該当します。
+* 可能な限り、パッケージに `newtonsoft.json.net` をバンドルして配布しないでください。この .dll は、Dynamo 2.x によってもすでにロードされています。先ほどと同じ問題が発生する可能性があります。
+* 可能な限り、パッケージに `CEFSharp` をバンドルして配布しないでください。この .dll は、Dynamo 2.x によってもすでにロードされています。先ほどと同じ問題が発生する可能性があります。
+* 一般的に、依存関係のバージョンを制御する必要がある場合は、Dynamo や Revit と依存関係を共有することは避けてください。
 
 ### 詳細なアップグレード: <a href="#upgrading-in-depth" id="upgrading-in-depth"></a>
 
 ### カスタム ノード 1.3 > 2.0<a href="#custom-nodes-13----20" id="custom-nodes-13----20"></a>
 
-[librarie.js のカスタム ノードを整理する](https://github.com/DynamoDS/Dynamo/wiki/Library-2.0-Add-Ons-Organization#customnodes)
+[librarie.js のカスタム ノードを整理する](../3_developing_for_dynamo/8-defining-custom-package-organisation-dynamo2.0+.md)
 
 既知の問題:
 
@@ -119,7 +119,7 @@ vs
 
 1.3 UI ノードを Dynamo 2.x にアップグレードする方法について説明します。
 
-```
+```c#
 using System;
 using System.Collections.Generic;
 using Dynamo.Graph.Nodes;
@@ -174,9 +174,9 @@ namespace CustomNodeModel.CustomNodeModel
 }
 ```
 
-この `nodeModel` クラスをロードして 2.0 で正しく保存するためにやるべきことは、ポートのロードを処理する jsonConstructor の追加です。単純にベース コンストラクタのポートを渡すだけであり、この実装は空です。
+この `nodeModel` クラスを 2.0 で正しくロードして保存するためにやるべきことは、ポートのロードを処理する JSON コンストラクタの追加のみです。単純にベース コンストラクタのポートを渡すだけであり、この実装は空です。
 
-```
+```c#
 [JsonConstructor]
 protected GridNodeModel(IEnumerable<PortModel> Inports, IEnumerable<PortModel> Outports ) :
 base(Inports,Outports)
@@ -185,19 +185,19 @@ base(Inports,Outports)
 }
 ```
 
-注: JsonConstructor で `RegisterPorts()` や類似のものを呼び出さないでください。ノード クラスの入力および出力パラメータ属性を使用し、新しいポートを構築します。コンストラクタに渡されたロード済みポートを使用したいため、**これは望ましい結果ではありません。**
+注: JSON コンストラクタで `RegisterPorts()` や類似のものを呼び出さないでください。呼び出すと、ノード クラスの入力および出力パラメータ属性を使用し、新しいポートが構築されてしまいます。コンストラクタに渡されたロード済みポートを使用したいため、**これは望ましい結果ではありません。**
 
-```
+```c#
 [InPortNames("xCount", "yCount")]
 [InPortTypes("double", "double")]
 ```
 
-このサンプルでは、可能な限り最小限のロード JSON コンストラクタを追加しています。しかし、コンストラクタ内でのイベント処理のリスナーを設定するなど、より複雑なコンストラクション ロジックを実行する必要がある場合はどうでしょうか。\
-[DynamoSamples リポジトリ](https://github.com/DynamoDS/DynamoSamples)から取得した次のサンプルは、このドキュメントの `JsonConstructors Section` にリンクされています。
+このサンプルでは、可能な限り最小限のロード JSON コンストラクタを追加しています。しかし、コンストラクタ内でのイベント処理のリスナーを設定するなど、より複雑なコンストラクション ロジックを実行する必要がある場合はどうでしょうか。次のサンプルは、
+[DynamoSamples リポジトリ](https://github.com/DynamoDS/DynamoSamples)から取得したものであり、このサンプルへのリンクは、本ドキュメント内の前述の `JsonConstructors Section` にあります。
 
 以下に、UI ノードの複雑なコンストラクタを示します。
 
-```
+```c#
  public ButtonCustomNodeModel()
         {
             // When you create a UI node, you need to do the
@@ -221,25 +221,25 @@ base(Inports,Outports)
             // The arugment lacing is the way in which Dynamo handles
             // inputs of lists. If you don't want your node to
             // support argument lacing, you can set this to LacingStrategy.Disabled.
-            ArgumentLacing = LacingStrategy.Disabled;
+            this.ArgumentLacing = LacingStrategy.Disabled;
 
             // We create a DelegateCommand object which will be 
             // bound to our button in our custom UI. Clicking the button 
             // will call the ShowMessage method.
-            ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
+            var ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
 
             // Setting our property here will trigger a 
             // property change notification and the UI 
             // will be updated to reflect the new value.
-            ButtonText = defaultButtonText;
-            WindowText = defaultWindowText;
+            this.ButtonText = defaultButtonText;
+            this.WindowText = defaultWindowText;
         }
 ```
 
 ファイルからこのノードをロードするための JSON コンストラクタを追加する場合は、このロジックの一部を再作成する必要があります。ただし、ポートの作成、レーシングの設定、またはファイルからロードできるプロパティの既定値を設定するコードは含んでいないことに注意してください。
 
-```
-        // This constructor is called when opening a Json graph.
+```c#
+        // This constructor is called when opening a JSON graph.
 
         [JsonConstructor]
         ButtonCustomNodeModel(IEnumerable<PortModel> inPorts, IEnumerable<PortModel> outPorts) : base(inPorts, outPorts)

@@ -6,11 +6,11 @@
 
 目次:
 
-* [この概要](13-dynamo-integration.md#dynamo-integration): このガイドの内容と Dynamo の概要について説明します。
-* [Dynamo のカスタム エントリ ポイント](13-dynamo-integration.md#dynamo-custom-entry-point): DynamoModel の作成方法と開始手順について説明します。
-* [要素のバインドとトレース](13-dynamo-integration.md#element-binding-and-trace): Dynamo のトレース メカニズムを使用して、グラフ内のノードをホスト内の結果にバインドします。
-* [Dynamo Revit 選択ノード](13-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they): ホストからオブジェクトまたはデータを選択し、それらを Dynamo グラフへの入力として渡すことができるノードを実装する方法について説明します。
-* [Dynamo 組み込みパッケージの概要](13-dynamo-integration.md#dynamo-built-in-packages-overview): Dynamo 標準ライブラリとは何か、および基盤となるメカニズムを使用して統合にパッケージを出荷する方法について説明します。
+* [この概要](12-dynamo-integration.md#dynamo-integration): このガイドの内容と Dynamo の概要について説明します。
+* [Dynamo のカスタム エントリ ポイント](12-dynamo-integration.md#dynamo-custom-entry-point): DynamoModel の作成方法と開始手順について説明します。
+* [要素のバインドとトレース](12-dynamo-integration.md#element-binding-and-trace): Dynamo のトレース メカニズムを使用して、グラフ内のノードをホスト内の結果にバインドします。
+* [Dynamo Revit 選択ノード](12-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they): ホストからオブジェクトまたはデータを選択し、それらを Dynamo グラフへの入力として渡すことができるノードを実装する方法について説明します。
+* [Dynamo 組み込みパッケージの概要](12-dynamo-integration.md#dynamo-built-in-packages-overview): Dynamo 標準ライブラリとは何か、および基盤となるメカニズムを使用して統合にパッケージを配布する方法について説明します。
 
 **いくつかの辞書:**
 
@@ -26,9 +26,9 @@
 
 コンフィギュレーション オブジェクトは、構成時に `DynamoModel` の共通パラメータセットを設定するために使用されます。
 
-このドキュメントの例は、Revit がアドインとして `DynamoModel` をホストする統合である DynamoRevit の実装から取られたものです。(Revit のプラグイン アーキテクチャ)このアドインをロードすると、`DynamoModel` が起動し、`DynamoView` と `DynamoViewModel` と共にユーザに表示されます。
+このドキュメントの例は、Revit がアドインとして `DynamoModel` をホストする統合である DynamoRevit の実装から取られたものです。このアドインをロードすると、`DynamoModel` が起動し、`DynamoView` と `DynamoViewModel` と共にユーザに表示されます。
 
-Dynamo は C# .net プロジェクトであり、処理中にアプリケーションで使用するには、.net コードをホストして実行する必要があります。
+Dynamo は C# .net プロジェクトであり、自身のアプリケーションの同一プロセス内で使用するには、.net コードをホストして実行できる必要があります。
 
 DynamoCore はクロス プラットフォームの計算エンジンであり、.net または Mono (将来的には .net core)で構築できるコア モデルのコレクションです。ただし、DynamoCoreWPF には Dynamo の Windows 専用 UI コンポーネントが含まれており、他のプラットフォームではコンパイルできません。
 
@@ -38,15 +38,15 @@ DynamoCore はクロス プラットフォームの計算エンジンであり�
 
 ### 共有されている Dynamo Dll をホストから事前ロードします。
 
-現在、D4R のリストには `Revit\SDA\bin\ICSharpCode.AvalonEdit.dll.` のみ含まれています。これは、Dynamo と Revit 間のライブラリ バージョンの競合を回避するために行われます。例:`AvalonEdit` で競合が発生すると、コード ブロックの関数が完全に壊れる可能性があります。この指摘事項は、Dynamo 1.1.x について [https://github.com/DynamoDS/Dynamo/issues/7130](https://github.com/DynamoDS/Dynamo/issues/7130) で報告されており、手動でも再現できます。インテグレータがホスト関数と Dynamo の間でライブラリの競合に気付いた場合は、最初の手順としてこれを実施することをお勧めします。これは、他のプラグインまたはホスト アプリケーション自体が互換性のないバージョンを共有依存関係としてロードしないようにするために必要になる場合があります。適切な解決策は、バージョンを揃えてバージョンの競合を解決するか、可能であればホストの app.config で .net バインディング リダイレクトを使用することです。
+現在、D4R のリストには `Revit\SDA\bin\ICSharpCode.AvalonEdit.dll.` のみ含まれています。これは、Dynamo と Revit 間のライブラリ バージョンの競合を回避するために行われます。例:`AvalonEdit` で競合が発生すると、コード ブロックの関数が完全に壊れる可能性があります。この指摘事項は、Dynamo 1.1.x について [https://github.com/DynamoDS/Dynamo/issues/7130](https://github.com/DynamoDS/Dynamo/issues/7130) で報告されており、手動でも再現できます。インテグレータがホスト関数と Dynamo の間でライブラリの競合に気付いた場合は、最初の手順としてこれを実施することをお勧めします。これは、他のプラグインまたはホスト アプリケーション自体が、互換性のないバージョンを共有依存関係としてロードしないようにするために必要になる場合があります。適切な解決策は、バージョンを揃えてバージョンの競合を解決するか、可能であればホストの app.config で .net バインディング リダイレクトを使用することです。
 
 ### ASM をロードする
 
 #### ASM と LibG とは
 
-ASM は、Dynamo の基盤となる ADSK ジオメトリ ライブラリです。
+ASM は、Dynamo のジオメトリ ライブラリの基盤となる ADSK のジオメトリ ライブラリです。
 
-LibG は、ASM ジオメトリ カーネルの .Net ユーザ フレンドリーなラッパーです。libG は ASM とバージョン管理スキームを共有しています。つまり、ASM の同じメジャー バージョン番号とマイナー バージョン番号を使用して、特定の ASM バージョンの対応するラッパーであることを示しています。ASM バージョンを指定すると、対応する libG バージョンも同じになります。ほとんどの場合、LibG は特定のメジャー バージョンの ASM の全バージョンで動作します。たとえば、LibG 223 は任意の ASM 223 のバージョンをロードできるはずです。
+LibG は、ASM ジオメトリ カーネルを対象とした、使いやすい .Net ラッパーです。LibG は ASM とバージョン管理スキームを共有しています。特定の ASM バージョンの対応するラッパーであることを示すために、ASM と同じメジャー バージョン番号とマイナー バージョン番号を使用しています。ASM バージョンを指定すると、対応する libG バージョンも同じになります。ほとんどの場合、LibG は特定のメジャー バージョンの ASM の全バージョンで動作します。たとえば、LibG 223 は任意の ASM 223 のバージョンをロードできるはずです。
 
 #### Dynamo Sandbox で ASM をロードする
 
@@ -58,11 +58,9 @@ private static readonly List<string> ProductsWithASM = new List<string>()
  { "Revit", "Civil", "Robot Structural Analysis", "FormIt" }; 
 ```
 
-Dynamo は、Windows レジストリを検索して、このリスト内のオートデスク製品がユーザのマシンにインストールされているかどうかを検索します。これらの製品のいずれかがインストールされている場合は、ASM バイナリを検索してバージョンを取得し、Dynamo 内の対応する libG バージョンを検索します。
+Dynamo は Windows レジストリを検索し、このリスト内のオートデスク製品がユーザのマシンにインストールされているかどうかを確認します。これらのいずれかがインストールされている場合は、ASM バイナリを検索してバージョンを取得し、対応する LibG バージョンを Dynamo 内で検索します。
 
-ASM のバージョンを指定すると、次の ShapeManager API によって、ロードする libG プリローダの場所が選択されます。完全に一致するバージョンがある場合はそのバージョンが使用され、それ以外の場合は、以下の最も近いバージョン番号の libG でメジャー バージョンが同じバージョンがロードされます。
-
-例:Dynamo が Revit 開発ビルドと統合されており、新しい ASM ビルド 225.3.0 がある場合、Dynamo は libG 225.3.0 が存在する場合はそれの使用を試みます。存在しない場合は、最初の選択肢より前の最も近いメジャー バージョン(225.0.0)の使用を試みます。
+ASM のバージョンを指定すると、次の ShapeManager API によって、ロードする libG プリローダの場所が選択されます。完全に一致するバージョンがある場合はそのバージョンが使用され、それ以外の場合は、メジャー バージョンが同じで、かつ対象のバージョン以下の最も近いバージョンの LibG がロードされます。たとえば、より新しい ASM ビルド 225.3.0 が存在する Revit 開発ビルドと Dynamo が統合されている場合、Dynamo は LibG 225.3.0(存在する場合)の使用を試みます。それ以外の場合は、最初の選択肢より下位で最も近いメジャー バージョン(たとえば 225.0.0)の使用を試みます。
 
 `public static string GetLibGPreloaderLocation(Version asmVersion, string dynRootFolder)`
 
@@ -70,7 +68,7 @@ ASM のバージョンを指定すると、次の ShapeManager API によって�
 
 Revit は、ASM 製品検索リストの最初のエントリです。つまり、既定では、`DynamoSandbox.exe` は最初に Revit から ASM をロードしようとしますが、統合された D4R ワーキング セッションでも現在の Revit ホストから ASM をロードされるようにする必要があります。たとえば、ユーザのコンピュータに R2018 と R2020 の両方がある場合、R2020 から D4R を起動すると、D4R が R2018 の ASM 223 ではなく、R2020 の ASM 225 を使用するようにします。インテグレータは、指定されたバージョンを強制的にロードするよう、次と同様の呼び出しを実装する必要があります。
 
-```
+```c#
 internal static Version PreloadAsmFromRevit() 
 
 { 
@@ -116,33 +114,33 @@ StartupConfiguration は、DynamoModel を初期化するためのパラメー�
 
 既定の基本設定の設定パスは、`PathManager.PreferenceFilePath` によって管理されます(例: `"AppData\\Roaming\\Dynamo\\Dynamo Revit\\2.5\\DynamoSettings.xml"`)。インテグレータは、カスタマイズされた基本設定の設定ファイルについても、パス マネージャと整合させる必要がある場所に送るかどうかを決定できます。以下は、シリアル化される基本設定の設定プロパティです。
 
-* IsFirstRun // このバージョンの Dynamo を初めて実行するかどうかを示します(例: GA オプトイン/オプトアウトのメッセージを表示する必要があるかどうかを決定するために使用)。また、新しいバージョンの Dynamo の起動時に旧式の Dynamo 基本設定を移行する必要があるかどうかを決定するためにも使用され、ユーザのエクスペリエンスに一貫性を持たせることができます。
-* IsUsageReportingApproved // 使用状況レポートが承認されているかどうかを示します
-* IsAnalyticsReportingApproved // 分析レポートが承認されているかどうかを示します
+* IsFirstRun // このバージョンの Dynamo が初回実行であるかどうかを示します(例: GA オプトイン/オプトアウトのメッセージを表示する必要があるかどうかを決定するために使用)。また、新しいバージョンの Dynamo の起動時に、旧式の Dynamo 基本設定を移行する必要があるかどうかを決定するためにも使用され、ユーザのエクスペリエンスに一貫性を持たせることができます。
+* IsUsageReportingApproved // 使用状況レポートが承認されているかどうかを示します。
+* IsAnalyticsReportingApproved // 分析レポートが承認されているかどうかを示します。
 * LibraryWidth // Dynamo 左側のライブラリ パネルの幅。
 * ConsoleHeight // コンソール表示の高さ。
-* ShowPreviewBubbles // プレビュー バルーンを表示するかどうかを示します
-* ShowConnector // コネクタを表示するかどうかを示します
-* ConnectorType // コネクタのタイプ(ベジェまたはポリライン)を示します
-* BackgroundPreviews // 指定した背景プレビューのアクティブ状態を示します
+* ShowPreviewBubbles // プレビュー バルーンを表示するかどうかを示します。
+* ShowConnector // コネクタを表示するかどうかを示します。
+* ConnectorType // コネクタのタイプ(ベジェまたはポリライン)を示します。
+* BackgroundPreviews // 指定した背景プレビューのアクティブ状態を示します。
 * RenderPrecision // レンダリング精度のレベル。低い場合、三角形の数が少ないメッシュが生成されます。高い場合は、背景プレビューでより滑らかなジオメトリが生成されます。ジオメトリを素早くプレビューするには、128 が適した数値です。
-* ShowEdges // サーフェスとソリッドのエッジをレンダリングするかどうかを示します
-* ShowDetailedLayout // 未使用
-* WindowX, WindowY // Dynamo ウィンドウの最後の X 座標と Y 座標
-* WindowW, WindowH // Dynamo ウィンドウの最後の幅と高さ
-* UseHardwareAcceleration // Dynamo でハードウェア アクセラレーションがサポートされている場合、それを使用するかどうかを示します
+* ShowEdges // サーフェスとソリッドのエッジをレンダリングするかどうかを示します。
+* ShowDetailedLayout // UNUSED.
+* WindowX, WindowY // Dynamo ウィンドウの最後の X 座標と Y 座標。
+* WindowW, WindowH // Dynamo ウィンドウの最後の幅と高さ。
+* UseHardwareAcceleration // Dynamo でハードウェア アクセラレーションがサポートされている場合、それを使用するかどうかを示します。
 * NumberFormat // プレビュー バブル toString() に数値を表示するために使用される小数点の精度。
-* MaxNumRecentFiles // 保存する最近使用したファイル パスの最大数
-* RecentFiles // 最近開いたファイル パスのリスト。このリストを操作すると、Dynamo の起動ページにある最近使用したファイルのリストに直接影響します
-* BackupFiles // バックアップ ファイル パスのリスト
+* MaxNumRecentFiles // 保存する最近使用したファイル パスの最大数。
+* RecentFiles // 最近開いたファイル パスのリスト。これを変更すると、Dynamo ホームページに表示される最近使用したファイルのリストに直接影響します。
+* BackupFiles // バックアップ ファイル パスのリスト。
 * CustomPackageFolders // パッケージとカスタム ノードがスキャンされる Zero-Touch バイナリとディレクトリ パスを含むフォルダのリスト。
 * PackageDirectoriesToUninstall // Package Manager が、削除対象としてマークされているパッケージを決定するために使用するパッケージの一覧。これらのパスは、可能な限り Dynamo の起動時に削除されます。
 * PythonTemplateFilePath // 新しい PythonScript ノードの作成時に開始テンプレートとして使用する Python(.py)ファイルへのパス。これを使用して、統合用のカスタム Python テンプレートをセットアップできます。
-* BackupInterval // グラフを自動的に保存する期間(ミリ秒単位)を示します
-* BackupFilesCount // 作成されるバックアップの数を示します
-* PackageDownloadTouAccepted // ユーザが Package Manager からパッケージをダウンロードするための利用規約に同意したかどうかを示します
-* OpenFileInManualExecutionMode // OpenFileDialog の[手動モードで開く]チェックボックスの既定の状態を示します
-* NamespacesToExcludeFromLibrary // Dynamo ノード ライブラリに表示しない名前空間(存在する場合)を示します。文字列形式: "[ライブラリ名]:[完全な名前空間]"
+* BackupInterval // グラフを自動的に保存する期間(ミリ秒単位)を示します。
+* BackupFilesCount // 作成されるバックアップの数を示します。
+* PackageDownloadTouAccepted // ユーザが Package Manager からパッケージをダウンロードするための利用規約に同意したかどうかを示します。
+* OpenFileInManualExecutionMode // OpenFileDialog の[手動モードで開く]チェックボックスの既定の状態を示します。
+* NamespacesToExcludeFromLibrary // Dynamo ノード ライブラリに表示しない名前空間(存在する場合)を示します。文字列形式: "[ライブラリ名]:[完全修飾名前空間]"
 
 シリアル化された基本設定の例:
 
@@ -246,9 +244,9 @@ StartupConfiguration は、DynamoModel を初期化するためのパラメー�
 </PreferenceSettings> 
 ```
 
-* Extensions // IExtension を実装する拡張機能のリスト。NULL の場合、Dynamo は既定のパス(Dynamo フォルダ下の `extensions` フォルダ)から拡張機能をロードします
+* Extensions // IExtension を実装する拡張機能のリスト。null の場合、Dynamo は既定のパス(Dynamo フォルダの下にある `extensions` フォルダ)から拡張機能をロードします。
 * IsHeadless // Dynamo が UI なしで起動されたかどうかを示します。これは解析に影響します。
-* UpdateManager // UpdateManager のインテグレータによる実装。上記説明を参照
+* UpdateManager // インテグレータによる UpdateManager の実装。上記説明を参照。
 * ProcessMode // TaskProcessMode と同様。テスト モードの場合は同期、それ以外の場合は非同期になります。これはスケジューラの動作をコントロールします。シングル スレッド環境では、これを同期に設定することもできます。
 
 ターゲットの StartConfiguration を使用して、`DynamoModel` を起動します。
@@ -299,9 +297,9 @@ Dynamo グラフをディスクから開くと、ディスクに保存された�
 #### 用語集:
 
 * トレース メカニズム:
-  * Dynamo で要素のバインドを実装します
-  * トレース メカニズムを使用すると、オブジェクトが作成したジオメトリに確実に再バインドされるようにすることができます
-  * Callsite およびトレース メカニズム ハンドルは、ノード実装者が再リンクに使用できる永続的な GUID を提供します
+  * Dynamo で要素のバインドを実装します。
+  * トレース メカニズムを使用すると、オブジェクトが作成したジオメトリに確実に再バインドされるようにすることができます。
+  * Callsite およびトレース メカニズムは、ノード実装者が再リンクに使用できる永続的な GUID を提供する役割を担います。
 * Callsite
   * 実行可能ファイルには複数の Callsite が含まれています。これらの Callsite は、ディスパッチする必要があるさまざまな場所に実行をディスパッチするために使用されます。
     * C# ライブラリ
@@ -373,11 +371,11 @@ Dynamo はライブ プログラミング 環境であり、グラフへの変�
 
 ユーザは再度 Dynamo を起動してグラフを再実行します。前回の例と同様に、2 組の壁が作成されます。最初のセットには窓が追加されていますが、新しい壁には窓が追加されていません。
 
-要素のバインドが有効になっている場合、Dynamo を使用しなくても、ホスト アプリケーションで手動で行った既存の作業を保持することができます。たとえば、ユーザが 2 回目にプログラムを実行したときにバインドを有効にした場合、壁は削除されずに修正され、下流のホスト アプリケーションで行われた変更が保持されます。モデルには、状態が異なる 2 つの壁セットではなく、窓のある壁が含まれます。
+要素のバインドが有効になっている場合、Dynamo を使用しなくても、ホスト アプリケーションで手動で行った既存の作業を保持することができます。たとえば、ユーザが 2 回目にプログラムを実行したときにバインドを有効にした場合、壁は削除されずに修正され、下流のホスト アプリケーションで行われた変更が保持されます。モデルには、状態が異なる 2 つの壁セットではなく、窓のある壁が含まれることになります。
 
 ***
 
-![壁を作成](../images/creates_walls.png)
+![壁を作成する](../../.gitbook/assets/creates_walls.png)
 
 #### トレースと要素バインドの比較
 
@@ -403,7 +401,7 @@ public static void SetTraceData(string key, string value)
 ///Set the data bound to a particular key
 ```
 
-これらの使用例を以下の例で確認できます
+これらの使用例は以下の例で確認できます。
 
 Dynamo が既存のファイルからロードしたトレース データや生成しているトレース データを操作するには、次の項目を参照してください。
 
@@ -420,7 +418,7 @@ Dynamo が既存のファイルからロードしたトレース データや生
 
 ***
 
-トレースを直接使用する Dynamo ノードの例については、こちらの [DynamoSamples リポジトリ](https://github.com/DynamoDS/DynamoSamples/blob/master/src/SampleLibraryZeroTouch/Examples/TraceExample.cs)を参照してください
+トレースを直接使用する Dynamo ノードの例については、こちらの [DynamoSamples リポジトリ](https://github.com/DynamoDS/DynamoSamples/blob/master/src/SampleLibraryZeroTouch/Examples/TraceExample.cs)を参照してください。
 
 そのクラスの概要では、トレースが何であるかに関する要点を説明しています。
 
@@ -466,15 +464,15 @@ TraceableId クラスは、トレースに保存する `TraceExampleItem` ごと
 
 1 つの `TraceExampleItem` を作成するグラフを 2 回連続して実行するフローは次のようになります。
 
-![1 回目の呼び出し](../images/Trace-first-call.png)
+![1 回目の呼び出し](../../.gitbook/assets/Trace-first-call.png)
 
-![2 回目の呼び出し](../images/Trace-second-call.png)
+![2 回目の呼び出し](../../.gitbook/assets/Trace-second-call.png)
 
 同じ考え方を、より現実的な DynamoRevit ノードの使用例である次の例に示します。
 
 #### トレース図
 
-![ステップをトレース](../images/trace_diagram.png) ![フローをトレース](../images/trace_alt_diagram.png)
+![トレースのステップ](../../.gitbook/assets/trace_diagram.png) ![トレースのフロー](../../.gitbook/assets/trace_alt_diagram.png)
 
 #### 注:
 
@@ -560,7 +558,7 @@ Dynamo の最新バージョンでは、TLS (スレッド ローカル ストレ
 
 * Dynamo 3.0 より前のバージョンで保存されたトレース オブジェクトは SOAP を使用して保存されるため、新しいバージョンではサポートされていません。以前に保存した要素バインド データは無視され、Dynamo 3.0 以降のバージョンでは次のメッセージが表示されます。要素バインド データは、次回ワークスペースを実行して保存したときに保存されます。
 
-![要素バインドの互換性](../images/element_binding_compatibility_message.jpg)
+![要素バインドの互換性](../../.gitbook/assets/element_binding_compatibility_message.jpg)
 
 #### ElementBinding は既定でオンにする必要がありますか?
 
@@ -574,13 +572,14 @@ Dynamo の最新バージョンでは、TLS (スレッド ローカル ストレ
 
 DynamoRevit には複数の `Selection` ノードがあります。これらは少なくとも 2 つのグループに分けることができます。
 
-![Revit 選択ノード](../images/revitSelectionNodes.png)
+![Revit 選択ノード](../../.gitbook/assets/revitSelectionNodes.png)
 
 1.  ユーザ UI の選択:
 
     このカテゴリの `DynamoRevit` ノードの例は `SelectModelElement` と `SelectElementFace` です
 
-    これらのノードを使用すると、ユーザは Revit UI コンテキストに切り替えて要素または要素のセットを選択できます。これらの要素の ID がキャプチャされ、変換関数が実行されて、ラッパーが作成されるかジオメトリが要素から抽出されて変換されます。実行される変換は、ユーザが選択したノードのタイプによって異なります。
+    これらのノードを使用すると、ユーザは Revit の UI コンテキストに切り替えて、1 つの要素または要素のセットを選択できます。これらの要素の ID がキャプチャされ、変換関数が実行されます。その際、ラッパーが作成されるか、ジオメトリが要素から抽出されて変換されます。実行される変換は、ユーザが選択したノードのタイプによって異なります。
+
 2.  Document Query:
 
     このカテゴリのサンプル ノードは `AllElementsOfClass` と `AllElementsOfCategory` です
@@ -602,7 +601,7 @@ DynamoRevit には複数の `Selection` ノードがあります。これらは�
 
 D4C のワークフローは、上記で説明した Revit の場合と非常によく似ています。ここでは、D4C の典型的な 2 つの選択ノードのセットを紹介します。
 
-![Civil 3D 選択ノード](../images/civilSelectionNodes.png)
+![Civil 3D 選択ノード](../../.gitbook/assets/civilSelectionNodes.png)
 
 ### 指摘事項:
 
@@ -613,9 +612,9 @@ D4C のワークフローは、上記で説明した Revit の場合と非常に
 
 ### データ フロー図
 
-![選択フロー](../images/selectModelElement.png)
+![選択フロー](../../.gitbook/assets/selectModelElement.png)
 
-![選択フロー 2](../images/selectElementFace.png)
+![選択フロー 2](../../.gitbook/assets/selectElementFace.png)
 
 ### 技術的な実装: (上の図を参照):
 
@@ -624,7 +623,7 @@ D4C のワークフローは、上記で説明した Revit の場合と非常に
 * `BuildOutputAST` メソッドの実装: このメソッドは、将来のノードの実行時に実行される AST を返す必要があります。選択ノードの場合は、要素 ID から要素またはジオメトリを返す必要があります。[https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280](https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280)
 * `BuildOutputAST` の実装は、`NodeModel` / UI ノードの実装で最も難しい部分の 1 つです。できるだけ多くのロジックを C# 関数に組み込み、AST 関数呼び出しノードを AST に埋め込むのがベストです。ここで `node` は抽象構文ツリーの AST ノードであり、Dynamo グラフのノードではないことに注意してください。
 
-![選択フロー 2](../images/selectionAST.png)
+![選択フロー 2](../../.gitbook/assets/selectionAST.png)
 
 * シリアル化について
   *   これらは明示的な `NodeModel` 派生型(ZeroTouch ではない)であるため、.dyn ファイルからノードを逆シリアル化する際に使用される[JsonConstructor]を実装する必要もあります。
@@ -638,9 +637,10 @@ D4C のワークフローは、上記で説明した Revit の場合と非常に
 
 * [https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs](https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs)
 * [NodeModel ケース スタディ - カスタム UI](5-nodemodel-case-study-custom-ui.md)
-* [Dynamo 2.x 用のパッケージと Dynamo ライブラリを更新する](6-0-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
-* [Dynamo 3.x 用のパッケージと Dynamo ライブラリを更新する](6-1-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
-* [Dynamo 4.x 用のパッケージと Dynamo ライブラリを更新する](6-2-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [Dynamo 2.x 用のパッケージと Dynamo ライブラリを更新する](../8_updating_packages\1-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
+* [Dynamo 3.x 用のパッケージと Dynamo ライブラリを更新する](../8_updating_packages\2-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
+* [Dynamo 4.x 用のパッケージと Dynamo ライブラリを更新する](../8_updating_packages\3-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [Dynamo 4.x のノード アイコンを移行する](../8_updating_packages\4-migrating-node-icons.md)
 
 #### DynamoRevit:
 
@@ -671,7 +671,7 @@ D4C のワークフローは、上記で説明した Revit の場合と非常に
 
 制約がある場合、この場所は ADSK Dynamo クライアントとインテグレータが統合固有のパッケージを配布するために使用できます。_(たとえば、Dynamo Formit の統合にはカスタム Dynamo Formit パッケージが必要です)。_
 
-基盤となるロードのメカニズムはコアとホスト固有のパッケージの両方で同じであるため、この方法パッケージを配布する場合、コアの `Built-In Packages` パッケージなのか、単一のホスト製品でのみ利用可能な統合固有のパッケージなのかについて、ユーザを混乱させないようにする必要があります。ユーザの混乱を避けるために、Dynamo チームと話し合い、ホスト固有のパッケージを導入することをお勧めします。
+基盤となるロードのメカニズムはコアとホスト固有のパッケージの両方で同じであるため、この方法でパッケージを配布する場合、コアの `Built-In Packages` パッケージなのか、単一のホスト製品でのみ利用可能な統合固有のパッケージなのかについて、ユーザを混乱させないようにする必要があります。ユーザの混乱を避けるため、ホスト固有のパッケージは、Dynamo チームとの協議のうえで導入することをお勧めします。
 
 ### パッケージのローカリゼーション
 

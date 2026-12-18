@@ -50,7 +50,7 @@
 #### 何を行うか
 コマンド ライン インタフェース(DynamoCLI)は、DynamoSandbox を補完するものです。これは、Dynamo を実行するコマンド ライン引数の利便性を提供するように設計された、DOS/ターミナル コマンド ライン ユーティリティです。最初の実装では単独で実行できません。Sandbox と同じコア DLL に依存するため、Dynamo バイナリが存在するフォルダから実行する必要があります。Dynamo の他のビルドと相互運用することはできません。
 
-CLI の実行方法は 4 つあります。まず DOS プロンプトから実行する、DOS バッチ ファイルから実行する、指定したコマンド ライン フラグを含むようにパスを変更した Windows デスクトップ ショートカットとして実行するという方法です。DOS ファイルの仕様は完全修飾か相対で記述できます。また、マッピングされたドライブと URL 構文もサポートされます。Mono でビルドし、ターミナルから Linux または Mac 上で実行するという方法もあります。
+CLI の実行方法は 3 つあります。DOS プロンプトから実行する、DOS バッチ ファイルから実行する、指定したコマンド ライン フラグを含むようにパスを変更した Windows デスクトップ ショートカットとして実行するという方法です。DOS ファイルの仕様は完全修飾か相対で記述できます。また、マッピングされたドライブと URL 構文もサポートされています。Mono でビルドし、ターミナルから Linux または Mac 上で実行するという方法もあります。
 
 このユーティリティは Dynamo パッケージをサポートしていますが、カスタム ノード(dyf)をロードすることはできません。ロードできるのはスタンドアロンのグラフ(dyn)のみです。
 
@@ -75,7 +75,7 @@ CLI は、DynamoCLI.exe アプリケーションからアクセスできます�
  
 #### 使用方法
 
-`-o` グラフを実行するヘッドレス モードで、.dyn を参照する Dynamo を開くことができます。
+`-o` グラフを実行するヘッドレス モードで、.dyn を指定して Dynamo を開くことができます。
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"`
 
@@ -131,7 +131,7 @@ JSON ジオメトリ ファイルには、次のような形式があります�
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn" -l "de-DE"`
 
---GeometryPath フラグを使用すると、DynamoSandbox または CLI に ASM バイナリの特定のセットを指すことができます。次に使用例を示します。
+--GeometryPath フラグを使用すると、DynamoSandbox または CLI に ASM バイナリの特定のセットを指定することができます。次に使用例を示します。
 
 `C:\Program Files\Dynamo\Dynamo Core\[Dynamo Version]\DynamoSandbox.exe --GeometryPath "\pathToGeometryBinaries\"`
 
