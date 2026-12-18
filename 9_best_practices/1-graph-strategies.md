@@ -84,7 +84,7 @@ Além de tornar o gráfico o mais simples e eficiente possível, tente obter mai
 * Se outras pessoas estiverem trabalhando com o gráfico, você deverá **garantir que o layout fio/nó flua com facilidade antes do envio**
 * Para ajudar com o alinhamento, **use o recurso “Limpeza do layout do nó” para alinhar automaticamente** o gráfico, porém de forma menos precisa do que se você fizesse isso manualmente
 
-\![](<../.gitbook/assets/graphstrategy5 (1).png>)
+![](<../.gitbook/assets/graphstrategy5 (1).png>)
 
 > 1. Gráfico não organizado
 > 2. Gráfico alinhado
