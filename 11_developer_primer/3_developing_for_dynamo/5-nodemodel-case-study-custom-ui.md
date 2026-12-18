@@ -341,7 +341,7 @@ Ostatnią czynnością przed rozpoczęciem kompilowania projektu jest dodanie pl
 
 Typową przyczyną jest to, że węzeł utworzono za pomocą konstruktora ponownie tworzącego porty. Zamiast tego należało użyć konstruktora wczytującego porty. Te konstruktory mają zwykle oznaczenie `[JsonConstructor]` _zobacz przykłady poniżej_
 
-\![Broken JSON](<../../.gitbook/assets/broken-json (1).jpg>)
+![Broken JSON](<../../.gitbook/assets/broken-json (1).jpg>)
 
 Inna możliwa przyczyna:
 
