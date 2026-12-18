@@ -4,7 +4,7 @@ Os objetos em projetos computacionais raramente são criados explicitamente em s
 
 Em seu nível mais básico, um vetor representa uma posição no espaço 3D e, muitas vezes, é considerado como o ponto final de uma seta da posição (0, 0, 0) para essa posição. É possível criar vetores com o construtor _ByCoordinates_, usando as posições x, y e z do objeto Vector recém-criado. Observe que os objetos Vector não são objetos geométricos e não aparecem na janela do Dynamo. No entanto, as informações sobre um vetor recém-criado ou modificado podem ser impressas na janela do console:
 
-\![](<../../.gitbook/assets/vector math 01.jpg>)
+![](<../../.gitbook/assets/vector math 01.jpg>)
 
 ```js
 // construct a Vector object
@@ -60,7 +60,7 @@ c = a.Scale(5);
 
 Muitas vezes, ao dimensionar um vetor, é desejável que o comprimento resultante seja exatamente igual à quantidade dimensionada. Isso é facilmente conseguido pela normalização de um vetor, ou seja, definindo o comprimento do vetor como exatamente igual a um.
 
-\![](<../../.gitbook/assets/vector math 05.jpg>)
+![](<../../.gitbook/assets/vector math 05.jpg>)
 
 ```js
 a = Vector.ByCoordinates(1, 2, 3);
@@ -94,7 +94,7 @@ c = a.Cross(b);
 
 Uma função adicional, embora um pouco mais avançada da matemática vetorial, é o produto escalar. O produto escalar entre dois vetores é um número real (não um objeto Vector) que se relaciona, mas não é exatamente, o ângulo entre dois vetores. Uma propriedade útil do produto escalar é que o produto escalar entre dois vetores será 0 somente se eles forem perpendiculares. O produto escalar é calculado com o método _Dot_.
 
-\![](<../../.gitbook/assets/vector math 07.jpg>)
+![](<../../.gitbook/assets/vector math 07.jpg>)
 
 ```js
 a = Vector.ByCoordinates(1, 2, 1);
