@@ -341,7 +341,7 @@ namespace CustomNodeModel.CustomNodeModel
 
 常見的根本原因是，節點是使用重新建立埠的建構函式建立的。應該使用載入埠的建構函式。這些建構函式通常會標記 `[JsonConstructor]` _請參閱下方範例_
 
-\![損壞的 JSON](<../../.gitbook/assets/broken-json (1).jpg>)
+![損壞的 JSON](<../../.gitbook/assets/broken-json (1).jpg>)
 
 這可能是因為：
 
