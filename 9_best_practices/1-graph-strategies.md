@@ -84,7 +84,7 @@ Oprócz uproszczenia i poprawienia efektywności wykresu należy pamiętać o je
 * Jeśli inne osoby będą pracowały nad tym samym wykresem, należy **zagwarantować płynny przepływ połączeń między węzłami przed dostarczeniem wykresu**.
 * Aby w prosty sposób wyrównać wykres, **można użyć funkcji Wyczyść układ węzłów, która robi to automatycznie** (choć mniej dokładnie niż człowiek).
 
-\![](<../.gitbook/assets/graphstrategy5 (1).png>)
+![](<../.gitbook/assets/graphstrategy5 (1).png>)
 
 > 1. Nieuporządkowany wykres
 > 2. Wyrównany wykres
