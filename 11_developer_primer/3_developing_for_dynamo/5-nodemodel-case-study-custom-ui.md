@@ -341,7 +341,7 @@ Antes de compilarmos o projeto, a etapa final é adicionar um arquivo `pkg.json`
 
 A causa raiz comum é porque o nó foi criado usando um construtor que recriou as portas. Em vez disso, o construtor que carregou as portas deveria ter sido usado. Esses construtores são geralmente marcados `[JsonConstructor]`_veja exemplos abaixo_
 
-\![Broken JSON](<../../.gitbook/assets/broken-json (1).jpg>)
+![Broken JSON](<../../.gitbook/assets/broken-json (1).jpg>)
 
 Isso pode ocorrer porque:
 
