@@ -341,7 +341,7 @@ Antes de generar el proyecto, el último paso es añadir un archivo `pkg.json` p
 
 La principal causa habitual es que el nodo se ha creado con un constructor que ha vuelto a crear los puertos. En su lugar, debería haberse utilizado un constructor que cargara los puertos. Estos constructores suelen estar marcados con `[JsonConstructor]`. _Consulte los ejemplos siguientes:_
 
-\![JSON interrumpido](<../../.gitbook/assets/broken-json (1).jpg>)
+![JSON interrumpido](<../../.gitbook/assets/broken-json (1).jpg>)
 
 Esto puede deberse a lo siguiente:
 
