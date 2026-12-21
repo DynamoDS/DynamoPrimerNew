@@ -24,4 +24,10 @@ También puede observar este tipo de advertencia en los archivos de registro de 
 
 Es muy poco probable que un paquete creado para Dynamo 3.x (*mediante .NET8*) funcione en Dynamo 2.x. También aparecerá una advertencia cuando descargue paquetes creados para versiones más recientes de Dynamo mientras utiliza una versión anterior.
 
+#### Compatibilidad de .NET entre versiones secundarias
+
+La compatibilidad entre versiones secundarias de Dynamo no está garantizada por el mero hecho de que la interfaz pública de la API del paquete no haya cambiado. Depende específicamente de si la versión subyacente de .NET es la misma, como se indica a continuación:
+
+> 1. Misma versión de .NET en todas las versiones: si un paquete se ha compilado para Dynamo 3.(N+1) y esa versión utiliza el mismo tiempo de ejecución de .NET que Dynamo 3.N, es probable que el paquete también funcione correctamente en 3.N, siempre y cuando no utilice ninguna API que haya cambiado o se haya añadido entre esas versiones.
+>2. Diferencias en la versión de .NET entre versiones: si Dynamo 3.(N+1) pasara a una nueva versión principal de .NET (por ejemplo, de .NET 8 a .NET 10), mientras que 3.N sigue utilizando la versión anterior, no sería seguro utilizar en 3.N un paquete compilado para 3.(N+1). La incompatibilidad en el entorno de ejecución podría provocar que fallara o que se comportara de forma impredecible (falta de API, incompatibilidad de archivos binarios, etc.).
 
