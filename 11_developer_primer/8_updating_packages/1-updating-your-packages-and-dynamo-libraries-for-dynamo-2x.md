@@ -4,7 +4,7 @@
 
 Dynamo 2.0 è una release principale e alcune API sono state modificate o rimosse. Una delle modifiche più importanti che influiranno sugli autori di nodi e pacchetti è il passaggio al formato di file JSON.
 
-In generale, gli autori dei nodi zero-touch dovranno fare poco o nulla per far funzionare i loro pacchetti nella versione 2.0.
+In generale, gli autori dei nodi zero-touch dovranno fare poco o nulla per far funzionare i loro pacchetti nella versione 2.x.
 
 I nodi dell'interfaccia utente e i nodi che derivano direttamente da NodeModel richiederanno più lavoro per l'esecuzione nella versione 2.x.
 
@@ -14,7 +14,7 @@ Anche gli autori di estensioni potrebbero dover apportare alcune modifiche, a se
 
 ### Regole generali di creazione di pacchetti: <a href="#general-packaging-rules" id="general-packaging-rules"></a>
 
-* Non aggregare i file .dll di Dynamo o DynamoRevit con il pacchetto. Questi file DLL verranno già caricati da Dynamo. Se si aggrega una versione diversa da quella caricata dall'utente _(ad esempio si distribuisce Dynamo Core 1.3 ma l'utente sta eseguendo il pacchetto in Dynamo 2.0)_, si verificheranno inspiegabili bug di runtime. Ciò include file .dll come `DynamoCore.dll`, `DynamoServices.dll`, `DSCodeNodes.dll` e `ProtoGeometry.dll`.
+* Non aggregare i file .dll di Dynamo o DynamoRevit con il pacchetto. Questi file .dll verranno già caricati da Dynamo. Se si aggrega una versione diversa da quella caricata dall'utente _(ad esempio si distribuisce Dynamo Core 1.3 ma l'utente sta eseguendo il pacchetto in Dynamo 2.0)_, si verificheranno inspiegabili bug di runtime. Ciò include file .dll come `DynamoCore.dll`, `DynamoServices.dll`, `DSCoreNodes.dll`, `ProtoGeometry.dll`
 * Non aggregare e distribuire `newtonsoft.json.net` con il pacchetto se è possibile evitarlo. Questo file .dll verrà caricato anche da Dynamo 2.x. Può verificarsi lo stesso problema descritto in precedenza.
 * Non aggregare e distribuire `CEFSharp` con il pacchetto se è possibile evitarlo. Questo file .dll verrà caricato anche da Dynamo 2.x. Può verificarsi lo stesso problema descritto in precedenza.
 * In generale, evitare di condividere le dipendenze con Dynamo o Revit se è necessario controllare la versione di tale dipendenza.
@@ -23,7 +23,7 @@ Anche gli autori di estensioni potrebbero dover apportare alcune modifiche, a se
 
 ### Nodi personalizzati 1.3 - > 2.0 <a href="#custom-nodes-13----20" id="custom-nodes-13----20"></a>
 
-[Organizzazione di nodi personalizzati in librarie.js](https://github.com/DynamoDS/Dynamo/wiki/Library-2.0-Add-Ons-Organization#customnodes)
+[Organizzazione di nodi personalizzati in librarie.js](../3_developing_for_dynamo/8-defining-custom-package-organisation-dynamo2.0+.md)
 
 Problemi noti:
 
@@ -119,7 +119,7 @@ L'altro caso di utilizzo comune interessato dalle modifiche all'API 2.0 è corre
 
 Illustriamo ora l'aggiornamento di un nodo dell'interfaccia utente 1.3 a Dynamo 2.x.
 
-```
+```c#
 using System;
 using System.Collections.Generic;
 using Dynamo.Graph.Nodes;
@@ -174,9 +174,9 @@ namespace CustomNodeModel.CustomNodeModel
 }
 ```
 
-Per caricare e salvare correttamente la classe `nodeModel` nella versione 2.0, è sufficiente aggiungere un attributo JsonConstructor per gestire il caricamento delle porte. Trasferire semplicemente le porte al costruttore di base; questa implementazione è vuota.
+Per caricare e salvare correttamente la classe `nodeModel` nella versione 2.0, è sufficiente aggiungere un costruttore JSON per gestire il caricamento delle porte. Trasferire semplicemente le porte al costruttore di base; questa implementazione è vuota.
 
-```
+```c#
 [JsonConstructor]
 protected GridNodeModel(IEnumerable<PortModel> Inports, IEnumerable<PortModel> Outports ) :
 base(Inports,Outports)
@@ -185,19 +185,19 @@ base(Inports,Outports)
 }
 ```
 
-Nota Non chiamare `RegisterPorts()` o qualche variazione di tale valore nell'attributo JsonConstructor: per costruire nuove porte, verranno utilizzati gli attributi dei parametri di input e output nella classe di nodi. **Non è questo il caso**, poiché si desidera utilizzare le porte caricate che vengono trasferite al costruttore.
+Nota Non chiamare `RegisterPorts()` o qualche variazione di tale valore nel costruttore JSON: per costruire nuove porte, verranno utilizzati gli attributi dei parametri di input e output nella classe di nodi. **Non è questo il caso**, poiché si desidera utilizzare le porte caricate che vengono trasferite al costruttore.
 
-```
+```c#
 [InPortNames("xCount", "yCount")]
 [InPortTypes("double", "double")]
 ```
 
-Questo esempio aggiunge il costruttore JSON di caricamento minimo possibile. Ma cosa succede se servisse di eseguire una logica di costruzione più complessa, come impostare alcuni listener per la gestione di eventi all'interno del costruttore? L'esempio successivo tratto dal \
- [repository di DynamoSamples](https://github.com/DynamoDS/DynamoSamples) è collegato sopra nella `JsonConstructors Section` di questo documento.
+Questo esempio aggiunge il costruttore JSON di caricamento minimo possibile. Ma cosa succede se servisse di eseguire una logica di costruzione più complessa, come impostare alcuni listener per la gestione di eventi all'interno del costruttore? L'esempio successivo tratto dal
+[repository di DynamoSamples](https://github.com/DynamoDS/DynamoSamples) è collegato sopra nella sezione `JsonConstructors Section` di questo documento.
 
 Di seguito è riportato un costruttore più complesso per un nodo dell'interfaccia utente:
 
-```
+```c#
  public ButtonCustomNodeModel()
         {
             // When you create a UI node, you need to do the
@@ -221,25 +221,25 @@ Di seguito è riportato un costruttore più complesso per un nodo dell'interfacc
             // The arugment lacing is the way in which Dynamo handles
             // inputs of lists. If you don't want your node to
             // support argument lacing, you can set this to LacingStrategy.Disabled.
-            ArgumentLacing = LacingStrategy.Disabled;
+            this.ArgumentLacing = LacingStrategy.Disabled;
 
             // We create a DelegateCommand object which will be 
             // bound to our button in our custom UI. Clicking the button 
             // will call the ShowMessage method.
-            ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
+            var ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
 
             // Setting our property here will trigger a 
             // property change notification and the UI 
             // will be updated to reflect the new value.
-            ButtonText = defaultButtonText;
-            WindowText = defaultWindowText;
+            this.ButtonText = defaultButtonText;
+            this.WindowText = defaultWindowText;
         }
 ```
 
 Quando si aggiunge un costruttore JSON per il caricamento di questo nodo da un file, è necessario ricreare una parte di questa logica, ma si noti che non è incluso il codice che crea porte, imposta il collegamento o imposta i valori di default per le proprietà che è possibile caricare dal file.
 
-```
-        // This constructor is called when opening a Json graph.
+```c#
+        // This constructor is called when opening a JSON graph.
 
         [JsonConstructor]
         ButtonCustomNodeModel(IEnumerable<PortModel> inPorts, IEnumerable<PortModel> outPorts) : base(inPorts, outPorts)

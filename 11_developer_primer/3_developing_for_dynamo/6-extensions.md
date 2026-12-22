@@ -6,7 +6,7 @@ Le estensioni sono un potente strumento di sviluppo nell'ecosistema di Dynamo. C
 
 Seguendo l'esempio SampleViewExtension dal repository DynamoSamples su GitHub, illustreremo la procedura necessaria per creare una finestra non modale semplice che visualizzi i nodi attivi nel grafico in tempo reale. Per un'estensione della vista è necessario creare un'interfaccia utente per la finestra ed eseguire il binding dei valori ad un modello di vista.
 
-![Finestra dell'estensione della vista](../images/dyn-viewextension.png)
+![Finestra dell'estensione della vista](../../.gitbook/assets/dyn-viewextension.png)
 
 > 1. La finestra dell'estensione della vista è stata sviluppata seguendo l'esempio SampleViewExtension nel repository su GitHub.
 
@@ -21,16 +21,16 @@ Il repository DynamoSamples: [https://github.com/DynamoDS/DynamoSamples](https:/
 Un'estensione della vista è costituita da tre parti essenziali:
 
 * Un assieme contenente una classe che implementa `IViewExtension` e una classe che crea un modello di vista
-* Un file `.xml` che indica a Dynamo dove deve cercare questo assieme in fase di esecuzione e il tipo di estensione
+* Un file `.xml` che indica a Dynamo dove deve cercare questo assieme in fase di runtime e il tipo di estensione
 * Un file `.xaml` che esegue il binding dei dati alla visualizzazione grafica e determina l'aspetto della finestra
 
 **1\. Creazione della struttura del progetto**
 
 Iniziare creando un nuovo progetto `Class Library` denominato `SampleViewExtension`.
 
-![![Creare una nuova libreria di classi](../images/vs-new-project-viewextension-1.jpg).](../images/vs-new-project-viewextension-1.jpg)
+![Creazione di una nuova libreria](../../.gitbook/assets/vs-new-project-viewextension-1.jpg)
 
-![Configurazione di un nuovo progetto](../images/vs-new-project-viewextension-2.jpg)
+![Configurazione di un nuovo progetto](../../.gitbook/assets/vs-new-project-viewextension-2.jpg)
 
 > 1. Creare un nuovo progetto selezionando `File > New > Project`.
 > 2. Selezionare `Class Library`.
@@ -39,14 +39,14 @@ Iniziare creando un nuovo progetto `Class Library` denominato `SampleViewExtensi
 
 In questo progetto, avremo bisogno di due classi. Una classe implementerà `IViewExtension` e un'altra che implementerà `NotificationObject.` `IViewExtension` conterrà tutte le informazioni su come l'estensione verrà distribuita, caricata, utilizzata come riferimento ed eliminata. `NotificationObject` fornirà notifiche per le modifiche in Dynamo e `IDisposable`. Quando si verifica una modifica, il conteggio verrà aggiornato di conseguenza.
 
-![File di classe dell'estensione della vista](../images/vs-viewextension-classes.jpg)
+![File di classe dell'estensione della vista](../../.gitbook/assets/vs-viewextension-classes.jpg)
 
 > 1. Un file di classe denominato `SampleViewExtension.cs` che implementerà `IViewExtension`
 > 2. Un file di classe denominato `SampleWindowViewMode.cs` che implementerà `NotificationObject`
 
 Per utilizzare `IViewExtension`, è necessario il pacchetto NuGet WpfUILibrary. L'installazione di questo pacchetto comporta l'installazione automatica dei pacchetti Core, Services e ZeroTouchLibrary.
 
-![Pacchetti dell'estensione della vista](../images/vs-viewextension-packages.jpg)
+![Pacchetti dell'estensione della vista](../../.gitbook/assets/vs-viewextension-packages.jpg)
 
 > 1. Selezionare WpfUILibrary.
 > 2. Selezionare `Install` per installare tutti i pacchetti dipendenti.
@@ -55,7 +55,7 @@ Per utilizzare `IViewExtension`, è necessario il pacchetto NuGet WpfUILibrary. 
 
 Dalla classe `IViewExtension` determineremo cosa succede quando Dynamo viene avviato, quando l'estensione viene caricata e quando Dynamo viene chiuso. Nel file della classe `SampleViewExtension.cs`, aggiungere il seguente codice:
 
-```
+```c#
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -78,9 +78,8 @@ namespace SampleViewExtension
 
         public void Loaded(ViewLoadedParams p)
         {
-            // Save a reference to your loaded parameters.
-            // You'll need these later when you want to use
-            // the supplied workspaces
+            // Save a reference to your loaded parameters
+            // You'll need these later when you want to use the supplied workspaces
 
             sampleMenuItem = new MenuItem {Header = "Show View Extension Sample Window"};
             sampleMenuItem.Click += (sender, args) =>
@@ -133,7 +132,7 @@ La classe `SampleViewExtension` crea una voce di menu selezionabile per aprire l
 * La classe `public class SampleViewExtension : IViewExtension` `SampleViewExtension` ereditata dall'interfaccia `IViewExtension` fornisce tutto ciò che è necessario per creare la voce di menu.
 * `sampleMenuItem = new MenuItem { Header = "Show View Extension Sample Window" };` crea un elemento MenuItem e lo aggiunge al menu `View`.
 
-![La voce di menu](../images/dyn-menuitem.jpg)
+![La voce di menu](../../.gitbook/assets/dyn-menuitem.jpg)
 
 > 1. La voce di menu
 
@@ -146,7 +145,7 @@ La classe `SampleViewExtension` crea una voce di menu selezionabile per aprire l
 
 Ora che sono stati definiti alcuni parametri di base della finestra, verrà aggiunta la logica per rispondere a vari eventi correlati a Dynamo e verrà richiesto all'interfaccia utente di eseguire l'aggiornamento in base a tali eventi. Copiare il seguente codice nel file della classe `SampleWindowViewModel.cs`:
 
-```
+```c#
 using System;
 using Dynamo.Core;
 using Dynamo.Extensions;
@@ -208,7 +207,7 @@ Questa implementazione della classe del modello di vista è in ascolto di `Curre
 
 Con la logica di base dell'estensione definita, ora specificheremo i dettagli dell'aspetto della finestra con un file `.xaml`. Tutto ciò che serve è una semplice finestra che visualizzi la stringa tramite il binding della proprietà `ActiveNodeTypes` in `TextBlock` `Text`.
 
-![Aggiunta di una finestra](../images/vs-window.jpg)
+![Aggiunta di una finestra](../../.gitbook/assets/vs-window.jpg)
 
 > 1. Fare clic con il pulsante destro del mouse sul progetto e selezionare `Add > New Item...`.
 > 2. Selezionare il modello di controllo utente che verrà modificato per creare una finestra.
@@ -217,7 +216,7 @@ Con la logica di base dell'estensione definita, ora specificheremo i dettagli de
 
 Nel codice della finestra `.xaml`, dovremo eseguire il binding di `SelectedNodesText` ad un blocco di testo. Aggiungere il seguente codice a `SampleWindow.xaml`:
 
-```
+```xml
 <Window x:Class="SampleViewExtension.SampleWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -237,9 +236,9 @@ Nel codice della finestra `.xaml`, dovremo eseguire il binding di `SelectedNodes
 
 * `Text="{Binding ActiveNodeTypes}"` esegue il binding del valore della proprietà `ActiveNodeTypes` in `SampleWindowViewModel.cs` al valore `TextBlock` `Text` nella finestra.
 
-Ora inizializzeremo la finestra di esempio nel file di backing .xaml C# `SampleWindow.xaml.cs`. Aggiungere il seguente codice a `SampleWindow.xaml`:
+Ora inizializzeremo la finestra di esempio nel file di backing .xaml C# `.xaml` `SampleWindow.xaml.cs`. Aggiungere il seguente codice a `SampleWindow.xaml`:
 
-```
+```c#
 using System.Windows;
 
 namespace SampleViewExtension
@@ -259,7 +258,7 @@ namespace SampleViewExtension
 
 L'estensione della vista è ora pronta per essere creata e aggiunta a Dynamo. Dynamo richiede un file `xml` per registrare il nostro output `.dll` come estensione.
 
-![Aggiunta di un nuovo file XML](../images/vs-viewextension-xml.jpg)
+![Aggiunta di un nuovo file XML](../../.gitbook/assets/vs-viewextension-xml.jpg)
 
 > 1. Fare clic con il pulsante destro del mouse sul progetto e selezionare `Add > New Item...`.
 > 2. Selezionare il file XML.
@@ -268,9 +267,9 @@ L'estensione della vista è ora pronta per essere creata e aggiunta a Dynamo. Dy
 
 * Il nome del file segue lo standard di Dynamo per fare riferimento ad un assieme di estensione, come indicato di seguito: `"extensionName"_ViewExtensionDefinition.xml`
 
-Nel file `xml`, aggiungere il seguente codice per indicare a Dynamo dove cercare l'assieme di estensione:
+Nel file `.xml`, aggiungere il seguente codice per indicare a Dynamo dove cercare l'assieme di estensione:
 
-```
+```xml
 <ViewExtensionDefinition>
   <AssemblyPath>C:\Users\username\Documents\Visual Studio 2015\Projects\SampleViewExtension\SampleViewExtension\bin\Debug\SampleViewExtension.dll</AssemblyPath>
   <TypeName>SampleViewExtension.SampleViewExtension</TypeName>
@@ -279,9 +278,9 @@ Nel file `xml`, aggiungere il seguente codice per indicare a Dynamo dove cercare
 
 * In questo esempio, è stato creato l'assieme nella cartella di progetti di default di Visual Studio. Sostituire la destinazione `<AssemblyPath>...</AssemblyPath>` con la posizione dell'assieme.
 
-L'ultimo passaggio consiste nel copiare il file `SampleViewExtension_ViewExtensionDefinition.xml` nella cartella viewExtensions di Dynamo, che si trova nella directory di installazione di Dynamo Core `C:\Program Files\Dynamo\Dynamo Core\1.3\viewExtensions`. È importante notare che sono presenti cartelle separate per `extensions` e `viewExtensions`. Il posizionamento del file `xml` nella cartella errata potrebbe causare errori di caricamento in fase di esecuzione.
+L'ultimo passaggio consiste nel copiare il file `SampleViewExtension_ViewExtensionDefinition.xml` nella cartella viewExtensions di Dynamo, che si trova nella directory di installazione di Dynamo Core `C:\Program Files\Dynamo\Dynamo Core\1.3\viewExtensions`. È importante notare che sono presenti cartelle separate per `extensions` e `viewExtensions`. Il posizionamento del file `.xml` nella cartella errata potrebbe causare errori di caricamento in fase di runtime.
 
-![File XML copiato nella cartella viewExtensions](../images/fe-viewextension-xml.jpg)
+![File XML copiato nella cartella viewExtensions](../../.gitbook/assets/fe-viewextension-xml.jpg)
 
 > 1. Il file `.xml` copiato nella cartella viewExtensions di Dynamo
 

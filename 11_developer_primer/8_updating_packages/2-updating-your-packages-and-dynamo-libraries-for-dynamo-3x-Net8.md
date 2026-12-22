@@ -24,4 +24,10 @@ Poiché Dynamo 3.x viene ora eseguito nel runtime di .NET8, non è garantito che
 
 È molto improbabile che un pacchetto creato per Dynamo 3.x (*utilizzando .NET 8*) funzioni su Dynamo 2.x. Viene inoltre visualizzato un avviso quando si scaricano i pacchetti creati per le versioni più recenti di Dynamo mentre si utilizza una versione precedente.
 
+#### Compatibilità di .NET tra release minori
+
+La compatibilità tra le versioni minori di Dynamo non è garantita solo perché l'interfaccia API del pacchetto non è cambiata. Dipende specificatamente dal fatto che la versione di .NET sottostante sia la stessa:
+
+> 1. Stessa versione di .NET tra le diverse versioni: se un pacchetto è stato creato per Dynamo 3.(N+1) e tale versione utilizza lo stesso runtime .NET di Dynamo 3.N, il pacchetto funzionerà probabilmente senza problemi anche in 3.N, a condizione che non utilizzi API modificate o aggiunte tra quelle versioni.
+>2. Versioni .NET diverse tra le diverse versioni: se Dynamo 3.(N+1) è passato ad una nuova versione principale di .NET (ad esempio, da .NET 8 a .NET 10) mentre la versione 3.N è ancora su quella precedente, allora un pacchetto creato per la versione 3.(N+1) non è sicuro da utilizzare nella versione 3.N. L'incompatibilità tra le versioni di runtime potrebbe causare un errore o un comportamento imprevedibile (API mancanti, incompatibilità dei file binari, ecc.).
 

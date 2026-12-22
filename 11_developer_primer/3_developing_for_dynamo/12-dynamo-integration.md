@@ -6,11 +6,11 @@ In questa guida verranno illustrati vari aspetti di come ospitare Dynamo nell'ap
 
 Sommario:
 
-* [Questa introduzione](13-dynamo-integration.md#dynamo-integration): panoramica generale di ciò che questa guida include e di ciò che Dynamo rappresenta.
-* [Punto di ingresso personalizzato di Dynamo](13-dynamo-integration.md#dynamo-custom-entry-point): come creare DynamoModel e da dove iniziare.
-* [Binding di elementi e traccia](13-dynamo-integration.md#element-binding-and-trace): utilizzo del meccanismo di traccia di Dynamo per unire i nodi nel grafico ai relativi risultati nell'host.
-* [Nodi Selection di Dynamo for Revit](13-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they): come implementare nodi che consentono agli utenti di selezionare oggetti o dati dall'host e passarli come input al grafico di Dynamo.
-* [Panoramica dei pacchetti incorporati di Dynamo](13-dynamo-integration.md#dynamo-built-in-packages-overview): cos'è la libreria di standard di Dynamo e come utilizzare il meccanismo sottostante per inviare i pacchetti con l'integrazione.
+* [Questa introduzione](12-dynamo-integration.md#dynamo-integration): panoramica generale di ciò che questa guida include e di ciò che Dynamo rappresenta.
+* [Punto di ingresso personalizzato di Dynamo](12-dynamo-integration.md#dynamo-custom-entry-point): come creare DynamoModel e da dove iniziare.
+* [Binding di elementi e traccia](12-dynamo-integration.md#element-binding-and-trace): utilizzo del meccanismo di traccia di Dynamo per unire i nodi nel grafico ai relativi risultati nell'host.
+* [Nodi Selection di Dynamo for Revit](12-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they): come implementare nodi che consentono agli utenti di selezionare oggetti o dati dall'host e passarli come input al grafico di Dynamo.
+* [Panoramica dei pacchetti incorporati di Dynamo](12-dynamo-integration.md#dynamo-built-in-packages-overview): cos'è la libreria di standard di Dynamo e come utilizzare il meccanismo sottostante per inviare i pacchetti con l'integrazione.
 
 **Un po' di terminologia:**
 
@@ -26,7 +26,7 @@ In questi documenti verranno utilizzati i termini script, grafico e programma di
 
 Un oggetto di configurazione viene utilizzato per impostare parametri comuni in `DynamoModel` quando viene costruito.
 
-Gli esempi contenuti in questo documento derivano dall'implementazione di DynamoRevit, ovvero un'integrazione in cui Revit ospita `DynamoModel` come modulo aggiuntivo (architettura di plug-in per Revit). Quando viene caricato questo modulo aggiuntivo, viene avviato `DynamoModel` che viene quindi visualizzato all'utente con `DynamoView` e `DynamoViewModel`.
+Gli esempi contenuti in questo documento derivano dall'implementazione di DynamoRevit, ovvero un'integrazione in cui Revit ospita `DynamoModel` come modulo aggiuntivo Quando viene caricato questo modulo aggiuntivo, viene avviato `DynamoModel` che viene quindi visualizzato all'utente con `DynamoView` e `DynamoViewModel`.
 
 Dynamo è un progetto .NET in C# e, per utilizzarlo come processo nell'applicazione, è necessario essere in grado di ospitare ed eseguire il codice .NET.
 
@@ -44,9 +44,9 @@ Attualmente l'elenco in Dynamo for Revit include solo `Revit\SDA\bin\ICSharpCode
 
 #### Cosa sono ASM e LibG
 
-ASM è la libreria della geometria di Autodesk su cui si basa Dynamo.
+ASM è la libreria della geometria di Autodesk su cui si basa quella di Dynamo.
 
-LibG è un wrapper intuitivo per.NET intorno al kernel di geometria ASM. LibG condivide il suo schema di controllo delle versioni con ASM: utilizza lo stesso numero di versione principale e secondaria di ASM per indicare che è il wrapper corrispondente di una particolare versione di ASM. Quando viene specificata una versione di ASM, la versione di LibG corrispondente dovrebbe essere la stessa. Nella maggior parte dei casi, LibG dovrebbe funzionare con tutte le versioni di ASM di una particolare versione principale. Ad esempio, LibG 223 dovrebbe essere in grado di caricare qualsiasi versione di ASM 223.
+LibG è un wrapper .NET intuitivo creato appositamente per il kernel geometrico ASM. LibG condivide il suo schema di controllo delle versioni con ASM: utilizza lo stesso numero di versione principale e secondaria di ASM per indicare che è il wrapper corrispondente di una particolare versione di ASM. Quando viene specificata una versione di ASM, la versione di LibG corrispondente dovrebbe essere la stessa. Nella maggior parte dei casi, LibG dovrebbe funzionare con tutte le versioni di ASM di una particolare versione principale. Ad esempio, LibG 223 dovrebbe essere in grado di caricare qualsiasi versione di ASM 223.
 
 #### Caricamento di ASM in Dynamo Sandbox
 
@@ -58,11 +58,9 @@ private static readonly List<string> ProductsWithASM = new List<string>()
  { "Revit", "Civil", "Robot Structural Analysis", "FormIt" }; 
 ```
 
-Dynamo eseguirà una ricerca nel Registro di sistema di Windows per trovare se i prodotti Autodesk presenti in questo elenco sono installati nel computer dell'utente. Se uno di questi è installato, cercherà i file binari ASM, otterrà la versione e cercherà una versione di LibG corrispondente in Dynamo.
+In Dynamo verrà eseguita una ricerca nel Registro di sistema di Windows per verificare se i prodotti Autodesk presenti in questo elenco sono installati sul computer dell'utente. Se uno di questi è installato, cercherà i file binari ASM, ne rileverà la versione e cercherà la versione corrispondente di libG in Dynamo.
 
-Data la versione di ASM, la seguente API ShapeManager selezionerà la posizione del precaricatore di LibG corrispondente da caricare. Se c'è una corrispondenza esatta di versione, tale posizione verrà utilizzata, altrimenti verrà caricata la versione di LibG più vicina a quella riportata qui sotto, ma con la stessa versione principale.
-
-Esempio: se Dynamo è integrato con una build per sviluppatori di Revit in cui è presente una build 225.3.0 di ASM più recente, Dynamo tenterà di utilizzare LibG 225.3.0, se presente, altrimenti tenterà di utilizzare la versione principale più vicina e precedente rispetto alla prima scelta, ossia 225.0.0.
+Data la versione di ASM, la seguente API ShapeManager selezionerà la posizione del precaricatore di LibG corrispondente da caricare. Se c'è una corrispondenza esatta di versione, tale posizione verrà utilizzata, altrimenti verrà caricata la versione di LibG più vicina a quella riportata qui sotto, ma con la stessa versione principale. Ad esempio, se Dynamo è integrato con una build di sviluppo di Revit in cui è presente una build ASM più recente (225.3.0), Dynamo tenterà di utilizzare libG 225.3.0, se presente. Altrimenti cercherà di utilizzare la versione principale più vicina inferiore alla sua prima scelta, ovvero la 225.0.0.
 
 `public static string GetLibGPreloaderLocation(Version asmVersion, string dynRootFolder)`
 
@@ -70,7 +68,7 @@ Esempio: se Dynamo è integrato con una build per sviluppatori di Revit in cui �
 
 Revit è la prima voce nell'elenco di ricerca dei prodotti ASM, il che significa che per default `DynamoSandbox.exe` tenterà di caricare ASM da Revit per primo. Occorre comunque assicurarsi che la sessione di lavoro Dynamo for Revit integrata carichi ASM dall'host di Revit corrente: ad esempio, se l'utente dispone sia di R2018 che di R2020 sul computer, quando si avvia Dynamo for Revit da R2020, Dynamo for Revit deve utilizzare ASM 225 da R2020 anziché ASM 223 da R2018. Per forzare il caricamento della versione specificata, gli integratori dovranno implementare chiamate simili a quelle indicate di seguito.
 
-```
+```c#
 internal static Version PreloadAsmFromRevit() 
 
 { 
@@ -123,7 +121,7 @@ Il percorso di impostazione delle preferenze di default viene gestito da `PathMa
 * ConsoleHeight // È l'altezza del display della console.
 * ShowPreviewBubbles // Indica se visualizzare i simboli circolari di anteprima.
 * ShowConnector // Indica se i connettori sono visualizzati.
-* ConnectorType //Indica il tipo di connettore: Bezier o Polilinea.
+* ConnectorType // Indica il tipo di connettore: Bezier o Polilinea.
 * BackgroundPreviews // Indica lo stato attivo dell'anteprima dello sfondo specificata.
 * RenderPrecision // È il livello di precisione di rendering; un livello più basso genera mesh con meno triangoli. Un livello più alto genererà una geometria più uniforme nell'anteprima dello sfondo. 128 è un valore sufficiente per ottenere rapidamente un'anteprima della geometria.
 * ShowEdges // Indica se verrà eseguito il rendering dei bordi di superfici e di solidi.
@@ -133,7 +131,7 @@ Il percorso di impostazione delle preferenze di default viene gestito da `PathMa
 * UseHardwareAcceleration // Indica se Dynamo utilizza l'accelerazione hardware, se supportata.
 * NumberFormat // È la precisione decimale utilizzata per visualizzare i numeri nel simbolo circolare di anteprima toString().
 * MaxNumRecentFiles // È il numero massimo di percorsi di file recenti da salvare.
-* RecentFiles // È un elenco di percorsi di file aperti di recente, che influisce direttamente sull'elenco dei file recenti nella pagina di avvio di Dynamo.
+* RecentFiles // È un elenco di percorsi di file aperti di recente. Se si seleziona questa opzione, l'elenco dei file recenti nella pagina iniziale di Dynamo cambierà direttamente.
 * BackupFiles // È un elenco di percorsi di file di backup.
 * CustomPackageFolders // È un elenco di cartelle contenenti file binari zero-touch e percorsi di directory che verranno analizzati alla ricerca di pacchetti e nodi personalizzati.
 * PackageDirectoriesToUninstall // È un elenco di pacchetti utilizzati da Package Manager per determinare quali pacchetti sono contrassegnati per l'eliminazione. Questi percorsi verranno eliminati, se possibile, durante l'avvio di Dynamo.
@@ -142,7 +140,7 @@ Il percorso di impostazione delle preferenze di default viene gestito da `PathMa
 * BackupFilesCount // Indica il numero di backup che verranno eseguiti.
 * PackageDownloadTouAccepted // Indica se l'utente ha accettato le condizioni d'uso per il download di pacchetti da Package Manager.
 * OpenFileInManualExecutionMode // Indica lo stato di default della casella di controllo Apri in modalità di esecuzione manuale in OpenFileDialog.
-* NamespacesToExcludeFromLibrary // Indica quali (se presenti) spazi dei nomi non devono essere visualizzati nella libreria di nodi di Dynamo. Formato stringa: "[nome libreria]:[spazio dei nomi completo]"
+* NamespacesToExcludeFromLibrary // Indica quali (se presenti) spazi dei nomi non devono essere visualizzati nella libreria di nodi di Dynamo. Formato stringa: "[nome libreria]:[spazio dei nomi completo]".
 
 Esempio di impostazioni delle preferenze serializzate:
 
@@ -246,7 +244,7 @@ Esempio di impostazioni delle preferenze serializzate:
 </PreferenceSettings> 
 ```
 
-* Extensions // È un elenco di estensioni che implementano IExtension; se è nullo, Dynamo caricherà le estensioni dal percorso di default (cartella `extensions` sotto la cartella Dynamo).
+* Extensions // Un elenco di estensioni che implementano IExtension. Se è nullo, in Dynamo verranno caricate le estensioni dal percorso di default (cartella `extensions` all'interno della cartella Dynamo).
 * IsHeadless // Indica se Dynamo viene avviato senza interfaccia utente, con effetti sull'analisi.
 * UpdateManager // È l'implementazione di UpdateManager da parte dell'integratore; vedere la descrizione precedente.
 * ProcessMode // È equivalente a TaskProcessMode. La modalità è sincrona se in fase di test, altrimenti è asincrona. Controlla il comportamento dell'utilità di programmazione. Anche gli ambienti a thread singolo possono impostare questa opzione sulla modalità sincrona.
@@ -304,9 +302,9 @@ Quando un grafico di Dynamo viene aperto dal disco, i dati di traccia salvati in
   * CallSite e meccanismo di traccia consentono di fornire un GUID persistente che l'implementatore del nodo può utilizzare per il ricollegamento.
 * CallSite
   * Il file eseguibile contiene più CallSite. Queste classi CallSite vengono utilizzate per inviare l'esecuzione ai vari punti da cui devono essere inviate:
-    * Libreria C#
-    * Metodo incorporato
-    * Funzione di DesignScript
+    * Libreria C#.
+    * Metodo incorporato.
+    * Funzione di DesignScript.
     * Nodo personalizzato (funzione DS).
 * TraceSerializer
   * Gestisce la serializzazione e la deserializzazione dei dati nella traccia. Questo meccanismo segue un processo in più passaggi per gestore i dati di traccia:
@@ -377,7 +375,7 @@ Se è stato attivato il binding di elementi, è possibile mantenere il lavoro es
 
 ***
 
-![Creazione di muri](../images/creates_walls.png)
+![Creazione di muri](../../.gitbook/assets/creates_walls.png)
 
 #### Confronto di binding di elementi e traccia
 
@@ -466,15 +464,15 @@ Alla successiva esecuzione del grafico, esaminiamo la traccia, troviamo l'ID mem
 
 Il flusso di due esecuzioni consecutive del grafico che crea un singolo `TraceExampleItem` è simile al seguente:
 
-![Prima chiamata](../images/Trace-first-call.png)
+![Prima chiamata](../../.gitbook/assets/Trace-first-call.png)
 
-![Seconda chiamata](../images/Trace-second-call.png)
+![Seconda chiamata](../../.gitbook/assets/Trace-second-call.png)
 
 La stessa idea è illustrata nell'esempio successivo con un caso di utilizzo del nodo DynamoRevit più realistico.
 
 #### Diagramma della traccia
 
-![Passaggi della traccia](../images/trace_diagram.png) ![Flusso della traccia](../images/trace_alt_diagram.png)
+![Passaggi della traccia](../../.gitbook/assets/trace_diagram.png) ![Flusso della traccia](../../.gitbook/assets/trace_alt_diagram.png)
 
 #### NOTA
 
@@ -560,7 +558,7 @@ Le fasi importanti dell'esecuzione del costruttore in relazione al binding di el
 
 * Gli oggetti traccia salvati nelle versioni precedenti a Dynamo 3.0 vengono memorizzati utilizzando SOAP, pertanto non sono supportati nelle versioni più recenti. I dati sul binding degli elementi salvati in precedenza verranno ignorati e il messaggio seguente verrà visualizzato in Dynamo 3.0 e versioni successive. I dati sul binding degli elementi verranno salvati alla successiva esecuzione e al successivo salvataggio dell'area di lavoro.
 
-![Compatibilità del binding di elementi](../images/element_binding_compatibility_message.jpg)
+![Compatibilità del binding di elementi](../../.gitbook/assets/element_binding_compatibility_message.jpg)
 
 #### ElementBinding deve essere attivato per default?
 
@@ -574,13 +572,14 @@ A livello generale, **un buon modo per concettualizzare questi nodi è come una 
 
 In DynamoRevit sono presenti più nodi `Selection`. Possiamo suddividerli in almeno due gruppi:
 
-![Nodi Selection di Revit](../images/revitSelectionNodes.png)
+![Nodi Selection di Revit](../../.gitbook/assets/revitSelectionNodes.png)
 
 1.  Selezione dell'interfaccia utente:
 
     I nodi di `DynamoRevit` di esempio di questa categoria sono `SelectModelElement`, `SelectElementFace`.
 
     Questi nodi consentono all'utente di passare al contesto dell'interfaccia utente di Revit e selezionare un elemento o un gruppo di elementi. Gli ID di tali elementi vengono acquisiti e alcune funzioni di conversione vengono eseguite; viene creato un wrapper o viene estratta e convertita la geometria dall'elemento. La conversione che viene eseguita dipende dal tipo di nodo scelto dall'utente.
+
 2.  Query nel documento
 
     I nodi di esempio in questa categoria sono `AllElementsOfClass`, `AllElementsOfCategory`.
@@ -602,7 +601,7 @@ In DynamoRevit sono presenti più nodi `Selection`. Possiamo suddividerli in alm
 
 I workflow in Dynamo for Civil 3D sono molto simili alla descrizione precedente per Revit. Di seguito sono riportati due gruppi tipici di nodi Selection in Dynamo for Civil 3D:
 
-![Nodi Selection di Civil 3D](../images/civilSelectionNodes.png)
+![Nodi Selection di Civil 3D](../../.gitbook/assets/civilSelectionNodes.png)
 
 ### Problemi:
 
@@ -613,9 +612,9 @@ I workflow in Dynamo for Civil 3D sono molto simili alla descrizione precedente 
 
 ### Diagrammi del flusso di dati
 
-![Flusso di selezione](../images/selectModelElement.png)
+![Flusso di selezione](../../.gitbook/assets/selectModelElement.png)
 
-![Flusso di selezione2](../images/selectElementFace.png)
+![Flusso di selezione2](../../.gitbook/assets/selectElementFace.png)
 
 ### Implementazione tecnica: (fare riferimento ai diagrammi precedenti):
 
@@ -624,7 +623,7 @@ I nodi Selection vengono implementati ereditando proprietà dai tipi `SelectionB
 * Implementazione di un metodo `BuildOutputAST`; questo metodo deve restituire un albero sintattico astratto (AST), che verrà eseguito in un certo momento in futuro, quando il nodo deve essere eseguito. Nel caso dei nodi Selection, dovrebbe restituire elementi o geometria dagli ID elemento. [https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280](https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280)
 * L'implementazione di `BuildOutputAST` è una delle parti più difficili dell'implementazione dei nodi `NodeModel`/dell'interfaccia utente. È consigliabile inserire quanta più logica possibile in una funzione C# e incorporare semplicemente un nodo di chiamata di funzione AST in AST. Si noti che qui `node` è un nodo AST nell'albero sintattico astratto, non è un nodo nel grafico di Dynamo.
 
-![Flusso di selezione2](../images/selectionAST.png)
+![Flusso di selezione2](../../.gitbook/assets/selectionAST.png)
 
 * Serializzazione
   *   Poiché si tratta di tipi derivati da `NodeModel` espliciti (non ZeroTouch), richiedono anche l'implementazione di un [JsonConstructor] che verrà utilizzato durante la deserializzazione del nodo da un file .dyn.
@@ -638,9 +637,10 @@ I nodi Selection vengono implementati ereditando proprietà dai tipi `SelectionB
 
 * [https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs](https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs)
 * [Case study NodeModel - Interfaccia utente personalizzata](5-nodemodel-case-study-custom-ui.md)
-* [Aggiornamento di pacchetti e librerie di Dynamo per Dynamo 2.x](6-0-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
-* [Aggiornamento di pacchetti e librerie di Dynamo per Dynamo 3.x](6-1-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
-* [Aggiornamento di pacchetti e librerie di Dynamo per Dynamo 4.x](6-2-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [Aggiornamento di pacchetti e librerie di Dynamo per Dynamo 2.x](../8_updating_packages\1-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
+* [Aggiornamento di pacchetti e librerie di Dynamo per Dynamo 3.x](../8_updating_packages\2-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
+* [Aggiornamento di pacchetti e librerie di Dynamo per Dynamo 4.x](../8_updating_packages\3-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [Migrazione delle icone dei nodi per Dynamo 4.x](../8_updating_packages\4-migrating-node-icons.md)
 
 #### DynamoRevit:
 

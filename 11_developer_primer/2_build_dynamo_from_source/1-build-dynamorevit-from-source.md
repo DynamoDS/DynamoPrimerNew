@@ -199,7 +199,7 @@ Ora eseguire ogni riga del costruttore fino a quando non viene rilevata l'eccezi
 
 Se si continua ad eseguire la funzione, si rileverà l'eccezione visualizzata nella finestra di DynamoRevit. Osservando la finestra Call Stack, si può vedere che l'eccezione è stata originariamente generata da un metodo denominato `Autodesk.Revit.CurveAPIUtils.CreateNurbsCurve`. Fortunatamente in questo caso l'eccezione è stata risolta e Dynamo non si è arrestato in modo anomalo. Il processo di debug ha fornito il contesto per il problema, portandoci a un altro metodo nel codice sorgente.
 
-Poiché non si tratta di una libreria open source, non si possono apportare modifiche. Ora che si hanno ulteriori informazioni, è possibile segnalare il problema con maggiore contesto, presentando un [problema](https://guides.github.com/features/issues/) su GitHub o si potrebbe proporre una soluzione alternativa per questo problema eseguendo una richiesta pull.
+Poiché non si tratta di una libreria open source, non si possono apportare modifiche. Ora che si hanno ulteriori informazioni, è possibile segnalare il problema con maggiore contesto, presentando un [problema](https://guides.github.com/features/issues/) su GitHub o si potrebbe proporre una soluzione per questo problema eseguendo una richiesta pull.
 
 ![Eccezione in Visual Studio](../../.gitbook/assets/vs-exception.jpg)
 

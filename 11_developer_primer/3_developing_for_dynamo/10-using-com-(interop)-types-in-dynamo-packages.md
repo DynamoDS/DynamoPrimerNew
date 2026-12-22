@@ -18,11 +18,11 @@ Dynamo delega l'equivalenza dei tipi al runtime .NET (dotnet). Ad esempio, 2 tip
 
 ## Come evitare conflitti tra tipi di interoperabilità incorporati
 
-Alcuni pacchetti sono già stati creati con tipi di interoperabilità incorporati (ad esempio CivilConnection). Il caricamento di 2 pacchetti con assiemi di interoperabilità incorporati che non sono considerati equivalenti (versioni diverse come definito [qui](https://learn.microsoft.com/it-it/dotnet/framework/interop/type-equivalence-and-embedded-interop-types)) causerà `package load error`. Per questo motivo, è consigliabile che gli autori dei pacchetti utilizzino l'associazione dinamica (nota anche come associazione tardiva) per i tipi di interoperabilità (la soluzione è descritta anche [qui](https://blogs.iis.net/samng/the-pain-of-deploying-primary-interop-assemblies)).
+Alcuni pacchetti sono già stati creati con tipi di interoperabilità incorporati (ad esempio CivilConnection). Il caricamento di 2 pacchetti con assiemi di interoperabilità incorporati che non sono considerati equivalenti (versioni diverse come definito [qui](https://learn.microsoft.com/en-us/dotnet/framework/interop/type-equivalence-and-embedded-interop-types)) causerà `package load error`. Per questo motivo, è consigliabile che gli autori dei pacchetti utilizzino l'associazione dinamica (nota anche come associazione tardiva) per i tipi di interoperabilità (la soluzione è descritta anche [qui](https://blogs.iis.net/samng/the-pain-of-deploying-primary-interop-assemblies)).
 
 È possibile seguire questo esempio:
 
-```
+```c#
 public class Application
     {
         string m_sProdID = "SomeNamespace.Application";
@@ -44,5 +44,4 @@ public class Application
             {}
         }
     }
-}
 ```
