@@ -341,7 +341,7 @@ namespace CustomNodeModel.CustomNodeModel
 
 일반적인 근본 원인은 노드를 만들 때 포트를 다시 만든 생성자를 사용했기 때문입니다. 그 대신 포트를 로드한 생성자를 사용했어야 합니다. 이러한 생성자는 일반적으로 `[JsonConstructor]`로 표시됩니다. _예제는 아래를 참조하십시오._
 
-\![Broken JSON](<../../.gitbook/assets/broken-json (1).jpg>)
+![Broken JSON](<../../.gitbook/assets/broken-json (1).jpg>)
 
 이 문제는 다음과 같은 이유로 발생할 수 있습니다.
 
