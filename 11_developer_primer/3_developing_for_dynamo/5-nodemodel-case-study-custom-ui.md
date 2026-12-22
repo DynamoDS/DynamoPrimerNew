@@ -341,7 +341,7 @@ Prima di creare il progetto, il passaggio finale consiste nell'aggiungere un fil
 
 La causa principale comune è che il nodo è stato creato utilizzando un costruttore che ha ricreato le porte. Invece, avrebbe dovuto essere utilizzato un costruttore che ha caricato le porte. Questi costruttori sono generalmente contrassegnati `[JsonConstructor]`. _Per alcuni esempi, vedere di seguito._
 
-\![Broken JSON](<../../.gitbook/assets/broken-json (1).jpg>)
+![Broken JSON](<../../.gitbook/assets/broken-json (1).jpg>)
 
 Ciò può verificarsi perché:
 
