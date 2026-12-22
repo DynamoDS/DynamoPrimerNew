@@ -71,7 +71,7 @@ git이 설치되어 있으면 Dynamo 리포지토리를 복제할 수 있습니�
 > 4. **Visual Studio 2022 Preview/2026 Insider**(Community, Professional 또는 Enterprise)를 찾습니다.
 > 5. **설치**를 클릭하여 기존 Visual Studio 설치와 함께 추가합니다.
 
-\![Visual Studio preview](<../../.gitbook/assets/vs-preview (1).png>) \![Visual Studio 2026 insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
+![Visual Studio preview](<../../.gitbook/assets/vs-preview (1).png>) ![Visual Studio 2026 insider](<../../.gitbook/assets/vs-2026-insiders (1).png>)
 
 설치가 모두 완료되면 Visual Studio를 시작하고 `Dynamo\src`에 있는 `Dynamo.All.sln` 솔루션을 열 수 있습니다.
 
