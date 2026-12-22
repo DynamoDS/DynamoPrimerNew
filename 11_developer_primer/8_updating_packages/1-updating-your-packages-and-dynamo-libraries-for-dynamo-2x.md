@@ -4,7 +4,7 @@
 
 Dynamo 2.0은 주 릴리즈이며 일부 API가 변경되거나 제거되었습니다. 노드 및 패키지 작성자에게 영향을 미칠 수 있는 가장 큰 변경 사항 중 하나는 JSON 파일 형식으로의 전환입니다.
 
-일반적으로 Zero Touch 노드 작성자는 2.0에서 패키지를 실행하기 위해 할 작업이 거의 없습니다.
+일반적으로 Zero Touch 노드 작성자는 2.x에서 패키지를 실행하기 위해 할 작업이 거의 없습니다.
 
 NodeModel에서 직접 파생되는 노드와 UI 노드는 2.x에서 실행하는 데 더 많은 작업이 필요합니다.
 
@@ -14,34 +14,16 @@ NodeModel에서 직접 파생되는 노드와 UI 노드는 2.x에서 실행하�
 
 ### 일반 패키징 규칙: <a href="#general-packaging-rules" id="general-packaging-rules"></a>
 
-* Dynamo 또는 Dynamo Revit .dll을 패키지와 번들로 묶지 마십시오. 이러한 dll은 Dynamo에 의해 이미 로드됩니다. 사용자가 로드한 버전과 다른 버전을 번들로 묶으면 _(예: Dynamo Core 1.3을 배포하는데 사용자가 Dynamo 2.0에서 패키지를 실행 중인 경우)_ 이상한 런타임 버그가 발생합니다. 여기에는 `DynamoCore.dll`, `DynamoServices.dll`, `DSCodeNodes.dll`, `ProtoGeometry.dll` 등의 dll이 포함됩니다.
-* 가능하다면 `newtonsoft.json.net`을 패키지와 번들로 묶어서 배포하지 마십시오. 이 dll은 Dynamo 2.x에 의해서도 이미 로드됩니다. 위와 동일한 이슈가 발생할 수 있습니다.
-* 가능하다면 `CEFSharp`을 패키지와 번들로 묶어서 배포하지 마십시오. 이 dll은 Dynamo 2.x에 의해서도 이미 로드됩니다. 위와 동일한 이슈가 발생할 수 있습니다.
+* Dynamo 또는 Dynamo Revit .dll을 패키지와 번들로 묶지 마십시오. 이러한 .dll은 Dynamo에 의해 이미 로드됩니다. 사용자가 로드한 버전과 다른 버전을 번들로 묶으면 _(예: Dynamo Core 1.3을 배포하는데 사용자가 Dynamo 2.0에서 패키지를 실행 중인 경우)_ 이상한 런타임 버그가 발생합니다. 여기에는 `DynamoCore.dll`, `DynamoServices.dll`, `DSCoreNodes.dll`, `ProtoGeometry.dll` 등의 .dll이 포함됩니다.
+* 가능하다면 `newtonsoft.json.net`을 패키지와 번들로 묶어서 배포하지 마십시오. 이 .dll은 Dynamo 2.x에 의해서도 이미 로드됩니다. 위와 동일한 이슈가 발생할 수 있습니다.
+* 가능하다면 `CEFSharp`을 패키지와 번들로 묶어서 배포하지 마십시오. 이 .dll은 Dynamo 2.x에 의해서도 이미 로드됩니다. 위와 동일한 이슈가 발생할 수 있습니다.
 * 일반적으로, 해당 종속성 버전을 제어해야 하는 경우 Dynamo 또는 Revit과 종속성을 공유하지 않도록 합니다.
-
-### 일반적인 이슈: <a href="#common-issues" id="common-issues"></a>
-
-1) 그래프를 열었을 때 일부 노드에 이름이 같은 포트가 여러 개 있었지만, 저장할 때는 그래프가 올바르게 표시되었습니다. 이 이슈는 몇 가지 원인으로 인해 발생할 수 있습니다.
-
-일반적인 근본 원인은 노드를 만들 때 포트를 다시 만든 생성자를 사용했기 때문입니다. 그 대신 포트를 로드한 생성자를 사용했어야 합니다. 이러한 생성자는 일반적으로 `[JsonConstructor]`로 표시됩니다. _예제는 아래를 참조하십시오._
-
-![손상된 JSON](images/broken-json.jpg)
-
-이 문제는 다음과 같은 이유로 발생할 수 있습니다.
-
-* 일치하는 `[JsonConstructor]`가 없거나 JSON .dyn에서 `Inports` 및 `Outports`를 전달하지 않았습니다.
-* 동일한 프로세스에 두 가지 버전의 JSON.net이 동시에 로드되어 .net 런타임 오류가 발생해 생성자를 표시하는 데 `[JsonConstructor]` 속성을 올바르게 사용할 수 없었습니다.
-* 현재 Dynamo 버전과 다른 버전의 DynamoServices.dll이 패키지와 함께 번들로 묶여서 .net 런타임이 `[MultiReturn]` 속성을 식별하지 못해 다양한 속성으로 표시된 Zero-Touch 노드에 해당 속성이 적용되지 않습니다. 노드가 여러 포트가 아닌 하나의 사전 출력을 반환하는 것을 확인할 수 있습니다.
-
-2) 그래프를 로드할 때 노드가 완전히 누락되어 콘솔에 몇 가지 오류가 표시됩니다.
-
-* 이는 몇 가지 이유로 역직렬화에 실패한 경우 발생할 수 있습니다. 필요한 특성만 직렬화하는 것이 좋습니다. 로드하거나 저장할 필요가 없는 복잡한 특성에는 `[JsonIgnore]`를 사용하여 무시할 수 있습니다. 이러한 특성으로는 `function pointer, delegate, action,` 또는 `event` 등이 있습니다. 이러한 특성은 일반적으로 역직렬화에 실패하여 런타임 오류를 발생시키므로 직렬화해서는 안 됩니다.
 
 ### 심층적으로 업그레이드하기: <a href="#upgrading-in-depth" id="upgrading-in-depth"></a>
 
 ### 사용자 지정 노드 1.3 - > 2.0 <a href="#custom-nodes-13----20" id="custom-nodes-13----20"></a>
 
-[libraries.js에서 사용자 지정 노드 구성하기](https://github.com/DynamoDS/Dynamo/wiki/Library-2.0-Add-Ons-Organization#customnodes)
+[libraries.js에서 사용자 지정 노드 구성하기](../3_developing_for_dynamo/8-defining-custom-package-organisation-dynamo2.0+.md)
 
 알려진 이슈:
 
@@ -129,15 +111,15 @@ vs
 
 `InPorts.Add(new PortModel(PortType.Input, this, new PortData("Port Name", "Port Description"))); //Recommended 2.0`
 
-변환된 코드의 예제는 Dynamo 리포지토리 -> [DynamoConvert.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/DynamoConvert.cs#L142) 또는 [FileSystem.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/Input/FileSystem.cs#L281)에서 확인할 수 있습니다.
+변환된 코드의 예제는 Dynamo 리포지토리 -> [DynamoConvert.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/DynamoConvert.cs#L142) 또는 [FileSystem.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/Input/FileSystem.cs#L281)에서 확인할 수 있습니다.
 
-2.0 API 변경 사항의 영향을 받는 다른 일반적인 사용 사례는 포트 커넥터의 유무에 따라 노드 동작을 결정하는 `BuildAst()` 메서드에서 일반적으로 사용하는 메서드와 관련이 있습니다. 이전에는 연결된 포트 상태의 유효성을 검사하는 데 `HasConnectedInput(index)`가 사용되었습니다. 이제 개발자는 `InPorts[0].IsConnected` 특성을 사용하여 포트 연결 상태를 확인해야 합니다. 이 아이콘의 예는 Dynamo 리포지토리의 [ColorRange.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0\_master/src/Libraries/CoreNodeModels/ColorRange.cs#L83)에서 확인할 수 있습니다.
+2.0 API 변경 사항의 영향을 받는 다른 일반적인 사용 사례는 포트 커넥터의 유무에 따라 노드 동작을 결정하는 `BuildAst()` 메서드에서 일반적으로 사용하는 메서드와 관련이 있습니다. 이전에는 연결된 포트 상태의 유효성을 검사하는 데 `HasConnectedInput(index)`가 사용되었습니다. 이제 개발자는 `InPorts[0].IsConnected` 특성을 사용하여 포트 연결 상태를 확인해야 합니다. 이 아이콘의 예는 Dynamo 리포지토리의 [ColorRange.cs](https://github.com/DynamoDS/Dynamo/blob/RC2.0.0_master/src/Libraries/CoreNodeModels/ColorRange.cs#L83)에서 확인할 수 있습니다.
 
 ### 예제: <a href="#examples" id="examples"></a>
 
 1.3 UI 노드를 Dynamo 2.x로 업그레이드하는 과정을 살펴보겠습니다.
 
-```
+```c#
 using System;
 using System.Collections.Generic;
 using Dynamo.Graph.Nodes;
@@ -192,9 +174,9 @@ namespace CustomNodeModel.CustomNodeModel
 }
 ```
 
-이 `nodeModel` 클래스가 2.0에서 올바르게 로드 및 저장되도록 하려면 포트 로드를 처리하는 jsonConstructor를 추가하기만 하면 됩니다. 기본 생성자에 포트를 전달하기만 하면 이 구현은 비어 있습니다.
+이 `nodeModel` 클래스가 2.0에서 올바르게 로드 및 저장되도록 하려면 포트 로드를 처리하는 JSON 생성자를 추가하기만 하면 됩니다. 기본 생성자에 포트를 전달하기만 하면 이 구현은 비어 있습니다.
 
-```
+```c#
 [JsonConstructor]
 protected GridNodeModel(IEnumerable<PortModel> Inports, IEnumerable<PortModel> Outports ) :
 base(Inports,Outports)
@@ -203,19 +185,19 @@ base(Inports,Outports)
 }
 ```
 
-참고: `RegisterPorts()`는 노드 클래스의 입력 및 출력 매개변수 속성을 사용하여 새 포트를 생성하므로 JsonConstructor에서 이를 호출하거나 이에 대한 변형을 호출하지 마십시오 우리는 생성자에게 전달되는 로드된 포트를 사용하려고 하므로 **호출해서는 안 됩니다**.
+참고: `RegisterPorts()`는 노드 클래스의 입력 및 출력 매개변수 속성을 사용하여 새 포트를 생성하므로 JSON 생성자에서 이를 호출하거나 이에 대한 변형을 호출하지 마십시오. 우리는 생성자에게 전달되는 로드된 포트를 사용하려고 하므로 **호출해서는 안 됩니다**.
 
-```
+```c#
 [InPortNames("xCount", "yCount")]
 [InPortTypes("double", "double")]
 ```
 
-이 예에서는 가능한 최소한의 로드 JSON 생성자를 추가합니다. 하지만 생성자 내부에 이벤트 처리를 위한 수신기를 설정하는 등 좀 더 복잡한 구성 논리를 수행해야 한다면 어떻게 해야 할까요? \
- [DynamoSamples 리포지토리](https://github.com/DynamoDS/DynamoSamples)에서 가져온 다음 샘플은 이 문서의 `JsonConstructors Section` 위쪽에 링크되어 있습니다.
+이 예에서는 가능한 최소한의 로드 JSON 생성자를 추가합니다. 하지만 생성자 내부에 이벤트 처리를 위한 수신기를 설정하는 등 좀 더 복잡한 구성 논리를 수행해야 한다면 어떻게 해야 할까요? 다음 샘플은
+[DynamoSamples 리포지토리](https://github.com/DynamoDS/DynamoSamples)에서 가져왔으며 이 문서의 `JsonConstructors Section` 위에 링크되어 있습니다.
 
 다음은 UI 노드에 대한 보다 복잡한 생성자입니다.
 
-```
+```c#
  public ButtonCustomNodeModel()
         {
             // When you create a UI node, you need to do the
@@ -239,25 +221,25 @@ base(Inports,Outports)
             // The arugment lacing is the way in which Dynamo handles
             // inputs of lists. If you don't want your node to
             // support argument lacing, you can set this to LacingStrategy.Disabled.
-            ArgumentLacing = LacingStrategy.Disabled;
+            this.ArgumentLacing = LacingStrategy.Disabled;
 
             // We create a DelegateCommand object which will be 
             // bound to our button in our custom UI. Clicking the button 
             // will call the ShowMessage method.
-            ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
+            var ButtonCommand = new DelegateCommand(ShowMessage, CanShowMessage);
 
             // Setting our property here will trigger a 
             // property change notification and the UI 
             // will be updated to reflect the new value.
-            ButtonText = defaultButtonText;
-            WindowText = defaultWindowText;
+            this.ButtonText = defaultButtonText;
+            this.WindowText = defaultWindowText;
         }
 ```
 
 파일에서 이 노드를 로드하기 위한 JSON 생성자를 추가할 때 이 논리 중 일부를 다시 생성해야 합니다. 이때, 포트를 생성하거나 레이싱을 설정하거나 파일에서 로드할 수 있는 특성의 기본값을 설정하는 코드는 포함하지 않습니다.
 
-```
-        // This constructor is called when opening a Json graph.
+```c#
+        // This constructor is called when opening a JSON graph.
 
         [JsonConstructor]
         ButtonCustomNodeModel(IEnumerable<PortModel> inPorts, IEnumerable<PortModel> outPorts) : base(inPorts, outPorts)

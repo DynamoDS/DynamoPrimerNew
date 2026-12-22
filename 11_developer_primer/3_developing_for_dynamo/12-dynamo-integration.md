@@ -6,11 +6,11 @@ Dynamo 시각적 프로그래밍 언어에 대한 통합 문서입니다.
 
 목차:
 
-* [이 소개](13-dynamo-integration.md#dynamo-integration) 이 안내서에서 다루는 내용을 간략하게 소개하고 Dynamo가 무엇인지 개략적으로 설명합니다.
-* [Dynamo 사용자 지정 진입점](13-dynamo-integration.md#dynamo-custom-entry-point) DynamoModel을 작성하는 방법과 시작 위치를 안내합니다.
-* [요소 바인딩 및 추적](13-dynamo-integration.md#element-binding-and-trace) Dynamo의 추적 메커니즘을 사용하여 그래프의 노드를 호스트의 결과에 바인딩하는 방법을 설명합니다.
-* [Dynamo Revit 선택 노드](13-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they) 사용자가 호스트에서 객체 또는 데이터를 선택하고 이를 Dynamo 그래프에 입력으로 전달할 수 있는 노드를 구현하는 방법을 안내합니다.
-* [Dynamo 기본 제공 패키지 개요](13-dynamo-integration.md#dynamo-built-in-packages-overview) Dynamo 표준 라이브러리란 무엇이며 기본 메커니즘을 사용하여 통합을 포함한 패키지를 제공하는 방법을 설명합니다.
+* [이 소개](12-dynamo-integration.md#dynamo-integration) 이 안내서에서 다루는 내용을 간략하게 소개하고 Dynamo가 무엇인지 개략적으로 설명합니다.
+* [Dynamo 사용자 지정 진입점](12-dynamo-integration.md#dynamo-custom-entry-point) DynamoModel을 작성하는 방법과 시작 위치를 안내합니다.
+* [요소 바인딩 및 추적](12-dynamo-integration.md#element-binding-and-trace) Dynamo의 추적 메커니즘을 사용하여 그래프의 노드를 호스트의 결과에 바인딩하는 방법을 설명합니다.
+* [Dynamo Revit 선택 노드](12-dynamo-integration.md#dynamo-revit-selection-nodes-what-are-they) 사용자가 호스트에서 객체 또는 데이터를 선택하고 이를 Dynamo 그래프에 입력으로 전달할 수 있는 노드를 구현하는 방법을 안내합니다.
+* [Dynamo 기본 제공 패키지 개요](12-dynamo-integration.md#dynamo-built-in-packages-overview) Dynamo 표준 라이브러리란 무엇이며 기본 메커니즘을 사용하여 통합을 포함한 패키지를 제공하는 방법을 설명합니다.
 
 **용어 설명:**
 
@@ -26,9 +26,9 @@ Dynamo 시각적 프로그래밍 언어에 대한 통합 문서입니다.
 
 구성 객체는 구성 시 `DynamoModel`에 대한 공통 매개변수를 설정하는 데 사용됩니다.
 
-이 문서에서 제시하는 예시는 DynamoRevit 구현에서 가져온 것으로, 이 구현은 Revit이 `DynamoModel`을 애드인으로 호스팅하는 통합입니다. (Revit용 플러그인 아키텍처). 이 애드인이 로드되면 `DynamoModel`을 시작한 다음 `DynamoView` 및 `DynamoViewModel`을 사용하여 사용자에게 표시합니다.
+이 문서에서 제시하는 예시는 DynamoRevit 구현에서 가져온 것으로, 이 구현은 Revit이 `DynamoModel`을 애드인으로 호스팅하는 통합입니다. 이 애드인이 로드되면 `DynamoModel`을 시작한 다음 `DynamoView` 및 `DynamoViewModel`을 사용하여 사용자에게 표시합니다.
 
-Dynamo는 c# .net 프로젝트이므로, 응용프로그램의 프로세스에서 사용하려면 .net 코드를 호스팅하고 실행할 수 있어야 합니다.
+Dynamo는 C# .net 프로젝트이므로, 응용프로그램의 프로세스에서 사용하려면 .net 코드를 호스팅하고 실행할 수 있어야 합니다.
 
 DynamoCore는 교차 플랫폼 컴퓨팅 엔진이자 코어 모델 모음으로, .net 또는 mono(향후 .net core)를 사용하여 빌드할 수 있습니다. 그러나 DynamoCoreWPF는 Dynamo의 Windows 전용 UI 구성요소를 포함하며 다른 플랫폼에서는 컴파일되지 않습니다.
 
@@ -44,7 +44,7 @@ DynamoCore는 교차 플랫폼 컴퓨팅 엔진이자 코어 모델 모음으로
 
 #### ASM 및 LibG란
 
-ASM은 Dynamo의 기반으로 구축된 ADSK 형상 라이브러리입니다.
+ASM은 Dynamo 형상 라이브러리의 기반으로 구축된 ADSK 형상 라이브러리입니다.
 
 LibG는 ASM 형상 커널을 감싸는 .Net 사용자에게 친숙한 래퍼입니다. LibG는 해당 버전 관리 체계를 ASM과 공유합니다. 즉, ASM과 같은 주 버전 및 부 버전 번호를 사용하여 특정 ASM 버전에 해당하는 래퍼임을 나타냅니다. ASM 버전이 제공되면 해당 LibG 버전이 같아야 합니다. 대부분의 경우 LibG는 특정 주 버전의 모든 ASM 버전에서 작동해야 합니다. 예를 들어 LibG 223은 모든 ASM 223 버전을 로드할 수 있어야 합니다.
 
@@ -58,11 +58,9 @@ private static readonly List<string> ProductsWithASM = new List<string>()
  { "Revit", "Civil", "Robot Structural Analysis", "FormIt" }; 
 ```
 
-Dynamo는 Windows 레지스트리를 검색하여 이 리스트에 있는 Autodesk 제품이 사용자 컴퓨터에 설치되어 있는지 확인합니다. 이러한 Autodesk 제품 중 일부가 설치되어 있으면 ASM 바이너리를 검색하여 버전을 가져온 후 Dynamo에서 해당하는 libG 버전을 찾습니다.
+Dynamo는 Windows 레지스트리를 검색하여 이 리스트에 있는 Autodesk 제품이 사용자 컴퓨터에 설치되어 있는지 확인합니다. 이러한 버전 중 하나라도 설치되어 있으면 ASM 바이너리를 검색하고 버전을 가져온 후 Dynamo에서 해당 libG 버전을 찾습니다.
 
-이 ASM 버전을 고려해 다음 ShapeManager API는 로드하려는 해당 LibG 프리로더 위치를 선택합니다. 정확히 일치하는 버전이 있으면 해당 버전이 사용되고 그렇지 않으면 아래와 같이 주 버전이 동일한 가장 최근 버전의 LibG가 로드됩니다.
-
-예: 최신 ASM 빌드 225.3.0이 포함된 Revit 개발 빌드와 Dynamo가 통합되었는데 LibG 225.3.0이 있으면 Dynamo는 이 버전을 사용합니다. LibG 225.3.0이 없으면 이 버전보다 낮은 가장 최신 주 버전(예: 225.0.0)을 사용합니다.
+이 ASM 버전을 고려해 다음 ShapeManager API는 로드하려는 해당 LibG 프리로더 위치를 선택합니다. 정확히 일치하는 버전이 있으면 해당 버전이 사용되고 그렇지 않으면 아래와 같이 주 버전이 동일한 가장 최근 버전의 LibG가 로드됩니다. 예를 들어, Dynamo가 최신 ASM 빌드 225.3.0이 있는 Revit 개발자 빌드와 통합된 경우 Dynamo는 libG 225.3.0이 있는 경우 이를 사용하려고 시도합니다. 그렇지 않으면 첫 번째 선택 버전보다 낮은 가장 가까운 주 버전(예: 225.0.0)을 사용하려고 시도합니다.
 
 `public static string GetLibGPreloaderLocation(Version asmVersion, string dynRootFolder)`
 
@@ -70,7 +68,7 @@ Dynamo는 Windows 레지스트리를 검색하여 이 리스트에 있는 Autode
 
 Revit은 ASM 제품 검색 리스트의 첫 번째 항목입니다. 즉, 기본적으로 `DynamoSandbox.exe`는 가장 먼저 Revit에서 ASM을 로드하려고 합니다. 그러나, 저희는 통합된 D4R 작업 세션이 현재 Revit 호스트에서 ASM을 로드하도록 하고 싶습니다. 예를 들어, 사용자 컴퓨터에 R2018과 R2020이 둘 다 설치되어 있는 경우 R2020에서 D4R을 시작하면 D4R은 R2018에서 ASM 223을 사용하는 대신 R2020에서 ASM 225를 사용해야 합니다. 통합 개발자는 지정된 버전을 로드하도록 다음과 유사한 호출을 구현해야 합니다.
 
-```
+```c#
 internal static Version PreloadAsmFromRevit() 
 
 { 
@@ -116,32 +114,32 @@ StartupConfiguration은 DynamoModel을 초기화하기 위한 매개변수로 �
 
 기본 설정 경로는 `PathManager.PreferenceFilePath`(예: `"AppData\\Roaming\\Dynamo\\Dynamo Revit\\2.5\\DynamoSettings.xml"`)에서 관리됩니다. 통합 개발자는 사용자화된 기본 설정 파일도 해당 위치에 제공할지를 결정할 수 있으며, 이 위치는 경로 관리자와 일치해야 합니다. 직렬화된 기본 설정 속성은 다음과 같습니다.
 
-* IsFirstRun // 이 Dynamo 버전을 처음 실행하는지를 나타냄(예: GA 동의 여부 메시지를 표시해야 할지 결정하는 데 사용됨). 또한 사용자가 일관된 환경을 사용할 수 있도록 새 Dynamo 버전을 시작할 때 기존 Dynamo 기본 설정을 마이그레이션해야 하는지를 결정하는 데도 사용됩니다
-* IsUsageReportingApproved // 사용량 보고가 승인되었는지를 나타냄
-* IsAnalyticsReportingApproved // 분석 보고가 승인되었는지를 나타냄
-* LibraryWidth // Dynamo 왼쪽 라이브러리 패널의 폭
-* ConsoleHeight // 콘솔 디스플레이의 높이
-* ShowPreviewBubbles // 미리보기 풍선을 표시해야 하는지를 나타냄
-* ShowConnector // 커넥터의 표시 여부를 나타냄
-* ConnectorType //커넥터 유형(베지어 또는 폴리선)을 나타냄
-* BackgroundPreviews // 지정된 배경 미리보기의 활성 상태를 나타냄
+* IsFirstRun //이 Dynamo 버전을 처음 실행하는지를 나타냄(예: GA 동의 여부 메시지를 표시해야 할지 결정하는 데 사용됨). 또한 사용자가 일관된 환경을 사용할 수 있도록 새 Dynamo 버전을 시작할 때 기존 Dynamo 기본 설정을 마이그레이션해야 하는지를 결정하는 데도 사용됩니다
+* IsUsageReportingApproved // 사용량 보고가 승인되었는지 여부를 나타냅니다.
+* IsAnalyticsReportingApproved // 분석 보고가 승인되었는지 여부를 나타냅니다.
+* LibraryWidth // Dynamo 왼쪽 라이브러리 패널의 폭입니다.
+* ConsoleHeight // 콘솔 디스플레이의 높이입니다.
+* ShowPreviewBubbles // 미리보기 풍선을 표시해야 하는지 여부를 나타냅니다.
+* ShowConnector // 커넥터의 표시 여부를 나타냅니다.
+* ConnectorType //커넥터 유형(베지어 또는 폴리선)을 나타냅니다.
+* BackgroundPreviews // 지정된 배경 미리보기의 활성 상태를 나타냅니다.
 * RenderPrecision // 렌더링 정밀도 수준(낮을수록 더 적은 수의 삼각형을 사용하여 메쉬가 생성됨) 삼각형 수가 많을수록 배경 미리보기에서 더 부드러운 형상이 생성됩니다. 128은 형상을 빠르게 미리 보는 데 적합한 값입니다.
-* ShowEdges // 표면 및 솔리드 모서리를 렌더링할지를 나타냄
-* ShowDetailedLayout // 사용되지 않음
-* WindowX, WindowY // Dynamo 창의 마지막 X, Y 좌표
-* WindowW, WindowH // Dynamo 창의 마지막 폭, 높이
-* UseHardwareAcceleration // 지원되는 경우 Dynamo에서 하드웨어 가속을 사용해야 함
-* NumberFormat // 미리보기 풍선 toString()에 숫자를 표시하는 데 사용되는 소수점 자릿수
-* MaxNumRecentFiles // 저장할 최근 파일 경로의 최대 수
-* RecentFiles // 최근에 연 파일 경로 리스트. 이 리스트를 수정하면 Dynamo 시작 페이지의 최근 파일 리스트에 직접 영향을 줍니다.
-* BackupFiles // 백업 파일 경로 리스트
+* ShowEdges // 표면 및 솔리드 모서리를 렌더링할지 여부를 나타냅니다.
+* ShowDetailedLayout // 사용되지 않습니다.
+* WindowX, WindowY // Dynamo 창의 마지막 X, Y 좌표입니다.
+* WindowW, WindowH // Dynamo 창의 마지막 폭, 높이입니다.
+* UseHardwareAcceleration // 지원되는 경우 Dynamo에서 하드웨어 가속을 사용해야 합니다.
+* NumberFormat // 미리보기 풍선 toString()에 숫자를 표시하는 데 사용되는 소수점 자릿수입니다.
+* MaxNumRecentFiles // 저장할 최근 파일 경로의 최대 수입니다.
+* RecentFiles // 최근에 연 파일 경로 리스트입니다. 이 옵션을 터치하면 Dynamo 홈페이지의 최근 파일 리스트에 직접 영향을 줍니다.
+* BackupFiles // 백업 파일 경로의 리스트입니다.
 * CustomPackageFolders // 패키지 및 사용자 노드가 있는지 스캔할 Zero-Touch 바이너리 및 디렉터리 경로가 포함된 폴더 리스트
 * PackageDirectoriesToUninstall // Package Manager가 삭제 표시할 패키지를 결정하는 데 사용되는 패키지 리스트. 이러한 경로는 가능한 경우 Dynamo 시작 중에 삭제됩니다.
 * PythonTemplateFilePath // 새 PythonScript 노드를 작성할 때 시작 템플릿으로 사용할 Python(.py) 파일의 경로. 이 경로는 통합을 위한 사용자 Python 템플릿 설정하는 데 사용할 수 있습니다.
-* BackupInterval // 그래프가 자동으로 저장되는 기간(밀리초)을 나타냄
-* BackupFilesCount // 만들 백업 수를 나타냄
-* PackageDownloadTouAccepted // 사용자가 패키지 관리자에서 패키지를 다운로드하기 위한 이용 약관에 동의했는지를 나타냄
-* OpenFileInManualExecutionMode // OpenFileDialog의 "수동 모드에서 열기" 확인란의 기본 상태를 나타냄
+* BackupInterval // 그래프가 자동으로 저장되는 기간(밀리초)을 나타냅니다.
+* BackupFilesCount // 만들 백업 수를 나타냅니다.
+* PackageDownloadTouAccepted // 사용자가 패키지 관리자에서 패키지를 다운로드하기 위한 이용 약관에 동의했는지를 나타냅니다.
+* OpenFileInManualExecutionMode // OpenFileDialog의 "수동 모드에서 열기" 확인란의 기본 상태를 나타냅니다.
 * NamespacesToExcludeFromLibrary // Dynamo 노드 라이브러리에 표시하 수 없는 네임스페이스(있는 경우)를 나타냄 문자열 형식: "[라이브러리 이름]:[정규화된 네임스페이스]"
 
 직렬화된 기본 설정의 예는 다음과 같습니다.
@@ -246,9 +244,9 @@ StartupConfiguration은 DynamoModel을 초기화하기 위한 매개변수로 �
 </PreferenceSettings> 
 ```
 
-* Extensions // IExtension을 구현하는 확장 리스트. null인 경우 Dynamo가 기본 경로(Dynamo 폴더 아래 `extensions` 폴더)에서 확장을 로드합니다.
+* Extensions // IExtension을 구현하는 확장의 리스트입니다. null인 경우 Dynamo는 기본 경로(Dynamo 폴더 아래의 `extensions` 폴더)에서 확장을 로드합니다.
 * IsHeadless // Dynamo가 UI 없이 실행되는지를 나타냄. 분석에 영향을 줍니다.
-* UpdateManager // 통합 개발자의 UpdateManager 구현, 위의 설명 참조
+* UpdateManager // 통합 개발자의 UpdateManager 구현, 위의 설명을 참고하십시오.
 * ProcessMode // TaskProcessMode와 동일하며 테스트 모드인 경우 동기, 그렇지 않으면 비동기임. 이 속성은 스케줄러의 동작을 제어합니다. 단일 스레드 환경에서는 이 속성을 동기로 설정할 수도 있습니다.
 
 대상 StartConfiguration을 사용하여 `DynamoModel` 시작
@@ -299,9 +297,9 @@ _추적_은 데이터를 .dyn(Dynamo 파일)으로 직렬화할 수 있는 Dynam
 #### 용어집:
 
 * 추적 메커니즘:
-  * Dynamo에서 요소 바인딩 구현
+  * Dynamo에서 요소 바인딩을 구현합니다.
   * 추적 메커니즘을 사용하여 객체가 작성된 형상에 다시 바인딩되도록 할 수 있습니다
-  * Callsite 및 추적 메커니즘은 노드 구현자가 다시 연결하는 데 사용할 수 있는 영구 GUID를 제공합니다
+  * Callsite 및 추적 메커니즘은 노드 구현자가 다시 연결하는 데 사용할 수 있는 영구 GUID를 제공합니다.
 * Callsite
   * 실행 파일에는 여러 개의 Callsite가 포함되어 있습니다. 이러한 Callsite는 다음에서 디스패치해야 하는 여러 위치로 실행을 디스패치하는 데 사용됩니다.
     * C# 라이브러리
@@ -377,7 +375,7 @@ Dynamo는 라이브 프로그래밍 환경이며 그래프를 변경하면 새�
 
 ***
 
-![벽 작성](../images/creates_walls.png)
+![벽 작성](../../.gitbook/assets/creates_walls.png)
 
 #### 추적과 요소 바인딩 비교
 
@@ -466,15 +464,15 @@ TraceableId 클래스는 추적에 저장하려는 각 `TraceExampleItem`에 대
 
 단일 `TraceExampleItem`을 작성하는 그래프를 두 번 연속으로 실행하는 흐름은 다음과 같습니다.
 
-![첫 번째 호출](../images/Trace-first-call.png)
+![첫 번째 호출](../../.gitbook/assets/Trace-first-call.png)
 
-![두 번째 호출](../images/Trace-second-call.png)
+![두 번째 호출](../../.gitbook/assets/Trace-second-call.png)
 
 다음 예에서는 같은 개념을 더 실제적인 DynamoRevit 노드 사용 사례를 사용하여 보여줍니다.
 
 #### 추적 다이어그램
 
-![추적 단계](../images/trace_diagram.png) ![추적 흐름](../images/trace_alt_diagram.png)
+![추적 단계](../../.gitbook/assets/trace_diagram.png) ![추적 흐름](../../.gitbook/assets/trace_alt_diagram.png)
 
 #### 참고:
 
@@ -560,7 +558,7 @@ DynamoRevit용으로 구현될 때 요소 바인딩을 사용하는 노드가 �
 
 * Dynamo 3.0 이전 버전에서 저장된 추적 객체는 SOAP를 사용하여 저장되어 있기 때문에 최신 버전에서는 지원되지 않습니다. 이로 인해 이전에 저장된 요소 바인딩 데이터는 무시되며, Dynamo 3.0 이상 버전에서는 아래 메시지가 표시됩니다. 요소 바인딩 데이터는 작업공간을 다시 실행한 후 저장할 때 저장됩니다.
 
-![요소 바인딩 호환성](../images/element_binding_compatibility_message.jpg)
+![요소 바인딩 호환성](../../.gitbook/assets/element_binding_compatibility_message.jpg)
 
 #### ElementBinding을 기본적으로 설정해야 합니까?
 
@@ -574,13 +572,14 @@ DynamoRevit용으로 구현될 때 요소 바인딩을 사용하는 노드가 �
 
 DynamoRevit에는 여러 개의 `Selection` 노드가 있습니다. 최소 두 개의 그룹으로 나눌 수 있습니다.
 
-![Revit 선택 노드](../images/revitSelectionNodes.png)
+![Revit 선택 노드](../../.gitbook/assets/revitSelectionNodes.png)
 
 1.  사용자 UI 선택:
 
     이 카테고리에서 `DynamoRevit` 노드의 예는 `SelectModelElement`, `SelectElementFace`입니다.
 
-    이러한 노드를 사용하면 사용자는 Revit UI 컨텍스트로 전환하고 요소 또는 요소 세트를 선택할 수 있습니다. 그러면 선택된 요소의 ID가 캡처되고 일부 변환 함수가 실행되어 래퍼가 작성되거나 형상이 요소에서 추출 및 변환됩니다. 실행되는 변환은 사용자가 선택하는 노드 유형에 따라 달라집니다.
+    이러한 노드를 사용하면 사용자가 Revit UI 컨텍스트로 전환하고 요소 또는 요소 세트를 선택할 수 있습니다. 이러한 요소의 ID가 캡처되고 일부 변환 함수가 실행되머 래퍼가 작성되거나 요소에서 형상이 추출 및 변환됩니다. 실행되는 변환은 사용자가 선택하는 노드 유형에 따라 달라집니다.
+
 2.  문서 조회:
 
     이 카테고리에서 노드의 예는 `AllElementsOfClass`, `AllElementsOfCategory`입니다.
@@ -602,7 +601,7 @@ DynamoRevit에는 여러 개의 `Selection` 노드가 있습니다. 최소 두 �
 
 D4C의 워크플로우는 위에서 Revit에 대해 설명한 내용과 매우 유사하며 D4C에서 일반적인 두 가지 선택 노드 세트는 다음과 같습니다.
 
-![Civil 3D 선택 노드](../images/civilSelectionNodes.png)
+![Civil 3D 선택 노드](../../.gitbook/assets/civilSelectionNodes.png)
 
 ### 문제:
 
@@ -613,9 +612,9 @@ D4C의 워크플로우는 위에서 Revit에 대해 설명한 내용과 매우 �
 
 ### 데이터 흐름 다이어그램
 
-![선택 흐름](../images/selectModelElement.png)
+![선택 흐름](../../.gitbook/assets/selectModelElement.png)
 
-![선택 흐름2](../images/selectElementFace.png)
+![선택 흐름2](../../.gitbook/assets/selectElementFace.png)
 
 ### 기술 구현: (위 다이어그램 참조):
 
@@ -624,7 +623,7 @@ D4C의 워크플로우는 위에서 Revit에 대해 설명한 내용과 매우 �
 * `BuildOutputAST` 메서드 구현. 이 메서드는 노드가 실행되는 미래의 어느 시점에 실행될 AST를 반환해야 합니다. 선택 노드의 경우 요소 ID에서 요소 또는 형상을 반환해야 합니다. [https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280](https://github.com/DynamoDS/DynamoRevit/blob/master/src/Libraries/RevitNodesUI/Selection.cs#L280)
 * `BuildOutputAST` 구현은 `NodeModel`/UI 노드를 구현하는 데 있어 가장 어려운 부분 중 하나입니다. C# 함수에 가능한 한 많은 논리를 포함하고 AST 함수 호출 노드를 AST에 포함하는 것이 가장 좋습니다. 여기에서 `node`는 Dynamo 그래프의 노드가 아니라 추상 구문 트리의 AST 노드입니다.
 
-![선택 흐름2](../images/selectionAST.png)
+![선택 흐름2](../../.gitbook/assets/selectionAST.png)
 
 * 직렬화 -
   *   명시적인 `NodeModel` 파생 유형(ZeroTouch가 아님)이므로 .dyn 파일에서 노드를 역직렬화하는 동안 사용할 [JsonConstructor]도 구현해야 합니다.
@@ -638,9 +637,10 @@ D4C의 워크플로우는 위에서 Revit에 대해 설명한 내용과 매우 �
 
 * [https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs](https://github.com/DynamoDS/Dynamo/blob/ec10f936824152e7dd7d6d019efdcda0d78a5264/src/Libraries/CoreNodeModels/Selection.cs)
 * [NodeModel 사례 연구 - 사용자 지정 UI](5-nodemodel-case-study-custom-ui.md)
-* [Dynamo 2.x용 패키지 및 Dynamo 라이브러리 업데이트하기](6-0-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
-* [Dynamo 3.x용 패키지 및 Dynamo 라이브러리 업데이트하기](6-1-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
-* [Dynamo 4.x용 패키지 및 Dynamo 라이브러리 업데이트하기](6-2-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [Dynamo 2.x용 패키지 및 Dynamo 라이브러리 업데이트하기](../8_updating_packages\1-updating-your-packages-and-dynamo-libraries-for-dynamo-2x.md)
+* [Dynamo 3.x용 패키지 및 Dynamo 라이브러리 업데이트하기](../8_updating_packages\2-updating-your-packages-and-dynamo-libraries-for-dynamo-3x-Net8.md)
+* [Dynamo 4.x용 패키지 및 Dynamo 라이브러리 업데이트하기](../8_updating_packages\3-updating-your-packages-and-dynamo-libraries-for-dynamo-4x.md)
+* [Dynamo 4.x용 노드 아이콘 마이그레이션](../8_updating_packages\4-migrating-node-icons.md)
 
 #### DynamoRevit:
 
