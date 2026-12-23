@@ -1,12 +1,14 @@
-# Diferencias en el servicio de cálculo de Dynamo con la versión de escritorio de Dynamo
+# Diferencias entre Dynamo Cloud Compute y la versión de escritorio de Dynamo
 
 En esta página, se destacan las diferencias que debe tener en cuenta al escribir programas de Dynamo para que se ejecuten en el contexto de la nube del servicio de cálculo de Dynamo.
 
 ## ¿Qué es DaaS?
 
-DaaS, Dynamo como servicio, servicio de cálculo de Dynamo y otros términos relacionados hacen referencia a lo mismo, el tiempo de ejecución central de Dynamo al ejecutarse en un contexto de nube. Esto significa que el gráfico no se está ejecutando en el equipo. Actualmente, solo se puede acceder a DaaS a través de la extensión Dynamo Player para Forma, donde los usuarios pueden cargar y gestionar archivos `.dyn` creados en el entorno de escritorio, ejecutar archivos `.dyn` compartidos por sus compañeros a través de la extensión o utilizar rutinas de `.dyn` precargadas proporcionadas por Autodesk como ejemplos.
+Es posible que haya visto documentación que hace referencia a DaaS, Dynamo como servicio, servicio de cálculo de Dynamo o Dynamo Cloud Compute. Estos términos se refieren a lo mismo: que el tiempo de ejecución central de Dynamo se realiza en un contexto de nube. Esto significa que el gráfico no se está ejecutando en el equipo. Actualmente, solo se puede acceder a DaaS a través de la extensión Dynamo Player para Forma, donde los usuarios pueden cargar y gestionar archivos `.dyn` creados en el entorno de escritorio, ejecutar archivos `.dyn` compartidos por sus compañeros a través de la extensión o utilizar rutinas de `.dyn` precargadas proporcionadas por Autodesk como ejemplos.
 
 Debido a que los gráficos se ejecutan en este contexto de nube y no en el equipo, por el momento, DaaS no puede utilizar directamente los contextos de anfitrión tradicionales de Dynamo (Revit, Civil 3D, etc.). Si desea utilizar tipos de esos programas en el gráfico, deberá serializarlos (guardarlos) en el gráfico mediante el nodo `Data.Remember` u otras técnicas de serialización dentro del gráfico. Estos son similares a los flujos de trabajo que debe utilizar al escribir gráficos para la función Diseño generativo de Revit.
+
+Para obtener más información sobre el servicio de cálculo de Dynamo, consulte los [documentos del servicio de cálculo de Dynamo](../dynamo-compute-service/README.md).
 
 ## ¿Qué versión de Dynamo ejecuta el código?
 

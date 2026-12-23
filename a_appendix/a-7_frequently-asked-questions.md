@@ -103,3 +103,15 @@ Versiones estables
 Compilaciones diarias y versiones estables
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## ¿El diseño generativo está disponible en Dynamo Sandbox?
+
+La función Diseño generativo se suministra con Autodesk Revit, y es compatible con este. Al instalar Revit, diseño generativo y el Reproductor de Dynamo ya vienen de serie, y funcionan inmediatamente, a través de Dynamo for Revit.
+
+Dynamo Sandbox y Dynamo para otros hosts (como Dynamo for Civil 3D) no incluyen el diseño generativo y no tienen compatibilidad oficial con él.
+
+Algunos usuarios avanzados han conseguido ejecutar diseño generativo en Sandbox añadiendo los paquetes de una instalación de Revit a las rutas de paquetes de Sandbox. Este sistema no está respaldado por pruebas ni soporte de Autodesk, y es posible que algunas partes, como "Abrir en Dynamo", no funcionen según lo previsto. Si usted lo intenta, trátelo como un ensayo experimental.
+
+{% hint style="info" %}
+Si necesita diseño generativo para su trabajo, la ruta oficial recomendada es la función Diseño generativo en Revit. Si le gustaría que saliese también para otras modalidades de Dynamo, háganoslo saber en el [foro de Dynamo](https://forum.dynamobim.com/). Las opiniones que allí se comunican ayudan a orientar futuras versiones.
+{% endhint %}
