@@ -103,3 +103,15 @@ _NVIDIA 控制台範例：_
 每日建置版本和穩定發行版本
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## Dynamo Sandbox 中是否提供衍生式設計？
+
+衍生式設計隨附於 Autodesk Revit 中，也只在當中受到支援。安裝 Revit 時，當中即隨附衍生式設計和 Dynamo 播放器，可透過 Dynamo for Revit 直接使用。
+
+Dynamo Sandbox 和其他主體 (包括 Dynamo for Civil 3D) 中的 Dynamo 不包含衍生式設計，也未正式支援。
+
+一些進階使用者透過將 Revit 安裝中的套件加入 Sandbox 的套件路徑，讓衍生式設計能在 Sandbox 中執行。這種機制並未經過測試或支援，而且其中部分功能 (例如「以 Dynamo 開啟」) 可能無法如預期般運作。如果想嘗試，請將其視為實驗性質。
+
+{% hint style="info" %}
+如果您的工作需要衍生式設計，支援的路徑是 Revit 中的衍生式設計。如果您想在其他 Dynamo 版本中看到此功能，請在 [Dynamo 論壇](https://forum.dynamobim.com/)告訴我們。提供回饋有助於塑造未來的發展。
+{% endhint %}
