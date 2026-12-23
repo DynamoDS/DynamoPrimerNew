@@ -1,12 +1,14 @@
-# Dynamo 计算服务与 Desktop Dynamo 的差异
+# Dynamo 云计算与 Desktop Dynamo 的差异
 
 此页面重点介绍在编写要在 Dynamo 计算服务云上下文中执行的 Dynamo 程序时应注意的差异。
 
 ## 什么是 DaaS？
 
-DaaS、Dynamo 即服务、Dynamo 计算服务等均指同一件事：Dynamo 的核心运行时在云上下文中执行。这意味着您的图形不会在您的计算机上执行。DaaS 目前只能通过适用于 Forma 的 Dynamo Player 扩展访问，在该扩展中，用户可以上载和管理在桌面环境中创建的 `.dyn` 文件、通过该扩展运行同事共享的 `.dyn` 文件，或者使用 Autodesk 提供的预加载 `.dyn` 例程作为示例。
+您可能已经看到提及 DaaS、Dynamo 即服务或 Dynamo 云计算的文档。这些都指同一件事：在云上下文中执行 Dynamo 的核心运行时。这意味着您的图形不会在您的计算机上执行。DaaS 目前只能通过适用于 Forma 的 Dynamo Player 扩展访问，在该扩展中，用户可以上载和管理在桌面环境中创建的 `.dyn` 文件、通过该扩展运行同事共享的 `.dyn` 文件，或者使用 Autodesk 提供的预加载 `.dyn` 例程作为示例。
 
 由于您的图形运行在此云上下文中，而不是在您的计算机上，因此 DaaS 目前无法直接使用传统的 Dynamo 主机上下文（Revit、Civil 3D 等）。如果要在图形中使用这些程序中的类型，则需要使用 `Data.Remember` 节点或其他图形内序列化技术将它们序列化（保存）到图形中。这些工作流与在 Revit 中为衍生式设计编写图形时需要使用的工作流类似。
+
+有关 Dynamo 计算服务的详细信息，请参阅 [Dynamo 计算服务文档](../dynamo-compute-service/README.md)。
 
 ## 哪个版本的 Dynamo 正在执行我的代码？
 

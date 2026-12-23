@@ -103,3 +103,15 @@ _NVIDIA 控制面板示例：_
 每日内部版和稳定版本
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## 衍生式设计在 Dynamo 沙盒中是否可用？
+
+衍生式设计仅随 Autodesk Revit 一起提供，且在其中受支持。安装 Revit 时，衍生式设计和 Dynamo Player 会一同安装，并通过 Dynamo for Revit 开箱即用。
+
+Dynamo 沙箱和其他主机中的 Dynamo（包括 Dynamo for Civil 3D）不包含衍生式设计，也不正式支持它。
+
+一些高级用户通过将 Revit 安装中的软件包添加到沙箱的软件包路径，成功让衍生式设计在沙箱中运行。该设置未经测试，也不受支持，其中某些部分（例如“在 Dynamo 中打开”）可能无法按预期工作。如果您尝试，请将其视为实验性功能。
+
+{% hint style="info" %}
+如果您的工作需要衍生式设计，支持的路径为 Revit 中的衍生式设计。如果您希望在其他 Dynamo 版本中看到此功能，请在 [Dynamo 论坛](https://forum.dynamobim.com/)上告知我们。这些反馈有助于决定后续的开发方向。
+{% endhint %}
