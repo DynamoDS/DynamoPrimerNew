@@ -1,46 +1,46 @@
-# Manuel d’utilisation du guide, communauté et plate-forme Dynamo
+# Manual de introducción, comunidad y plataforma de Dynamo
 
-Ce guide comprend des chapitres développés avec Mode Lab. Ces chapitres portent sur les bases essentielles pour développer vos propres programmes visuels avec Dynamo et les principales connaissances sur la façon d’améliorer Dynamo.
+Este manual de introducción incluye capítulos desarrollados con Mode Lab. Estos capítulos se centran en los conceptos básicos que necesita para empezar a trabajar y desarrollar sus propios programas visuales con Dynamo e influyen decisivamente en cómo llevar Dynamo a un nivel superior.
 
-### Manuel d’utilisation du guide
+### Manual de introducción
 
-Ce guide s’adresse à des lecteurs de différents milieux et niveaux de compétences. Les sections suivantes présentent de manière générale la configuration de Dynamo, l’interface utilisateur et les concepts clés. Nous recommandons aux nouveaux utilisateurs de se pencher sur les rubriques suivantes :
+Este manual se ha diseñado para lectores de diferentes orígenes y con distintos niveles de habilidades. En las siguientes secciones, se ofrece información general sobre la configuración de Dynamo, la interfaz de usuario y los conceptos clave. Es recomendable que los nuevos usuarios aborden los siguientes temas:
 
-* [Qu’est-ce que Dynamo et comment fonctionne-t-il ?](1-what-is-dynamo.md)
-* [Configuration de Dynamo](../2_setup_for_dynamo/)
-* [Interface utilisateur](../3_user_interface/)
-* [Nœuds et fils](../4_nodes_and_wires/)
+* [¿Qué es Dynamo y cómo funciona?](1-what-is-dynamo.md)
+* [Configuración de Dynamo](../2_setup_for_dynamo/)
+* [Interfaz de usuario](../3_user_interface/)
+* [Nodos y cables](../4_nodes_and_wires/)
 
-Si vous souhaitez acquérir une compréhension plus approfondie de chaque élément, par exemple d’un nœud particulier et du concept qui le sous-tend, les principes fondamentaux sont traités dans un chapitre dédié.
+Para los usuarios que deseen obtener información más exhaustiva de cada elemento, como un nodo específico y el concepto subyacente, abordaremos los conceptos básicos en capítulos específicos.
 
-* [Nœuds et concepts essentiels](../5_essential_nodes_and_concepts/)
+* [Nodos y conceptos básicos](../5_essential_nodes_and_concepts/)
 
-Pour découvrir la démonstration des workflows Dynamo, consultez les graphiques illustrés dans la section Exemples de workflows. Suivez les instructions ci-jointes pour créer vos propres graphiques Dynamo.
+Si desea ver la demostración de los flujos de trabajo de Dynamo, hemos incluido algunos gráficos en la sección Flujos de trabajo de ejemplo. Siga las instrucciones que se adjuntan para crear sus propios gráficos de Dynamo.
 
-* [Vase paramétrique](../10_sample_workflow/10-1_getting-started-workflows/1-parametric-vase.md)
+* [Jarrón paramétrico](../10_sample_workflow/10-1_getting-started-workflows/1-parametric-vase.md)
 
-![](<../.gitbook/assets/vase1 (3).gif>)
+\![](<../.gitbook/assets/vase1 (3).gif>)
 
-* [Points d’attraction](../10_sample_workflow/10-1_getting-started-workflows/2-attractor-points.md)
+* [Puntos de atractor](../10_sample_workflow/10-1_getting-started-workflows/2-attractor-points.md)
 
-![](<../.gitbook/assets/attractor1 (1).gif>)
+\![](<../.gitbook/assets/attractor1 (1).gif>)
 
 {% hint style="info" %}
-D’autres exercices thématiques figurent dans les chapitres suivants, à mesure que sont abordés les différents sujets relatifs à Dynamo. Les **exercices** se trouvent généralement dans la dernière section de chaque page.
+En capítulos posteriores, se pueden encontrar más ejercicios específicos de los temas, ya que abordamos diferentes aspectos de Dynamo. Los **ejercicios** se suelen encontrar en la última sección de cada página.
 {% endhint %}
 
-### Communauté
+### La comunidad
 
-Dynamo ne serait pas ce qu’il est sans un groupe d’utilisateurs passionnés et de contributeurs actifs. Interagissez avec la communauté en suivant le [blog](http://dynamobim.org/blog/), en ajoutant votre travail à la galerie ou en discutant de Dynamo sur le [forum](https://forum.dynamobim.com).
+Dynamo no sería lo que es sin un grupo fiel de fervientes usuarios y colaboradores activos. Participe en la comunidad: siga el [blog](http://dynamobim.org/blog/), añada su trabajo a la galería o hable de Dynamo en el [foro](https://forum.dynamobim.com).
 
-![Forum](../.gitbook/assets/02-Community.png)
+![El foro](../.gitbook/assets/02-Community.png)
 
-### Plate-forme
+### La plataforma
 
-Dynamo est conçu comme un outil de programmation visuelle pour les concepteurs, qui permet de créer des outils qui utilisent des bibliothèques externes ou tout produit Autodesk doté d'une API. Avec Dynamo Sandbox, vous pouvez développer des programmes dans une application de type "Sandbox", mais l’écosystème Dynamo continue de se développer.
+Dynamo es una herramienta de programación visual para diseñadores, lo que nos permite crear herramientas que utilicen bibliotecas externas o cualquier producto de Autodesk que tenga una API. Dynamo Sandbox permite desarrollar programas en una aplicación de estilo "Sandbox". Y el ecosistema de Dynamo sigue creciendo.
 
-Le code source du projet est ouvert, ce qui vous permet d'étendre ses fonctionnalités comme bon vous semble. Consultez le projet sur GitHub et parcourez les travaux en cours des utilisateurs qui personnalisent Dynamo.
+El código fuente del proyecto es de código abierto, lo que nos permite ampliar su funcionalidad como deseemos. Eche un vistazo al proyecto en GitHub y examine los trabajos en curso de los usuarios que personalizan Dynamo.
 
-![Référentiel](../.gitbook/assets/03-TheRepo.png)
+![El repositorio](../.gitbook/assets/03-TheRepo.png)
 
-> Naviguez dans Dynamo, créez un fork et étendez ses fonctionnalités selon vos besoins.
+> Examine, bifurque y empiece a ampliar Dynamo en función de sus necesidades.

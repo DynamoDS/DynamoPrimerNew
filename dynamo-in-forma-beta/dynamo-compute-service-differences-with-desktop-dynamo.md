@@ -1,54 +1,56 @@
-# Différences entre les services de calcul Dynamo et Dynamo Desktop
+# Diferencias entre Dynamo Cloud Compute y la versión de escritorio de Dynamo
 
-Cette page présente les différences à prendre en compte lors de l’écriture de programmes Dynamo à exécuter dans le contexte cloud du service de calcul Dynamo.
+En esta página, se destacan las diferencias que debe tener en cuenta al escribir programas de Dynamo para que se ejecuten en el contexto de la nube del servicio de cálculo de Dynamo.
 
-## Qu’est-ce que DaaS ?
+## ¿Qué es DaaS?
 
-DaaS, Dynamo as a Service, service de calcul Dynamo, etc. font tous référence à la même chose : le moteur d’exécution principal de Dynamo qui s’exécute dans un contexte cloud. Cela signifie que votre graphe ne s’exécute pas sur votre ordinateur. DaaS n’est actuellement accessible que via l’extension Dynamo Player pour Forma, où les utilisateurs peuvent charger et gérer des fichiers `.dyn` créés dans l’environnement de bureau, exécuter des fichiers `.dyn` partagés par leurs collègues via l’extension ou utiliser des routines `.dyn` préchargées fournies par Autodesk en tant qu’exemples.
+Es posible que haya visto documentación que hace referencia a DaaS, Dynamo como servicio, servicio de cálculo de Dynamo o Dynamo Cloud Compute. Estos términos se refieren a lo mismo: que el tiempo de ejecución central de Dynamo se realiza en un contexto de nube. Esto significa que el gráfico no se está ejecutando en el equipo. Actualmente, solo se puede acceder a DaaS a través de la extensión Dynamo Player para Forma, donde los usuarios pueden cargar y gestionar archivos `.dyn` creados en el entorno de escritorio, ejecutar archivos `.dyn` compartidos por sus compañeros a través de la extensión o utilizar rutinas de `.dyn` precargadas proporcionadas por Autodesk como ejemplos.
 
-Étant donné que vos graphes s’exécutent dans ce contexte cloud et non sur votre machine, DaaS ne peut actuellement pas utiliser directement les contextes hôtes traditionnels de Dynamo (Revit, Civil 3D, etc.). Si vous souhaitez utiliser les types de ces programmes dans votre graphe, vous devrez les sérialiser (les enregistrer) dans le graphe à l’aide du nœud `Data.Remember` ou d’autres techniques de sérialisation dans le graphe. Ces processus sont similaires aux workflows que vous devez utiliser lors de l’écriture de graphes pour la conception générative dans Revit.
+Debido a que los gráficos se ejecutan en este contexto de nube y no en el equipo, por el momento, DaaS no puede utilizar directamente los contextos de anfitrión tradicionales de Dynamo (Revit, Civil 3D, etc.). Si desea utilizar tipos de esos programas en el gráfico, deberá serializarlos (guardarlos) en el gráfico mediante el nodo `Data.Remember` u otras técnicas de serialización dentro del gráfico. Estos son similares a los flujos de trabajo que debe utilizar al escribir gráficos para la función Diseño generativo de Revit.
 
-## Quelle version de Dynamo exécute mon code ?
+Para obtener más información sobre el servicio de cálculo de Dynamo, consulte los [documentos del servicio de cálculo de Dynamo](../dynamo-compute-service/README.md).
 
-La version est basée sur la version 3.x et est mise à jour fréquemment sur la base de la branche principale open source de Dynamo.
+## ¿Qué versión de Dynamo ejecuta el código?
 
-## Quels packages/nœuds sont disponibles dans cette version de Dynamo ?
+La versión se basa en 3.x y se actualiza con frecuencia en función de la rama principal de código abierto de Dynamo.
 
-* La plupart des nœuds principaux, voir la section suivante pour connaître certaines limites spécifiques.
-* Package `DynamoFormaBeta` pour interagir avec l’API Forma.
-* `VASA` pour la voxélisation et une analyse efficace.
-* `MeshToolKit` pour la manipulation du maillage. La boîte à outils de maillage est prête à l’emploi à partir de Dynamo 3.4.
-* `RefineryToolkit` pour des algorithmes utiles pour les tests de conflit, les distances de vue, les chemins les plus courts, les isovists, etc.
+## ¿Qué paquetes o nodos están disponibles en esta versión de Dynamo?
 
-## À quoi dois-je faire attention lorsque j’écris des graphes pour DaaS ?
+* La mayoría de los nodos principales; consulte la siguiente sección para conocer algunas limitaciones específicas.
+* Paquete `DynamoFormaBeta` para interactuar con la API de Forma.
+* `VASA` para voxelización/análisis eficiente.
+* `MeshToolKit` para la manipulación de mallas. El Kit de herramientas de malla también está disponible de forma predefinida a partir de Dynamo 3.4.
+* `RefineryToolkit` para algoritmos útiles que permiten pruebas de conflictos, distancia de visualización, la ruta más corta, isovistas, etc.
 
-* Les nœuds Python ne fonctionnent pas. _Actuellement_, ces nœuds ne s’exécuteront tout simplement pas.
-* Les packages personnalisés ne peuvent pas être utilisés.
-* La couche IU/vue des nœuds IU ne s’exécutera pas. Nous ne pensons pas qu’il s’agisse d’un problème pour les fonctionnalités de base, mais il est bon de le savoir si vous constatez un bogue lié à un nœud avec une interface utilisateur personnalisée.
-* La fonctionnalité Windows uniquement ne fonctionne pas. Par exemple, si vous essayez d’utiliser le registre Windows ou WPF, ce dernier échouera.
-* Les extensions de vue ne seront pas chargées.
-* Les nœuds du système de fichiers ne seront pas très utiles. Les fichiers que vous référencez sur votre ordinateur local n’existeront pas lors de l’exécution dans DaaS.
-* Les nœuds d’interopérabilité Excel/DSOffice ne fonctionnent pas. Les nœuds XML ouverts devraient fonctionner.
-* Les requêtes réseau ne fonctionnent pas de manière générale, mais vous pouvez effectuer des appels à l’API Forma.
+## ¿Qué debo tener en cuenta al escribir gráficos para DaaS?
 
-## Comment me souvenir de toutes ces indications ? Peuvent-elles changer ?
+* Los nodos de Python no funcionarán. Estos no se ejecutarán _actualmente_.
+* No se pueden utilizar paquetes personalizados.
+* La capa de interfaz de usuario/vista de los nodos de interfaz de usuario no se ejecutará. No prevemos que esto sea un problema con la funcionalidad principal, pero es recomendable tenerlo en cuenta si observa un error asociado a un nodo con la interfaz de usuario personalizada.
+* Las funciones solo para Windows no estarán operativas. Por ejemplo, si intenta utilizar el Registro de Windows o WPF, se producirá un error.
+* No se cargarán las extensiones de vista.
+* Los nodos filesystem no resultarán muy útiles. Todos los archivos a los que haga referencia en el equipo local no existirán cuando se ejecuten en DaaS.
+* Los nodos de interoperabilidad de Excel/DSOffice no funcionarán. Deberían funcionar los nodos de Open XML.
+* En general, las solicitudes de red no funcionarán, aunque podrá realizar llamadas a la API de Forma.
 
-* À l’avenir, nous avons l’intention de fournir des outils dans Dynamo pour la version de bureau afin que votre graphe fonctionne de la même manière dans les deux contextes.
+## ¿Cómo se supone que voy a recordar todo eso? ¿Y si hay otros cambios?
 
-## Combien cela coûte-t-il ?
+* En el futuro, tenemos la intención de proporcionar herramientas dentro de Dynamo para la versión de escritorio que facilitarán que el gráfico se ejecute de la misma forma en ambos contextos.
 
-* Dans le cadre de cette version bêta, le temps de calcul n’est pas facturé.
+## ¿Cuánto cuesta esto?
 
-## Comment démarrer ?
+* Durante esta versión beta, no se cobrará el tiempo de cálculo.
 
-Pour commencer, consultez le [billet de blog](https://dynamobim.org/dynamo-as-a-service-powers-up-dynamo-player-in-forma/), la [série YouTube](https://www.youtube.com/playlist?list=PLY-ggSrSwbZqlbQG1i45bpT8clCJp08wD) ou les exemples de l’extension Forma. Ceux-ci vous aideront à :
+## ¿Cómo empiezo?
 
-* Accéder à Autodesk Forma.
-* Installer DynamoFormaBeta pour la version de bureau de Dynamo et l’extension Dynamo dans Forma.
-* Écrire votre premier graphe.
+Consulte la [entrada del blog](https://dynamobim.org/dynamo-as-a-service-powers-up-dynamo-player-in-forma/), la [serie de YouTube](https://www.youtube.com/playlist?list=PLY-ggSrSwbZqlbQG1i45bpT8clCJp08wD) o los ejemplos de la extensión de Forma para comenzar. Estos le guiarán a través de los siguientes procedimientos:
 
-## Sécurité
+* Obtención de acceso a Autodesk Forma
+* Instalación de DynamoFormaBeta para Dynamo en el escritorio y la extensión de Dynamo en Forma
+* Escritura del primer gráfico
 
-* N’oubliez pas que vos graphes partagés sont stockés dans Forma.
-* Le temps d’exécution maximal des graphes est actuellement inférieur à 30 minutes. Cette valeur est susceptible d’évoluer.
-* Les demandes d’exécution sont limitées en termes de débit, de sorte que vous pouvez voir des erreurs si vous effectuez de nombreuses demandes de calcul en peu de temps.
+## Seguridad
+
+* Tenga en cuenta que los gráficos compartidos se almacenan en Forma.
+* El tiempo máximo de ejecución del gráfico actual es inferior a 30 minutos. Este valor puede cambiar.
+* Las solicitudes de ejecución presentan una velocidad limitada, por lo que es posible que se produzcan errores si realiza muchas solicitudes de cálculo en un periodo demasiado corto.

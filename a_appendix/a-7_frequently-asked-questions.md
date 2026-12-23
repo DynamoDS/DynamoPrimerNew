@@ -1,105 +1,117 @@
-# Questions fréquemment posées
+# Preguntas frecuentes
 
-## Comment utiliser les builds Dynamo
+## Cómo utilizar las compilaciones de Dynamo
 
-### Builds quotidiens et builds stables
+### Compilaciones diarias frente a compilaciones estables
 
-Par tradition, l’équipe Dynamo d’Autodesk maintient un rythme d’itération rapide en publiant à la fois des builds quotidiens par validation et des builds stables après le cycle de test et de publication du système. Notre équipe aimerait redémarrer les builds quotidiens et stables afin que les utilisateurs puissent contrôler localement l’endroit d’extraction de DynamoCore sur leur disque et l’utiliser en toute confiance, sans affecter Dynamo pour les autres produits ADSK. Il existe quelques candidats naturels à cette fin, notamment .nupkg, un fichier .zip ou un programme d’installation dédié permettant aux utilisateurs de choisir le chemin d’installation ou d’autres options.
+Es una tradición que el equipo de Dynamo en Autodesk mantenga un ritmo rápido de iteración, publicando tanto compilaciones diarias por compromiso como compilaciones de lanzamiento estables tras nuestro ciclo de pruebas y lanzamiento del sistema. A nuestro equipo le encantaría reiniciar las compilaciones diarias y estables para que los usuarios puedan controlar dónde se extrae DynamoCore en su disco de forma local y así tener confianza al utilizarlo sin que ello afecte a Dynamo para otros productos de ADSK. Hay algunos candidatos naturales para este fin, incluidos nupkg, archivos .zip o instaladores específicos en los que los usuarios pueden elegir la ruta de instalación u otras opciones.
 
-Compte tenu de notre objectif de mettre à la disposition des utilisateurs notre dernier code de la manière la plus simple possible, nous avons décidé de fournir un fichier .zip contenant les fichiers binaires DynamoCore et Dynamo Sandbox qui peut être utilisé sans Revit (selon quelques contraintes).
+Dado que nuestro objetivo es hacer llegar a los usuarios nuestro código más reciente de la forma más sencilla posible, hemos decidido entregar un archivo .zip que contiene los archivos binarios de DynamoCore y Dynamo Sandbox que puede utilizarse sin Revit (con algunas restricciones).
 
-### Builds Dynamo en ZIP
+### Compilaciones del zip de Dynamo
 
-#### Définition et source
+#### Definición y fuente
 
-Le build en ZIP de DynamoCoreRuntime est un instantané des fichiers binaires DynamoCore, qui est créé au cours de nos builds automatisés.
+La compilación zip de DynamoCoreRuntime es una instantánea de los archivos binarios de DynamoCore que se realiza durante nuestras compilaciones automatizadas.
 
-Vous devriez être en mesure de lancer DynamoSandbox.exe dans le dossier extrait pour utiliser Dynamo avec une configuration minimale.
+Debería poder ejecutar DynamoSandbox.exe en la carpeta extraída para utilizar Dynamo con una configuración mínima.
 
-#### Composants requis
+#### Componentes necesarios
 
-| Version de Dynamo | Microsoft Visual C++ | DirectX                         |   |   |   |   |
+| Versión de Dynamo | Microsoft Visual Basic | DirectX                         |   |   |   |   |
 | -------------- | -------------------- | ------------------------------- | - | - | - | - |
 | 2.0 - 2.6      | 2015 Redistributable | 10                              |   |   |   |   |
-| 2,7            | 2019 Redistributable | 11/12 (inclus avec Windows 10) |   |   |   |   |
-| >=2.8          | 2019 Redistributable | 11/12 (inclus avec Windows 10) |   |   |   |   |
+| 2.7            | 2019 Redistributable | 11/12 (incluido con Windows 10) |   |   |   |   |
+| >=2.8          | 2019 Redistributable | 11/12 (incluido con Windows 10) |   |   |   |   |
 
-**Microsoft DirectX, qui est également disponible publiquement dans le référentiel GitHub Dynamo** [**ici**](https://github.com/DynamoDS/Dynamo/tree/master/tools/install/Extra/DirectX)
+**Microsoft DirectX, que también está disponible públicamente en nuestro repositorio de GitHub Dynamo** [**aquí**](https://github.com/DynamoDS/Dynamo/tree/master/tools/install/Extra/DirectX)
 
-**7-zip utilisé pour décompresser le package** [**ici**](https://www.7-zip.org/download.html)
+**7zip utilizado para descomprimir el paquete** [**aquí**](https://www.7-zip.org/download.html)
 
-**Microsoft Visual C++ 2015-2024 Redistributable (x64)** [**ici**](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+**Microsoft Visual C++ 2015-2024 Redistributable (x64) ** [**vínculo**](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
-**Composants facultatifs**
+**Componentes opcionales**
 
-Bibliothèque de géométries (elle ne sera disponible qu’avec certains outils de modélisation Autodesk, tels que Revit, Civil 3D, Advanced Steel, etc.)
+Biblioteca de geometría (solo estará disponible con herramientas de modelado específicas de Autodesk, como Revit, Civil 3D, Advanced Steel, etc.)
 
-### Dépannage
+### Solución de problemas
 
-Si vous avez décompressé le build et que vous n’avez pas pu lancer DynamoSandbox.exe du tout, assurez-vous d’utiliser [7-zip](https://www.7-zip.fr/download.html) pour décompresser le build. Vous pouvez également débloquer manuellement l’archive .zip _avant_ de l’extraire, si vous disposez des autorisations nécessaires sur votre ordinateur.
+Si, al descomprimir la compilación, no ha podido iniciar DynamoSandbox.exe, asegúrese de utilizar [7-Zip](https://www.7-zip.org/download.html) para descomprimirla. También puede desbloquear manualmente el archivo .zip _antes_ de extraerlo si dispone de permisos en el equipo.
 
 ![](../.gitbook/assets/dynamo-builds-1.png)
 
-S’il vous manque l’un des composants requis, vous risquez de rencontrer des problèmes lors de l’utilisation de Dynamo et certaines parties de l’interface utilisateur peuvent ne pas se charger.
+Si falta alguno de los componentes necesarios, es posible que tenga problemas al utilizar Dynamo y que determinadas partes de la interfaz de usuario no se carguen.
 
-D’après la capture d’écran suivante donnée à titre d’exemple, en décompressant notre build sur une machine virtuelle Windows 10 propre sans processeur graphique, il manque les deux composants requis sur cette machine. Cette information est indiquée sur la console Dynamo.
+Con la siguiente captura de pantalla como ejemplo, al descomprimir nuestra compilación en una VM limpia de Windows 10 sin GPU, al equipo le faltan los dos componentes necesarios. Esto se indica en la consola de Dynamo.
 
 ![](../.gitbook/assets/dynamo-builds-2.png)
 
-**Installation de DirectX**
+**Instalación de DirectX**
 
-Suivez les instructions de Microsoft ici pour vérifier si DirectX est déjà installé. Si ce n’est pas le cas, vous pouvez ouvrir DXSETUP.exe dans le référentiel GitHub Dynamo [ici](https://github.com/DynamoDS/Dynamo/tree/master/tools/install/Extra/DirectX). Une fois que la boîte de dialogue ci-dessous s’affiche, n’hésitez pas à cliquer sur Suivant pour installer DirectX à l’emplacement par défaut.
+Siga las instrucciones de Microsoft aquí para comprobar si ya tiene instalado DirectX. Si no es así, puede abrir DXSETUP.exe en nuestro repositorio de GitHub para Dynamo [aquí](https://github.com/DynamoDS/Dynamo/tree/master/tools/install/Extra/DirectX). Una vez que vea el cuadro de diálogo que aparece a continuación, no dude en pulsar Siguiente para instalar DirectX en la ubicación por defecto.
 
 ![](../.gitbook/assets/dynamo-builds-3.png)
 
-**Installation de Microsoft Visual C++ 2015-2024 Redistributable (x64)**
+**Instalación de Microsoft Visual C++ 2015-2024 Redistributable (x64)**
 
-Veuillez télécharger la dernière version [ici](https://aka.ms/vs/17/release/vc_redist.x64.exe). Vous devriez alors être en mesure d’exécuter le programme d’installation nommé vc_redist.x64.exe dans l’emplacement de téléchargement de votre navigateur. Une fois que la boîte de dialogue ci-dessous s’affiche, n’hésitez pas à cliquer sur Installer pour placer ce composant à l’emplacement par défaut.
+Descargue la última versión [aquí](https://aka.ms/vs/17/release/vc_redist.x64.exe). A continuación, debería poder ejecutar el instalador denominado vc_redist.x64.exe en la ubicación de descarga del navegador. Una vez que vea el cuadro de diálogo que aparece a continuación, no dude en hacer clic en Instalar para incluir este componente en la ubicación por defecto.
 
 ![](../.gitbook/assets/dynamo-builds-4.png)
 
-Après avoir installé les deux composants requis à partir du lien ci-dessus, relancez DynamoSandbox.exe. Vous devriez obtenir le résultat suivant :
+Después de instalar los dos componentes necesarios desde el vínculo anterior, vuelva a ejecutar DynamoSandbox.exe; debería ver el siguiente resultado:
 
 ![](../.gitbook/assets/dynamo-builds-5.png)
 
-**Graphiques 3D manquants**
+**Faltan gráficos 3D**
 
-Vous pouvez également rencontrer des problèmes graphiques en exécutant Sandbox pour la première fois. Vous pouvez suivre la section de questions fréquemment posées sur les problèmes graphiques standard ici :
+También puede encontrarse con incidencias de gráficos al ejecutar Sandbox por primera vez. Puede consultar las preguntas frecuentes estándar sobre incidencias de gráficos aquí:
 
 [https://github.com/DynamoDS/Dynamo/wiki/Dynamo-FAQ](https://github.com/DynamoDS/Dynamo/wiki/Dynamo-FAQ)
 
-En général, vous devrez probablement forcer le mode de processeur graphique haute performance pour votre carte graphique lors de l’utilisation du DynamoSandbox.exe
+En general, es probable que necesite forzar el modo de GPU de alto rendimiento para la tarjeta gráfica cuando utilice DynamoSandbox.exe.
 
-_Exemple de panneau de configuration NVIDIA :_
+_Panel de control de NVIDIA de ejemplo:_
 
 ![](../.gitbook/assets/dynamo-builds-6.png)
 
-**Installation de WebView2 Runtime**
+**Instalación de WebView2 Runtime**
 
-À l’heure actuelle, les modules Dynamo suivants utilisent le composant WebView2 : navigateur de documentation, visites guidées et bibliothèque. Donc, pour nous assurer que ces parties de Dynamo affichent correctement le contenu Web, nous devons installer le programme d’installation WebView2 Evergreen Runtime (vous devrez vérifier s’il est déjà installé sur l’ordinateur ou s’il doit être installé).
+Actualmente, los siguientes módulos de Dynamo utilizan el componente WebView2: el Navegador de documentación, las visitas guiadas y la biblioteca. Por lo tanto, para garantizar que estas partes de Dynamo muestren correctamente el contenido web, necesitamos instalar el instalador WebView2 Evergreen Runtime (es necesario validar si ya está instalado en el equipo o si es necesario instalarlo).
 
-Voici le lien pour installer le WebView2 Runtime : [https://developer.microsoft.com/fr-fr/microsoft-edge/webview2/#download-section](https://developer.microsoft.com/fr-fr/microsoft-edge/webview2/?form=MA13LH#download-section)
+Este es el vínculo para instalar WebView2 Runtime: [https://developer.microsoft.com/es-es/microsoft-edge/webview2/#download-section](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section)
 
 ![](../.gitbook/assets/dynamo-builds-7.png)
 
-Ceux qui doivent être installés (un seul d’entre eux) sont Evergreen Bootstrapper ou Evergreen Standalone Installer, le premier télécharge un programme d’installation de 1,50 Mo et le second télécharge un programme d’installation de 130 Mo.
+Los componentes que se deben instalar son Evergreen Bootstrapper o Evergreen Standalone Installer. El primero descarga un instalador de 1,50 MB y, el segundo, uno de 130 MB.
 
-Une fois le Runtime installé, les composants Dynamo suivants devraient fonctionner correctement :
+Una vez instalado el tiempo de ejecución, los siguientes componentes de Dynamo deberían funcionar correctamente:
 
 ![](../.gitbook/assets/dynamo-builds-8.png)
 
-**Problèmes liés aux nœuds Dynamo Excel**
+**Incidencias de los nodos de Excel de Dynamo**
 
-Vous pouvez vous référer à cet [article](https://www.autodesk.com/fr/support/technical/article/caas/sfdcarticles/sfdcarticles/FRA/Warning-Data-ImportExcel-operation-failed-Could-not-load-file-or-assembly-Microsoft-Office-Interop-Excel-when-running-the-Dynamo-script-in-Revit.html) pour les diagnostics.
+Puede consultar este [artículo](https://www.autodesk.com/es/support/technical/article/caas/sfdcarticles/sfdcarticles/ESP/Warning-Data-ImportExcel-operation-failed-Could-not-load-file-or-assembly-Microsoft-Office-Interop-Excel-when-running-the-Dynamo-script-in-Revit.html) para obtener diagnósticos.
 
-### Emplacement des builds Dynamo
+### Ubicación de compilaciones de Dynamo
 
-Versions stables
+Versiones estables
 
 [https://dynamobim.org/download/](https://dynamobim.org/download/)
 
 [https://github.com/DynamoDS/Dynamo/releases](https://github.com/DynamoDS/Dynamo/releases)
 
-Builds quotidiens et versions stables
+Compilaciones diarias y versiones estables
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## ¿El diseño generativo está disponible en Dynamo Sandbox?
+
+La función Diseño generativo se suministra con Autodesk Revit, y es compatible con este. Al instalar Revit, diseño generativo y el Reproductor de Dynamo ya vienen de serie, y funcionan inmediatamente, a través de Dynamo for Revit.
+
+Dynamo Sandbox y Dynamo para otros hosts (como Dynamo for Civil 3D) no incluyen el diseño generativo y no tienen compatibilidad oficial con él.
+
+Algunos usuarios avanzados han conseguido ejecutar diseño generativo en Sandbox añadiendo los paquetes de una instalación de Revit a las rutas de paquetes de Sandbox. Este sistema no está respaldado por pruebas ni soporte de Autodesk, y es posible que algunas partes, como "Abrir en Dynamo", no funcionen según lo previsto. Si usted lo intenta, trátelo como un ensayo experimental.
+
+{% hint style="info" %}
+Si necesita diseño generativo para su trabajo, la ruta oficial recomendada es la función Diseño generativo en Revit. Si le gustaría que saliese también para otras modalidades de Dynamo, háganoslo saber en el [foro de Dynamo](https://forum.dynamobim.com/). Las opiniones que allí se comunican ayudan a orientar futuras versiones.
+{% endhint %}

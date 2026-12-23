@@ -1,41 +1,41 @@
-# Ce qu’Autodesk Assistant ne peut pas encore faire
+# ¿Qué es lo que Autodesk Assistant aún no es capaz de hacer?
 
-### Mise à jour des packages
+### Actualización de paquetes
 
-Autodesk Assistant ne peut pas encore télécharger ni installer de packages dans Dynamo
+Autodesk Assistant aún no puede descargar ni instalar paquetes en Dynamo.
 
 ![](../../.gitbook/assets/AA_Update.jpg)
 
-Comme le montre l’image ci-dessus, Autodesk Assistant ne peut pas modifier, installer ni désinstaller les packages externes associés à Dynamo. Il peut en revanche fournir des instructions pour que vous les installiez vous-même.
+Como se puede observar en la imagen anterior, Autodesk Assistant no puede modificar, instalar ni desinstalar paquetes externos asociados a Dynamo. Le ofrece instrucciones para que pueda instalarlos usted mismo.
 
 
-### Lecture et écriture directes de fichiers
+### Lectura y escritura directa de archivos
 
-Autodesk Assistant fonctionne avec les fichiers de graphique Dynamo : il peut ouvrir un graphique, en insérer un dans votre zone de dessin, en exécuter un et enregistrer votre travail. Il ne peut pas, de lui-même, lire ni écrire d’autres fichiers sur votre disque dur.
+Autodesk Assistant es compatible con los archivos de gráficos de Dynamo; puede abrir un gráfico, insertarlo en el lienzo, ejecutarlo y guardar el trabajo. No puede leer ni escribir otros archivos de la unidad de disco duro por sí mismo.
 
-Dans l’exemple ci-dessous, une géométrie a été créée dans la zone de dessin. Il est demandé à Autodesk Assistant de récupérer les points qui composent la géométrie et de les exporter au format JSON. Bien qu’Autodesk Assistant ne puisse pas générer ce fichier JSON directement, il suggère de créer un script Dynamo qui s’en charge.
+En el ejemplo siguiente, se muestra una figura geométrica creada en el lienzo. Se solicita a Autodesk Assistant que seleccione los puntos que conforman la geometría y los exporte en formato JSON. Aunque Autodesk Assistant no puede generar directamente este contenido JSON, sí sugiere que se podría crear una secuencia de comandos de Dynamo que realice esta acción.
 
 ![](../../.gitbook/assets/AA_WriteFileGeom.jpg)
 
 ![](../../.gitbook/assets/AA_WriteFile.jpg)
 
-C’est ce type de suggestion qu’il faut retenir. Tout ce qui se trouve en dehors du graphique est accessible au moyen de nœuds, et non directement par Assistant.
+Esa sugerencia es el patrón que debe recordar. Se puede acceder a cualquier elemento que se encuentre fuera del gráfico a través de los nodos, no mediante Autodesk Assistant.
 
-### Modification du modèle Revit sans graphique
+### Modificación del modelo de Revit sin un gráfico
 
 ![](../../.gitbook/assets/AA_Data_sampleProject.jpg)
 
-Autodesk Assistant pour Dynamo n’a pas de connexion directe avec le modèle Revit. Demandez-lui de modifier le modèle comme vous le demanderiez à Assistant dans Revit : il vous répondra qu’il ne peut pas le faire.
+Autodesk Assistant para Dynamo no tiene ninguna conexión directa con el modelo de Revit. Solicítele que edite el modelo tal y como se lo pediría a Autodesk Assistant en Revit; le indicará que no puede realizar esta acción.
 
 ![](../../.gitbook/assets/AA_Revit_Limits.jpg)
 
-Il peut néanmoins modifier votre modèle Revit. Il s’y prend comme vous le feriez : il place des nœuds Revit, les relie entre eux, et le modèle est modifié lorsque le graphique s’exécute.
+No obstante, aún puede modificar el modelo de Revit. Lo hace tal y como lo haría usted; coloca nodos de Revit, los conecta entre sí y el modelo cambia cuando se ejecuta el gráfico.
 
 ![](../../.gitbook/assets/AA_viewScript.jpg)
 
-Cette façon de procéder a deux conséquences :
+De esta forma de trabajo, se desprenden estas dos conclusiones:
 
-- **Rien ne change tant que le graphique ne s’exécute pas.** Vous pouvez d’abord lire le graphique et ajuster les valeurs. Le modèle n’est modifié que lorsque le graphique est exécuté, par vous ou par Assistant dans le cadre de votre demande.
-- **La modification peut être reproduite.** Le graphique reste dans la zone de dessin. Enregistrez-le pour pouvoir exécuter de nouveau la même tâche sur un autre modèle, ou pour le partager avec votre équipe.
+- **Nada cambia hasta que se ejecuta el gráfico.** Puede consultar el gráfico y ajustar los valores primero. Solo se accede al modelo cuando se ejecuta el gráfico, ya sea por su parte o por parte de Autodesk Assistant como respuesta a su solicitud.
+- **El cambio se puede repetir.** El gráfico permanece en el lienzo. Guárdelo y podrá volver a ejecutar la misma tarea en otro modelo o compartirla con su equipo.
 
-Si vous souhaitez effectuer une modification ponctuelle et directe, sans graphique, utilisez Autodesk Assistant dans Revit.
+Si desea realizar una única modificación directa sin necesidad de utilizar ningún gráfico, use Autodesk Assistant en Revit.

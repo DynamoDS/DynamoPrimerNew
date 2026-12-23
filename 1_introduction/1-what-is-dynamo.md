@@ -1,25 +1,25 @@
-# Qu’est-ce que Dynamo et comment fonctionne-t-il ?
+# ¿Qué es Dynamo y cómo funciona?
 
-Dynamo est une application de [programmation visuelle](https://primer2.dynamobim.org/fr/a_appendix/a-1_visual-programming-and-dynamo) qui peut être téléchargée et exécutée en mode « Sandbox » autonome ou en tant que plug-in pour d’autres logiciels tels que Revit, FormIt ou Civil 3D.
+Dynamo es una aplicación de [programación visual](https://primer2.dynamobim.org/es/a_appendix/a-1_visual-programming-and-dynamo) que se puede descargar y ejecutar en modo "Sandbox" independiente o como un módulo de extensión para otro software como Revit, FormIt o Civil 3D.
 
 {% hint style="info" %}
-En savoir plus sur la [différence entre **Dynamo Core**/**Revit**/**Sandbox**.](https://dynamobim.org/a-new-way-to-get-dynamo-sandbox/)
+Obtenga más información sobre la [diferencia entre **Dynamo Core**/**Revit**/**Sandbox**.](https://dynamobim.org/a-new-way-to-get-dynamo-sandbox/)
 {% endhint %}
 
-### Processus
+### El proceso
 
-Dynamo vous permet de travailler au sein d’un processus de programmation visuelle dans lequel vous connectez des éléments pour définir les relations et les séquences d’actions qui composent les algorithmes personnalisés. Vous pouvez utiliser vos algorithmes pour un large éventail d’applications, du traitement de données à la génération de géométries, le tout en temps réel et sans avoir à écrire une ligne de `code`.
+Dynamo nos permite trabajar en un proceso de programación visual en el que conectaremos elementos para definir las relaciones y las secuencias de acciones que componen algoritmos personalizados. Podemos utilizar nuestros algoritmos con diferentes fines, desde el procesamiento de datos hasta la generación de geometría, todo en tiempo real y sin necesidad de escribir un ápice de código o `code`.
 
-![](<../.gitbook/assets/nodes and wires - flow of data.jpg>)
+\![](<../.gitbook/assets/nodes and wires - flow of data.jpg>)
 
-### Connexion de nœuds et des fils
+### Conexión de nodos y cables
 
-Les nœuds et les fils sont les composants clés de Dynamo qui prennent en charge un processus de [programmation visuelle](../a_appendix/a-1_visual-programming-and-dynamo.md). Ils permettent d’établir des relations visuelles et systémiques solides entre les parties d’une conception. Utilisez la souris pour connecter les nœuds en toute simplicité lorsque vous développez et optimisez votre workflow de conception.
+Los nodos y los cables son los componentes clave de Dynamo que impulsan el proceso de [programación visual](../a_appendix/a-1_visual-programming-and-dynamo.md). Este ayuda a establecer relaciones visuales y sistémicas sólidas entre las piezas de un diseño. Con un simple clic del ratón, conecte fácilmente los nodos mientras desarrolla y optimiza el flujo de trabajo de diseño.
 
-![](<../.gitbook/assets/what is dynamo - connecting nodes with wires.gif>)
+\![](<../.gitbook/assets/what is dynamo - connecting nodes with wires.gif>)
 
-## Quels sont les avantages de Dynamo ?
+## ¿Qué puede lograr Dynamo?
 
-De l’utilisation de la programmation visuelle pour des workflows de projet au développement d’outils personnalisés, Dynamo est l’aspect essentiel d’une large gamme d’applications passionnantes.
+Desde el uso de la programación visual para flujos de trabajo de proyectos hasta el desarrollo de herramientas personalizadas, Dynamo es un aspecto integral de una amplia variedad de aplicaciones interesantes.
 
-[Suivez le tableau Dynamo en action sur Pinterest.](http://www.pinterest.com/modelabnyc/dynamo-in-action/)
+[Siga el panel de Dynamo en acción en Pinterest.](http://www.pinterest.com/modelabnyc/dynamo-in-action/)
