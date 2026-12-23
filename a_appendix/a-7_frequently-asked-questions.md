@@ -103,3 +103,15 @@ Release stabili
 Build giornaliere e release stabili
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## Progettazione generativa è disponibile in Dynamo Sandbox?
+
+L'applicazione Progettazione generativa è inclusa ed è supportata esclusivamente in Autodesk Revit. Quando si installa Revit, Progettazione generativa e il Lettore Dynamo vengono forniti insieme al programma e possono essere utilizzati immediatamente tramite Dynamo for Revit.
+
+Dynamo Sandbox e Dynamo su altri host (incluso Dynamo for Civil 3D) non includono Progettazione generativa e non la supportano ufficialmente.
+
+Alcuni utenti esperti sono riusciti a far funzionare Progettazione generativa in Sandbox aggiungendo i pacchetti provenienti da un'installazione di Revit ai percorsi dei pacchetti di Sandbox. Questa impostazione non è stata testata né è supportata e alcune sue parti, come Apri in Dynamo, potrebbero non funzionare come previsto. Se si decide di provarla, è bene considerarla come una funzionalità sperimentale.
+
+{% hint style="info" %}
+Se è necessario utilizzare Progettazione generativa per il proprio lavoro, la soluzione consigliata è Progettazione generativa in Revit. Se si desidera vederla implementata in altre versioni di Dynamo, basta segnalarlo sul [forum di Dynamo](https://forum.dynamobim.com/). Il feedback inviato contribuirà a definire le funzionalità future.
+{% endhint %}

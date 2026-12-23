@@ -1,12 +1,14 @@
-# Differenze tra Dynamo compute service e Desktop Dynamo
+# Differenze tra Dynamo Cloud Compute e Desktop Dynamo
 
 In questa pagina vengono evidenziate le differenze di cui è necessario tenere conto durante la scrittura di programmi di Dynamo da eseguire nel contesto cloud di Dynamo compute service.
 
 ## Che cos'è DaaS?
 
-DaaS, Dynamo as a Service, Dynamo compute service, ecc. si riferiscono tutti alla stessa cosa: il runtime di base di Dynamo in esecuzione in un contesto cloud. Ciò significa che il grafico non è in esecuzione sul computer in uso. Attualmente è possibile accedere a DaaS solo tramite l'estensione Dynamo Player per Forma, in cui gli utenti possono caricare e gestire i file `.dyn` creati nell'ambiente desktop, eseguire i file `.dyn` condivisi dai colleghi tramite l'estensione o utilizzare le routine `.dyn` precaricate fornite da Autodesk come esempi.
+Nella documentazione potrebbe essere fatto riferimento a DaaS, Dynamo as a Service o Dynamo Cloud Compute. Si riferiscono tutti alla stessa cosa: il runtime di base di Dynamo in esecuzione in un contesto cloud. Ciò significa che il grafico non è in esecuzione sul computer in uso. Attualmente è possibile accedere a DaaS solo tramite l'estensione Dynamo Player per Forma, in cui gli utenti possono caricare e gestire i file `.dyn` creati nell'ambiente desktop, eseguire i file `.dyn` condivisi dai colleghi tramite l'estensione o utilizzare le routine `.dyn` precaricate fornite da Autodesk come esempi.
 
 Poiché i grafici vengono eseguiti in questo contesto cloud e non sul computer in uso, DaaS attualmente non può utilizzare direttamente i contesti host di Dynamo tradizionali (Revit, Civil 3D e così via). Se si desidera utilizzare i tipi di tali programmi nel grafico, sarà necessario serializzarli (salvarli) nel grafico utilizzando il nodo `Data.Remember` o altre tecniche di serializzazione nel grafico. Si tratta di workflow simili a quelli da utilizzare durante la scrittura di grafici per Progettazione generativa in Revit.
+
+Per ulteriori informazioni su Dynamo compute service, vedere la [documentazione di Dynamo compute service](../dynamo-compute-service/README.md).
 
 ## Quale versione di Dynamo sta eseguendo il codice?
 
