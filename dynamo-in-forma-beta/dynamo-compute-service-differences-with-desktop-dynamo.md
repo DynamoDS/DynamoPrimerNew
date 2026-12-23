@@ -1,12 +1,14 @@
-# O Dynamo calcula diferenças de serviço com o Dynamo Desktop
+# Diferenças de computação na nuvem do Dynamo com o Desktop Dynamo
 
 Esta página destaca as diferenças sobre as quais você deve estar ciente ao escrever programas do Dynamo para executar no contexto de nuvem de serviço de cálculo do Dynamo.
 
 ## O que é o DaaS?
 
-DaaS, Dynamo como serviço, serviço de cálculo do Dynamo etc. referem-se à mesma coisa: o tempo de execução principal do Dynamo em execução em um contexto de nuvem. Isso significa que o gráfico não está sendo executado no computador. Atualmente, só é possível acessar o DaaS por meio da extensão do Dynamo Player para Forma, na qual os usuários podem carregar e gerenciar arquivos `.dyn` criados no ambiente de desktop, executar arquivos `.dyn` compartilhados por seus colegas por meio da extensão ou usar rotinas `.dyn` pré-carregadas fornecidas pela Autodesk como exemplos.
+Você já deve ter visto documentação referente ao DaaS, Dynamo como serviço, ou ao Dynamo Cloud Compute. Todos esses termos se referem à mesma coisa: o runtime principal do Dynamo em execução em um contexto de nuvem. Isso significa que o gráfico não está sendo executado no computador. Atualmente, só é possível acessar o DaaS por meio da extensão do Dynamo Player para Forma, na qual os usuários podem carregar e gerenciar arquivos `.dyn` criados no ambiente de desktop, executar arquivos `.dyn` compartilhados por seus colegas por meio da extensão ou usar rotinas `.dyn` pré-carregadas fornecidas pela Autodesk como exemplos.
 
 Como os gráficos são executados nesse contexto de nuvem, e não no computador, o DaaS atualmente não pode usar diretamente contextos de hospedeiros tradicionais do Dynamo (Revit, Civil 3D etc.). Se você desejar usar tipos desses programas no gráfico, será necessário serializá-los (salvá-los) no gráfico usando o nó `Data.Remember` ou outras técnicas de serialização no gráfico. Esses fluxos de trabalho são semelhantes aos fluxos de trabalho que você precisa usar ao desenhar gráficos para o Projeto generativo no Revit.
+
+Para obter mais informações sobre o serviço de computação do Dynamo, consulte os [documentos do serviço de computação do Dynamo](../dynamo-compute-service/README.md).
 
 ## Qual versão do Dynamo está executando meu código?
 

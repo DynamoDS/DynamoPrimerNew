@@ -103,3 +103,15 @@ Versões estáveis
 Compilações diárias e versões estáveis
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## O Projeto generativo está disponível no Dynamo Sandbox?
+
+O Projeto generativo é fornecido somente com o Autodesk Revit e só é compatível nele. Quando você instala o Revit, o Projeto generativo e o Reprodutor do Dynamo vêm incluídos e funcionam imediatamente por meio do Dynamo para Revit.
+
+O Dynamo Sandbox e o Dynamo em outros hospedeiros (incluindo o Dynamo para Civil 3D) não incluem o Projeto generativo e não oferecem suporte oficial a ele.
+
+Alguns usuários avançados executaram o Projeto generativo no Sandbox adicionando os pacotes de uma instalação do Revit aos caminhos de pacote do Sandbox. Essa configuração não foi testada nem tem suportada, e partes dela, como “Abrir no Dynamo”, podem não funcionar conforme o esperado. Caso você decida experimentar, trate-a como experimental.
+
+{% hint style="info" %}
+Se você precisar do Projeto generativo para seu trabalho, o caminho com suporte é o Projeto generativo no Revit. Se você quiser vê-lo em outras variações do Dynamo, fale conosco no [Fórum do Dynamo](https://forum.dynamobim.com/). Esse feedback ajuda a moldar o que vem a seguir.
+{% endhint %}
