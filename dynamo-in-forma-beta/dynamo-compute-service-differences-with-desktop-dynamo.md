@@ -1,12 +1,14 @@
-# Różnice między usługami obliczeniowymi dodatku Dynamo a dodatkiem Dynamo na komputerze
+# Różnice między obliczeniami dodatku Dynamo w chmurze a na komputerze
 
 Na tej stronie przedstawiono różnice, o których należy pamiętać podczas pisania programów dodatku Dynamo do wykonywania w kontekście chmurowym usług obliczeniowych dodatku Dynamo.
 
 ## Czym jest DaaS?
 
-DaaS (Dynamo as a Service), Dynamo jako usługa, usługa obliczeniowa dodatku Dynamo — wszystkie te określenia odnoszą się do tego samego: podstawowego środowiska wykonawczego dodatku Dynamo wykonywanego w kontekście chmury. Oznacza to, że wykres nie jest wykonywany na komputerze. Dostęp do usługi DaaS można obecnie uzyskać tylko za pośrednictwem rozszerzenia Dynamo Player dla programu Forma, w którym użytkownicy mogą przekazywać pliki `.dyn` utworzone w środowisku komputerowym i zarządzać nimi, uruchamiać pliki `.dyn` udostępnione przez współpracowników za pomocą tego rozszerzenia lub używać wstępnie wczytanych procedur `.dyn` dostarczonych przez firmę Autodesk jako przykładów.
+Być może znasz dokumentację odnoszącą się do rozwiązań DaaS, Dynamo as a Service lub Dynamo Cloud Compute. Wszystkie one dotyczą tego samego zagadnienia: podstawowego środowiska uruchomieniowego dodatku Dynamo działającego w kontekście chmury. Oznacza to, że wykres nie jest wykonywany na komputerze. Dostęp do usługi DaaS można obecnie uzyskać tylko za pośrednictwem rozszerzenia Dynamo Player dla programu Forma, w którym użytkownicy mogą przekazywać pliki `.dyn` utworzone w środowisku komputerowym i zarządzać nimi, uruchamiać pliki `.dyn` udostępnione przez współpracowników za pomocą tego rozszerzenia lub używać wstępnie wczytanych procedur `.dyn` dostarczonych przez firmę Autodesk jako przykładów.
 
-Ponieważ wykresy są uruchamiane w tym kontekście chmury, a nie na komputerze, w usłudze DaaS nie można obecnie bezpośrednio używać tradycyjnych kontekstów programów nadrzędnych dodatku Dynamo (Revit, Civil 3D itp.). Aby użyć typów z tych programów na wykresie, należy je zserializować (zapisać) na wykresie za pomocą węzła `Data.Remember` lub innych technik serializacji na wykresu. Są one podobne do procesów roboczych, których należy użyć podczas pisania wykresów dla projektowania generatywnego w programie Revit.
+Ponieważ wykresy są uruchamiane w tym kontekście chmury, a nie na komputerze, w usłudze DaaS nie można obecnie bezpośrednio używać tradycyjnych kontekstów programów nadrzędnych dodatku Dynamo (Revit, Civil 3D itp.). Aby użyć typów z tych programów na wykresie, należy je zserializować (zapisać) na wykresie za pomocą węzła `Data.Remember` lub innych technik serializacji na wykresu. Jest to podobne do procesów, których należy używać podczas pisania wykresów dla modułu Projektowanie generatywne w programie Revit.
+
+Aby uzyskać więcej informacji na temat usługi obliczeniowej Dynamo, zobacz [dokumentację usługi obliczeniowej Dynamo](../dynamo-compute-service/README.md).
 
 ## Która wersja dodatku Dynamo wykonuje mój kod?
 

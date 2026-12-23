@@ -103,3 +103,15 @@ Wersje stabilne
 Kompilacje codzienne i wersje stabilne
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## Czy moduł Projektowanie generatywne jest dostępny w środowisku Dynamo Sandbox?
+
+Moduł Projektowanie generatywne jest dostarczany tylko z programem Autodesk Revit i obsługiwany w tym programie. Po zainstalowaniu programu Revit moduły Projektowanie generatywne i Odtwarzacz Dynamo są dostarczane i działają od razu za pośrednictwem dodatku Dynamo dla programu Revit.
+
+Dodatki Dynamo Sandbox i Dynamo w innych programach nadrzędnych (w tym dodatek Dynamo dla programu Civil 3D) nie zawierają modułu Projektowanie generatywne i oficjalnie go nie obsługują.
+
+Niektórzy zaawansowani użytkownicy są w stanie uruchomić moduł Projektowanie generatywne w trybie piaskownicy, dodając pakiety z instalacji programu Revit do ścieżek pakietów piaskownicy. Ta konfiguracja nie została przetestowana i nie jest obsługiwana. Jej części, takie jak funkcja „Otwórz w dodatku Dynamo”, mogą nie działać zgodnie z oczekiwaniami. Próby jej użycia powinny być traktowane jako eksperymenty.
+
+{% hint style="info" %}
+Jeśli moduł Projektowanie generatywne jest potrzebny do pracy, obsługiwaną ścieżką jest używanie go w programie Revit. Jeśli chcesz korzystać z tego modułu w innych rodzajach dodatku Dynamo, napisz o tym na [forum dodatku Dynamo](https://forum.dynamobim.com/). Takie opinie pomagają podejmować decyzje o dalszym rozwoju naszych produktów.
+{% endhint %}
