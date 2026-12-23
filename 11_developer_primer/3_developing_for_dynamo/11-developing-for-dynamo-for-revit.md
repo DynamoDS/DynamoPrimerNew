@@ -19,7 +19,7 @@ Die Methoden in `GeometryPrimitiveConverter.cs` können in vier Hauptkategorien 
 
 Erstellt ein Revit-BoundingBoxXYZ-Objekt aus einem Dynamo-Koordinatensystem und zwei definierenden Punkten (Minimum und Maximum).
 
-`public static Autodesk.Revit.DB.BoundingBoxXYZ ToRevitBoundingBox( Autodesk.DesignScript.Geometry.CoordinateSystem cs, Autodesk.DesignScript.Geometry.Point minPoint, Autodesk.DesignScript.Geometry.Point maxPoint, bool convertUnits = true)`
+`public static Autodesk.Revit.DB.BoundingBoxXYZ ToRevitBoundingBox(Autodesk.DesignScript.Geometry.CoordinateSystem cs, Autodesk.DesignScript.Geometry.Point minPoint, Autodesk.DesignScript.Geometry.Point maxPoint, bool convertUnits = true)`
 
 #### ToRevitType (BoundingBox)
 
@@ -107,9 +107,9 @@ Konvertiert ein zweidimensionales Array (double[][]), in dem jedes innere Array 
 
 Dieses Beispiel zeigt eine schnelle und einfache Methode zur Verwendung der Methode .ToXyz (Point) zum Konvertieren eines Dynamo-Point.ByCoordinates-Objekts in einen Revit-XYZ-Wert.
 
-![Konvertieren eines Dynamo-Point.ByCoordinates-Objekts in einen Revit-XYZ-Wert](Images/dynamo-point-to-revit-xyz.png)
+![Konvertieren eines Dynamo-Point.ByCoordinates-Objekts in einen Revit-XYZ-Wert](images/dynamo-point-to-revit-xyz.png)
 
-```
+```python
 # Load the Python Standard and DesignScript Libraries
 import sys
 import clr
@@ -188,9 +188,9 @@ Konvertiert eine Liste mit Revit-XYZ-Punkten in eine Liste mit Dynamo-Punkten.
 
 Dieses Beispiel zeigt eine schnelle und einfache Methode zur Verwendung der Methode .ToPoint (XYZ) zum Konvertieren eines Revit-XYZ-Werts in einen Dynamo-Punkt.
 
-![Konvertieren eines Revit-XYZ-Werts in ein Dynamo-Point.ByCoordinates-Objekt](Images/revit-xyz-to-dynamo-point.png)
+![Konvertieren eines Revit-XYZ-Werts in ein Dynamo-Point.ByCoordinates-Objekt](images/revit-xyz-to-dynamo-point.png)
 
-```
+```python
 import sys
 import clr
 clr.AddReference('ProtoGeometry')
@@ -231,9 +231,9 @@ Wandelt Bogenmaß in Grad um.
 
 Dieses Beispiel zeigt eine schnelle und einfache Methode zur Verwendung der Methode .ToRadians zum Umwandeln von Grad in Bogenmaß.
 
-![Grad in Bogenmaß](Images/degrees-to-radians.png)
+![Grad in Bogenmaß](images/degrees-to-radians.png)
 
-```
+```python
 import sys
 import clr
 clr.AddReference('ProtoGeometry')
@@ -272,11 +272,11 @@ Diese Methode gibt einen lotrechten Dynamo-`Vector`-Wert für den angegebenen Dy
 
 #### Beispiel für die Verwendung von X und UZ
 
-Dieses Beispiel zeigt eine schnelle und einfache Methode zur Verwendung der Methode .GetPerpendicular zum Abrufen des lotrechten Vektors für einen Eingabevektor.
+Dieses Beispiel zeigt, wie Sie die Methode .GetPerpendicular() schnell und einfach zum Abrufen des lotrechten Vektors für einen Eingabevektor verwenden können.
 
-![Lotrechten Vektor abrufen](Images/get-perpendicular-vector.png)
+![Lotrechten Vektor abrufen](images/get-perpendicular-vector.png)
 
-```
+```python
 import clr
 clr.AddReference('ProtoGeometry')
 from Autodesk.DesignScript.Geometry import *

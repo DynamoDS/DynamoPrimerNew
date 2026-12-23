@@ -103,3 +103,15 @@ Stabile Versionen
 Tägliche Builds und stabile Versionen
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## Ist Generative Design in Dynamo Sandbox verfügbar?
+
+Generative Design ist nur in Autodesk Revit enthalten und wird nur in Autodesk Revit unterstützt. Wenn Sie Revit installieren, sind Generative Design und Dynamo Player Teil des Lieferumfangs und funktionieren sofort mit Dynamo for Revit.
+
+Dynamo Sandbox und Dynamo in anderen Hosts (einschließlich Dynamo for Civil 3D) enthalten Generative Design nicht und unterstützen es nicht offiziell.
+
+Einige fortgeschrittene Benutzer haben Generative Design in Sandbox ausgeführt, indem sie die Pakete aus einer Revit-Installation zu den Paketpfaden von Sandbox hinzugefügt haben. Diese Einrichtung wurde nicht getestet und wird nicht unterstützt, und Teile davon, z. B. In Dynamo öffnen, funktionieren möglicherweise nicht wie erwartet. Wenn Sie dies ausprobieren, betrachten Sie es als Experiment.
+
+{% hint style="info" %}
+Wenn Sie Generative Design für Ihre Arbeit benötigen, können Sie es regulär über Generative Design in Revit nutzen. Wenn Sie es in anderen Dynamo-Versionen verwenden möchten, lassen Sie es uns im [Dynamo-Forum wissen](https://forum.dynamobim.com/). Dieses Feedback beeinflusst die zukünftige Produktentwicklung.
+{% endhint %}

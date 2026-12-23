@@ -1,12 +1,14 @@
-# Unterschiede der Dynamo-Computing-Services bei Dynamo Desktop
+# Unterschiede zwischen Dynamo Cloud Compute und Desktop Dynamo
 
 Auf dieser Seite werden die Unterschiede erläutert, die Sie beim Schreiben von Dynamo-Programmen zur Ausführung im Cloud-Kontext des Dynamo-Computing-Services beachten sollten.
 
 ## Was ist DaaS?
 
-DaaS, Dynamo as a Service, Dynamo-Computing-Service usw. beziehen sich alle auf dasselbe: die Dynamo Core Runtime, die in einem Cloud-Kontext ausgeführt wird. Dies bedeutet, dass das Diagramm nicht auf Ihrem Computer ausgeführt wird. Auf DaaS kann derzeit nur über die Dynamo Player Extension für Forma zugegriffen werden. Dort können Benutzer `.dyn`-Dateien, die in der Desktop-Umgebung erstellt wurden, hochladen und verwalten, `.dyn`-Dateien, die von Kollegen über die Erweiterung freigegeben werden, ausführen oder vorinstallierte `.dyn`-Routinen verwenden, die von Autodesk als Beispiele bereitgestellt werden.
+Möglicherweise haben Sie bereits in einer Dokumentation Verweise auf DaaS, Dynamo as a Service oder Dynamo Cloud Compute gesehen. Diese beziehen sich alle auf dasselbe: die Core Runtime von Dynamo, die in einem Cloud-Kontext ausgeführt wird. Dies bedeutet, dass das Diagramm nicht auf Ihrem Computer ausgeführt wird. Auf DaaS kann derzeit nur über die Dynamo Player Extension für Forma zugegriffen werden. Dort können Benutzer `.dyn`-Dateien, die in der Desktop-Umgebung erstellt wurden, hochladen und verwalten, `.dyn`-Dateien, die von Kollegen über die Erweiterung freigegeben werden, ausführen oder vorinstallierte `.dyn`-Routinen verwenden, die von Autodesk als Beispiele bereitgestellt werden.
 
 Da Ihre Diagramme in diesem Cloud-Kontext und nicht auf Ihrem Computer ausgeführt werden, kann DaaS derzeit herkömmliche Dynamo-Host-Kontexte (Revit, Civil 3D usw.) nicht direkt verwenden. Wenn Sie Typen aus diesen Programmen in Ihrem Diagramm verwenden möchten, müssen Sie sie mit dem `Data.Remember`-Block oder anderen diagramminternen Serialisierungsverfahren im Diagramm serialisieren (speichern). Diese Arbeitsabläufe ähneln den Arbeitsabläufen, die Sie beim Schreiben von Diagrammen für Generative Design in Revit verwenden müssen.
+
+Weitere Informationen zum Dynamo-Computing-Service finden Sie in den [Dokumenten zum Dynamo-Computing-Service](../dynamo-compute-service/README.md).
 
 ## In welcher Version von Dynamo wird mein Code ausgeführt?
 
