@@ -103,3 +103,15 @@ Runtime이 설치되면 Dynamo의 다음 구성요소가 제대로 작동해야 
 일일 빌드 및 안정적인 릴리즈
 
 [https://dynamobuilds.com/](https://dynamobuilds.com/)
+
+## Dynamo Sandbox에서 제너레이티브 디자인을 사용할 수 있나요?
+
+제너레이티브 디자인은 Autodesk Revit에만 기본으로 제공되며, Revit에서만 지원됩니다. Revit을 설치하면 제너레이티브 디자인과 Dynamo 플레이어도 함께 설치되며, Dynamo for Revit을 통해 별도의 설정 없이 바로 사용할 수 있습니다.
+
+Dynamo 샌드박스 및 다른 호스트(Dynamo for Civil 3D 포함)의 Dynamo는 제너레이티브 디자인을 포함하지 않으며 공식적으로 지원하지 않습니다.
+
+일부 고급 사용자는 Revit 설치 시 제공되는 패키지를 Sandbox의 패키지 경로에 추가하여 Sandbox에서 제너레이티브 디자인을 실행하기도 했습니다. 하지만 이러한 설정은 테스트를 거치지 않았으며 공식적으로 지원되지 않습니다. 또한 'Dynamo에서 열기'와 같은 일부 기능이 예상대로 작동하지 않을 수 있습니다. 이러한 방법을 시도하는 경우 실험적인 설정으로 간주해야 합니다.
+
+{% hint style="info" %}
+업무에 제너레이티브 디자인이 필요한 경우 지원되는 경로는 Revit에서 제너레이티브 디자인을 사용하는 것입니다. 다른 Dynamo 버전에서도 이 기능을 사용하고 싶다면 [Dynamo 포럼](https://forum.dynamobim.com/)에 의견을 남겨주십시오. 제공해 주시는 피드백은 향후 개발 방향을 결정하는 데 도움이 됩니다.
+{% endhint %}
